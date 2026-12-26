@@ -30,7 +30,7 @@
               },
               {
                 "glob": "**/*",
-                "input": "../uploads",
+                "input": "uploads",
                 "output": "uploads"
               }
             ],

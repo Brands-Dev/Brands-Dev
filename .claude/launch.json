@@ -4,13 +4,23 @@
     {
       "name": "frontend",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "frontend", "start", "--", "--port", "4200"],
+      "runtimeArgs": [
+        "start",
+        "--",
+        "--port",
+        "4200"
+      ],
       "port": 4200
     },
     {
       "name": "worker",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "worker", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "worker",
+        "run",
+        "dev"
+      ],
       "port": 8787
     }
   ]

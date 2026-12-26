@@ -1,4 +1,10 @@
 node_modules
+/dist
+/.angular
+/out-tsc
+/coverage
 .vscode
+.idea
 .DS_Store
 Thumbs.db
+npm-debug.log

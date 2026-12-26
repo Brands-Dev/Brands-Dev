@@ -2,28 +2,29 @@ name = "brandsdev-api"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
+# The API answers on https://api.brandsdev.com.br (Cloudflare creates the DNS record
+# on deploy) and also on brandsdev-api.<account>.workers.dev.
+routes = [{ pattern = "api.brandsdev.com.br", custom_domain = true }]
+
+# Production values. Locally, worker/.dev.vars overrides ALLOWED_ORIGINS and R2_PUBLIC_URL.
 [vars]
-ALLOWED_ORIGINS = "http://localhost:4200"
+ALLOWED_ORIGINS = "https://brandsdev.com.br,https://www.brandsdev.com.br,https://brandsdev-front.pages.dev"
 ADMIN_USERNAME = "admin"
 CONTACT_TO_EMAIL = "contato@brandsdev.com"
-# Leave empty to serve uploads through the Worker itself (GET /uploads/:key).
-# Set once R2 public access / a custom domain is configured (no Worker cost).
-R2_PUBLIC_URL = ""
+# Public domain of the R2 bucket. Empty = the Worker serves uploads itself (GET /uploads/:key).
+R2_PUBLIC_URL = "https://cdn.brandsdev.com.br"
 
-# Projects, categories and contact messages.
-# Created with: npx wrangler d1 create brandsdev  (paste the database_id it prints)
-# Locally, `npm run dev` applies the migrations to a local copy, so any id works here.
+# Projects, categories and contact messages. Locally, `npm run dev` uses a local copy.
 [[d1_databases]]
 binding = "DB"
 database_name = "brandsdev"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "fb6be5b5-ce16-4c71-a740-ba19ca396642"
 migrations_dir = "migrations"
 
-# Created with: npx wrangler r2 bucket create brandsdev-uploads
 [[r2_buckets]]
 binding = "UPLOADS"
 bucket_name = "brandsdev-uploads"
 
-# Secrets (never put real values here, set with `wrangler secret put <NAME>`):
+# Secrets (never put real values here, set with `npx wrangler secret put <NAME>`):
 # ADMIN_PASSWORD, JWT_SECRET, TURNSTILE_SECRET_KEY, TURNSTILE_SITE_KEY, RESEND_API_KEY
 # (don't also declare any of these under [vars]: a var and a secret can't share a name)

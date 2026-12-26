@@ -1,7 +1,7 @@
 # Rodando o projeto localmente
 
 ```
-frontend/   Angular 19 + Tailwind v4 (site, SPA)
+src/        Angular 19 + Tailwind v4 (site, SPA), na raiz do repositório
 worker/     Cloudflare Worker (API: projetos, contato, admin, upload)
 uploads/    Imagens dos projetos e CV
 docs/       Esta documentação
@@ -16,10 +16,11 @@ O site atual em produção (brandsdev.com.br) ainda é o PHP do repositório
 - Node.js 22.22+ (ou 24.15+/26+) — `node -v` para conferir
 - npm 11+
 
-## 1. Frontend (Angular)
+## 1. Site (Angular)
+
+Na raiz do repositório:
 
 ```powershell
-cd frontend
 npm install
 npm start
 ```
@@ -51,8 +52,7 @@ rode `npm run dev` de novo.
 
 ## 3. Rodando os dois juntos
 
-Abra dois terminais, um em `frontend` e outro em `worker`, e rode os comandos
-acima. No Claude Code, os atalhos `frontend` e `worker` de `.claude/launch.json`
+Abra dois terminais, um na raiz e outro em `worker`, e rode os comandos acima. No Claude Code, os atalhos `frontend` e `worker` de `.claude/launch.json`
 fazem o mesmo.
 
 ## Login admin em dev
@@ -91,7 +91,7 @@ npx wrangler d1 execute brandsdev --local --command "SELECT slug, titulo, ano FR
 
 As imagens dos projetos atuais e o `CV.pdf` ficam na pasta `uploads/` da raiz do
 repositório (copiada do site PHP, mesmos caminhos). O Angular serve essa pasta em
-`/uploads/...` (`assets` em `frontend/angular.json`). As imagens novas, enviadas
+`/uploads/...` (`assets` em `angular.json`). As imagens novas, enviadas
 pelo painel, vão para o R2.
 
 Como colocar tudo no ar: [DEPLOY.md](./DEPLOY.md).

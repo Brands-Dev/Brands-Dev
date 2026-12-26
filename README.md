@@ -5,7 +5,7 @@ site PHP do repositório `BrandsDeveloper/BrandsDev`.
 
 | Pasta       | O que é                                                        |
 |-------------|-----------------------------------------------------------------|
-| `frontend/` | Site: Angular 19 + Tailwind v4 (Cloudflare Pages)               |
+| raiz (`src/`, `public/`, `angular.json`) | Site: Angular 19 + Tailwind v4 (Cloudflare Pages) |
 | `worker/`   | API: Cloudflare Worker (projetos, contato, admin, upload no R2) |
 | `uploads/`  | Imagens dos projetos e CV, servidas em `/uploads/...`           |
 | `docs/`     | Como rodar local e fazer deploy                                 |
