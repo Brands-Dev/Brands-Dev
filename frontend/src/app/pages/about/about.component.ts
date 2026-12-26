@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { BreadcrumbsComponent } from '../../layout/breadcrumbs/breadcrumbs.component';
 
 interface TimelineItem {
   titleKey: string;
@@ -10,10 +11,12 @@ interface TimelineItem {
 
 @Component({
   selector: 'app-about',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, BreadcrumbsComponent],
   templateUrl: './about.component.html',
 })
 export class AboutComponent {
+  readonly crumbs = [{ label: 'Home', link: '/' }, { label: 'Quem Sou' }];
+
   readonly qualificationsLeft = [
     'page-why-list-1',
     'page-why-list-2',

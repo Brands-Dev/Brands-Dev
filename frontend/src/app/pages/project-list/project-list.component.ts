@@ -3,16 +3,19 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ProjectsService } from '../../core/projects.service';
 import { Project } from '../../core/project.model';
+import { BreadcrumbsComponent } from '../../layout/breadcrumbs/breadcrumbs.component';
 
 type ViewMode = 'list' | 'grid';
 
 @Component({
   selector: 'app-project-list',
-  imports: [RouterLink, TranslatePipe],
+  imports: [RouterLink, TranslatePipe, BreadcrumbsComponent],
   templateUrl: './project-list.component.html',
 })
 export class ProjectListComponent implements OnInit {
   private projectsService = inject(ProjectsService);
+
+  readonly crumbs = [{ label: 'Home', link: '/' }, { label: 'Projetos' }];
 
   readonly filters = [
     { value: 'all', labelKey: 'filter-all' },

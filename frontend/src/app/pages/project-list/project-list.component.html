@@ -1,9 +1,13 @@
-<section class="mx-auto max-w-6xl px-6 pt-16 pb-6">
+<section class="container pt-10 pb-6">
+  <app-breadcrumbs [items]="crumbs" />
+</section>
+
+<section class="container pb-6">
   <h1 class="text-4xl font-bold sm:text-5xl">{{ 'page-project-title' | translate }}</h1>
   <p class="mt-4 max-w-2xl opacity-80">{{ 'page-project-desc' | translate }}</p>
 </section>
 
-<section class="mx-auto max-w-6xl px-6 pb-20">
+<section class="container pb-20">
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div class="flex flex-wrap gap-2">
       @for (filter of filters; track filter.value) {
@@ -14,7 +18,7 @@
           [class]="
             activeFilter() === filter.value
               ? 'border-primary bg-primary text-white'
-              : 'border-black/10 dark:border-white/10 hover:border-primary'
+              : 'border-primary/40 hover:border-primary'
           "
         >
           {{ filter.labelKey | translate }}
@@ -22,29 +26,29 @@
       }
     </div>
 
-    <div class="hidden gap-2 sm:flex">
+    <div class="hidden gap-3 sm:flex">
       <button
         type="button"
         (click)="setViewMode('list')"
-        [class]="viewMode() === 'list' ? 'text-primary' : 'opacity-50'"
+        class="grid size-10 place-items-center rounded-full bg-white text-lg text-brand-dark shadow-sm"
         aria-label="Lista"
       >
-        ☰
+        <i class="ph ph-rows"></i>
       </button>
       <button
         type="button"
         (click)="setViewMode('grid')"
-        [class]="viewMode() === 'grid' ? 'text-primary' : 'opacity-50'"
+        class="grid size-10 place-items-center rounded-full bg-white text-lg text-brand-dark shadow-sm"
         aria-label="Grade"
       >
-        ▦
+        <i class="ph ph-squares-four"></i>
       </button>
     </div>
   </div>
 
   @if (viewMode() === 'list') {
-    <div class="mt-8 divide-y divide-black/5 dark:divide-white/10 border-y border-black/5 dark:border-white/10">
-      <div class="hidden sm:grid grid-cols-4 gap-4 py-4 text-sm font-semibold opacity-60">
+    <div class="mt-8 divide-y divide-black/5 border-y border-black/5 dark:divide-white/10 dark:border-white/10">
+      <div class="hidden grid-cols-4 gap-4 py-4 text-center text-sm font-semibold opacity-60 sm:grid">
         <span>{{ 'project-th01' | translate }}</span>
         <span>{{ 'project-th02' | translate }}</span>
         <span>{{ 'project-th03' | translate }}</span>
@@ -53,11 +57,11 @@
       @for (project of filteredProjects(); track project.slug) {
         <a
           [routerLink]="['/projetos', project.slug]"
-          class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-5 text-sm transition-colors hover:text-primary"
+          class="grid grid-cols-2 items-center gap-4 py-6 text-center transition-colors hover:text-primary sm:grid-cols-4"
         >
-          <span class="font-semibold">{{ project.titulo }}</span>
+          <span class="text-2xl font-bold sm:text-4xl">{{ project.titulo }}</span>
           <span class="opacity-70">{{ project.tipoServico }}</span>
-          <span class="opacity-70 capitalize">{{ project.tecnologiaPrincipal }}</span>
+          <span class="capitalize opacity-70">{{ project.tecnologiaPrincipal }}</span>
           <span class="opacity-70">{{ project.ano }}</span>
         </a>
       }

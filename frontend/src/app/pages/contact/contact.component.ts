@@ -5,6 +5,7 @@ import { ContactService } from '../../core/contact.service';
 import { TranslateService } from '../../core/i18n/translate.service';
 import { environment } from '../../../environments/environment';
 import { SocialLinksComponent } from '../../layout/social-links/social-links.component';
+import { BreadcrumbsComponent } from '../../layout/breadcrumbs/breadcrumbs.component';
 
 declare global {
   interface Window {
@@ -17,7 +18,7 @@ type SubmitState = 'idle' | 'sending' | 'success' | 'error';
 
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule, TranslatePipe, SocialLinksComponent],
+  imports: [ReactiveFormsModule, TranslatePipe, SocialLinksComponent, BreadcrumbsComponent],
   templateUrl: './contact.component.html',
 })
 export class ContactComponent implements OnInit {
@@ -25,6 +26,7 @@ export class ContactComponent implements OnInit {
   private contactService = inject(ContactService);
   private i18n = inject(TranslateService);
 
+  readonly crumbs = [{ label: 'Home', link: '/' }, { label: 'Contato' }];
   readonly turnstileSiteKey = environment.turnstileSiteKey;
   readonly turnstileToken = signal('');
   readonly state = signal<SubmitState>('idle');

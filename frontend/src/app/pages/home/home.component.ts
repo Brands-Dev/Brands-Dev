@@ -1,53 +1,72 @@
-import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+  inject,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
+import Typed from 'typed.js';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ProjectsService } from '../../core/projects.service';
 import { Project } from '../../core/project.model';
 import { SocialLinksComponent } from '../../layout/social-links/social-links.component';
+import { ParticlesBackgroundComponent } from '../../layout/particles-background/particles-background.component';
 
 interface Skill {
   name: string;
-  level: number;
+  icon: string;
 }
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, TranslatePipe, SocialLinksComponent],
+  imports: [RouterLink, TranslatePipe, SocialLinksComponent, ParticlesBackgroundComponent],
   templateUrl: './home.component.html',
 })
-export class HomeComponent implements OnInit, OnDestroy {
+export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private projectsService = inject(ProjectsService);
+  private typed?: Typed;
 
-  readonly roles = ['Web Developer', 'Front-End', 'Freelancer', 'Computer Technician'];
-  readonly roleIndex = signal(0);
-  readonly currentRole = signal(this.roles[0]);
-  private roleTimer?: ReturnType<typeof setInterval>;
+  @ViewChild('profession') professionEl!: ElementRef<HTMLElement>;
 
   readonly skills: Skill[] = [
-    { name: 'HTML5 & CSS3', level: 95 },
-    { name: 'JavaScript', level: 85 },
-    { name: 'Angular', level: 80 },
-    { name: 'Bootstrap / Tailwind', level: 90 },
-    { name: 'PHP', level: 75 },
-    { name: 'WordPress', level: 85 },
+    { name: 'HTML5', icon: 'fa-brands fa-html5' },
+    { name: 'CSS3', icon: 'fa-brands fa-css3-alt' },
+    { name: 'JavaScript', icon: 'fa-brands fa-square-js' },
+    { name: 'Sass', icon: 'fa-brands fa-sass' },
+    { name: 'jQuery', icon: 'fa-solid fa-code' },
+    { name: 'WordPress', icon: 'fa-brands fa-wordpress' },
+    { name: 'PHP', icon: 'fa-brands fa-php' },
+    { name: 'MySQL', icon: 'fa-solid fa-database' },
+    { name: 'Docker', icon: 'fa-brands fa-docker' },
+    { name: 'Git', icon: 'fa-brands fa-git-alt' },
+    { name: 'Node.js', icon: 'fa-brands fa-node-js' },
+    { name: 'Angular', icon: 'fa-brands fa-angular' },
   ];
 
   readonly featuredProjects = signal<Project[]>([]);
 
   ngOnInit(): void {
-    this.roleTimer = setInterval(() => {
-      const next = (this.roleIndex() + 1) % this.roles.length;
-      this.roleIndex.set(next);
-      this.currentRole.set(this.roles[next]);
-    }, 2600);
-
     this.projectsService.list().subscribe({
       next: (projects) => this.featuredProjects.set(projects.slice(0, 4)),
       error: () => this.featuredProjects.set([]),
     });
   }
 
+  ngAfterViewInit(): void {
+    this.typed = new Typed(this.professionEl.nativeElement, {
+      strings: ['Web Developer', 'Front-End', 'Freelancer', 'Computer Technician'],
+      typeSpeed: 120,
+      backSpeed: 120,
+      smartBackspace: true,
+      loop: true,
+    });
+  }
+
   ngOnDestroy(): void {
-    if (this.roleTimer) clearInterval(this.roleTimer);
+    this.typed?.destroy();
   }
 }

@@ -1,14 +1,15 @@
 @if (project(); as project) {
-  <section class="mx-auto max-w-5xl px-6 pt-16 pb-10">
-    <img
-      [src]="project.imagemCapaUrl"
-      [alt]="project.titulo"
-      class="aspect-video w-full rounded-3xl object-cover"
-    />
-    <h1 class="mt-8 text-3xl font-bold capitalize sm:text-4xl">{{ project.titulo }}</h1>
+  <section class="container pt-10 pb-6">
+    <app-breadcrumbs [items]="crumbs()" />
   </section>
 
-  <section class="mx-auto max-w-5xl px-6 pb-20">
+  <section class="container pb-10">
+    <div class="flex min-h-40 items-center justify-center rounded-[2rem] bg-secondary px-8 py-12 text-center">
+      <h1 class="text-3xl font-bold capitalize text-white sm:text-5xl">{{ project.titulo }}</h1>
+    </div>
+  </section>
+
+  <section class="container pb-20">
     <div class="grid gap-10 lg:grid-cols-[1fr_2fr]">
       <div class="space-y-4 text-sm">
         <div>
@@ -33,9 +34,12 @@
             [href]="project.linkProjeto"
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-6 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary"
+            class="mt-6 inline-flex items-center gap-4 rounded-full bg-secondary py-1.5 pl-6 pr-1.5 text-sm font-semibold text-white transition-colors hover:bg-primary"
           >
-            {{ 'single-btn' | translate }} <span aria-hidden="true">&rarr;</span>
+            <span>{{ 'single-btn' | translate }}</span>
+            <span class="grid size-9 place-items-center rounded-full bg-white text-secondary">
+              <i class="ph ph-arrow-right"></i>
+            </span>
           </a>
         }
       </div>

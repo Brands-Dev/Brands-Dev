@@ -1,9 +1,13 @@
-<section class="mx-auto max-w-6xl px-6 pt-16 pb-10">
+<section class="container pt-10 pb-6">
+  <app-breadcrumbs [items]="crumbs" />
+</section>
+
+<section class="container pb-10">
   <h1 class="text-4xl font-bold sm:text-5xl">{{ 'page-why-title' | translate }}</h1>
   <p class="mt-4 max-w-2xl opacity-80">{{ 'page-why-desc' | translate }}</p>
 </section>
 
-<section class="mx-auto max-w-6xl px-6 py-10">
+<section class="container py-10">
   <div class="grid gap-10 lg:grid-cols-[1fr_auto]">
     <div>
       <h2 class="text-sm font-bold uppercase tracking-wide text-primary">{{ 'page-why-subtitle' | translate }}</h2>
@@ -16,7 +20,7 @@
       <img
         src="/img/brandao.webp"
         alt="Lucas Brandão"
-        class="mx-auto size-40 rounded-full border-2 border-primary object-cover p-1"
+        class="mx-auto size-56 rounded-full border-2 border-primary object-cover p-1"
       />
       <p class="mt-4 font-semibold">Lucas Brandão</p>
       <a
@@ -36,7 +40,7 @@
       <ul class="space-y-2">
         @for (key of qualificationsLeft; track key) {
           <li class="flex items-start gap-2 text-sm opacity-90">
-            <span class="mt-1 size-1.5 shrink-0 rounded-full bg-primary"></span>
+            <i class="ph ph-circle mt-1 shrink-0 text-xs text-primary"></i>
             {{ key | translate }}
           </li>
         }
@@ -44,7 +48,7 @@
       <ul class="space-y-2">
         @for (key of qualificationsRight; track key) {
           <li class="flex items-start gap-2 text-sm opacity-90">
-            <span class="mt-1 size-1.5 shrink-0 rounded-full bg-primary"></span>
+            <i class="ph ph-circle mt-1 shrink-0 text-xs text-primary"></i>
             {{ key | translate }}
           </li>
         }
@@ -53,18 +57,28 @@
   </div>
 </section>
 
-<section class="mx-auto max-w-6xl px-6 py-16">
+<section class="container py-16">
   <h2 class="text-center text-2xl font-bold sm:text-3xl">{{ 'page-why-timeline' | translate }}</h2>
 
-  <div class="mt-10 grid gap-6 sm:grid-cols-2">
-    @for (item of timeline; track item.titleKey) {
-      <div class="rounded-2xl bg-black/[0.03] dark:bg-white/5 p-6">
-        <h4 class="font-bold text-primary">{{ item.titleKey | translate }}</h4>
-        <p class="mt-1 text-sm opacity-70">{{ item.dateKey | translate }}</p>
-        <p class="mt-3 text-sm opacity-90">{{ item.descKey | translate }}</p>
-        @if (item.extraKey) {
-          <p class="mt-2 text-xs opacity-60">{{ item.extraKey | translate }}</p>
-        }
+  <div class="relative mt-14">
+    <div class="absolute top-0 bottom-0 left-1/2 hidden w-px -translate-x-1/2 bg-primary/30 sm:block"></div>
+
+    @for (item of timeline; track item.titleKey; let odd = $odd) {
+      <div class="relative mb-6 flex sm:mb-10" [class]="odd ? 'sm:justify-start' : 'sm:justify-end'">
+        <span
+          class="absolute top-6 left-1/2 hidden size-3 -translate-x-1/2 rounded-full border-2 border-primary bg-white sm:block dark:bg-brand-dark"
+        ></span>
+
+        <div
+          class="w-full rounded-2xl bg-black/[0.03] p-6 dark:bg-white/5 sm:w-[calc(50%-2.5rem)]"
+        >
+          <h4 class="font-bold text-primary">{{ item.titleKey | translate }}</h4>
+          <p class="mt-1 text-sm opacity-70">{{ item.dateKey | translate }}</p>
+          <p class="mt-3 text-sm opacity-90">{{ item.descKey | translate }}</p>
+          @if (item.extraKey) {
+            <p class="mt-2 text-xs opacity-60">{{ item.extraKey | translate }}</p>
+          }
+        </div>
       </div>
     }
   </div>

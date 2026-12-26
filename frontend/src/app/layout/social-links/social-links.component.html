@@ -8,9 +8,7 @@
       class="grid place-items-center rounded-full border border-black/10 dark:border-white/10 transition-colors hover:border-primary hover:text-primary"
       [class]="size() === 'md' ? 'size-9' : 'size-8'"
     >
-      <svg viewBox="0 0 24 24" class="fill-current" [class]="size() === 'md' ? 'size-4' : 'size-3'">
-        <path [attr.d]="social.path" />
-      </svg>
+      <i [class]="social.icon" [class.text-sm]="size() === 'md'" [class.text-xs]="size() === 'sm'"></i>
     </a>
   }
 </div>

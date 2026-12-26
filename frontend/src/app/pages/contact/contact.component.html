@@ -1,4 +1,8 @@
-<section class="mx-auto max-w-6xl px-6 pt-16 pb-20">
+<section class="container pt-10 pb-6">
+  <app-breadcrumbs [items]="crumbs" />
+</section>
+
+<section class="container pb-20">
   <div class="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
     <!-- Left: info -->
     <div>
@@ -12,11 +16,11 @@
 
       <div class="mt-10 space-y-4 text-sm">
         <div class="flex items-center gap-3">
-          <span class="grid size-9 place-items-center rounded-full bg-primary/10 text-primary">&#9742;</span>
+          <span class="grid size-9 place-items-center rounded-full bg-primary/10 text-primary"><i class="ph ph-phone"></i></span>
           <span>(11) 95139-7658</span>
         </div>
         <div class="flex items-center gap-3">
-          <span class="grid size-9 place-items-center rounded-full bg-primary/10 text-primary">&#128205;</span>
+          <span class="grid size-9 place-items-center rounded-full bg-primary/10 text-primary"><i class="ph ph-map-pin"></i></span>
           <span>Guarulhos - SP, Brasil</span>
         </div>
       </div>
@@ -118,9 +122,12 @@
         <button
           type="submit"
           [disabled]="state() === 'sending'"
-          class="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-secondary disabled:opacity-50"
+          class="inline-flex items-center gap-4 rounded-full bg-primary py-1.5 pl-6 pr-1.5 text-sm font-semibold text-white transition-colors hover:bg-secondary disabled:opacity-50"
         >
-          {{ 'page-contact-btn' | translate }} <span aria-hidden="true">&rarr;</span>
+          <span>{{ 'page-contact-btn' | translate }}</span>
+          <span class="grid size-9 place-items-center rounded-full bg-white text-primary">
+            <i class="ph ph-arrow-right"></i>
+          </span>
         </button>
       </form>
     </div>

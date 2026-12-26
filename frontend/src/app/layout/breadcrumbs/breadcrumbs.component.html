@@ -1,0 +1,10 @@
+<nav class="flex items-center gap-2 text-sm opacity-70">
+  @for (item of items(); track item.label; let last = $last) {
+    @if (item.link && !last) {
+      <a [routerLink]="item.link" class="hover:text-primary">{{ item.label }}</a>
+      <span>/</span>
+    } @else {
+      <span [class.opacity-60]="last">{{ item.label }}</span>
+    }
+  }
+</nav>

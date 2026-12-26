@@ -3,10 +3,11 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ProjectsService } from '../../core/projects.service';
 import { Project } from '../../core/project.model';
+import { BreadcrumbsComponent, Crumb } from '../../layout/breadcrumbs/breadcrumbs.component';
 
 @Component({
   selector: 'app-project-detail',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, BreadcrumbsComponent],
   templateUrl: './project-detail.component.html',
 })
 export class ProjectDetailComponent implements OnInit {
@@ -15,11 +16,15 @@ export class ProjectDetailComponent implements OnInit {
   private projectsService = inject(ProjectsService);
 
   readonly project = signal<Project | null>(null);
+  readonly crumbs = signal<Crumb[]>([{ label: 'Home', link: '/' }, { label: 'Projetos', link: '/projetos' }]);
 
   ngOnInit(): void {
     const slug = this.route.snapshot.paramMap.get('slug') ?? '';
     this.projectsService.getBySlug(slug).subscribe({
-      next: (project) => this.project.set(project),
+      next: (project) => {
+        this.project.set(project);
+        this.crumbs.update((crumbs) => [...crumbs, { label: project.titulo }]);
+      },
       error: () => this.router.navigateByUrl('/404', { skipLocationChange: true }),
     });
   }
