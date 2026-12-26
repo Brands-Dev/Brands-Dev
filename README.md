@@ -21,4 +21,4 @@ Cloudflare Turnstile.
 
 - Rodar localmente: [docs/SETUP.md](./docs/SETUP.md)
 - Deploy em produção: [docs/DEPLOY.md](./docs/DEPLOY.md)
-- Banco, bucket e secrets pelo terminal (SELECT, backup, importar dados, subir pastas): [docs/OPERACOES.md](./docs/OPERACOES.md)
+- Banco, bucket e secrets pelo terminal (SELECT, backup, importar dados, subir pastas, ferramentas externas): [docs/OPERACOES.md](./docs/OPERACOES.md)

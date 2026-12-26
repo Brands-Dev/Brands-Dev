@@ -166,6 +166,54 @@ npx wrangler d1 migrations list brandsdev --remote
 
 ---
 
+## Abrir o banco em ferramentas externas
+
+O D1 não aceita conexão direta (host, porta, usuário e senha) como um MySQL, então
+DBeaver, HeidiSQL e afins não conectam no banco de produção do jeito tradicional.
+
+### Produção
+
+**Painel da Cloudflare** (nada para instalar): Workers & Pages → D1 → `brandsdev`. Dá para
+navegar pelas tabelas, editar linhas e rodar SQL no console.
+
+**Outerbase Studio** (interface gráfica, grátis, no navegador em studio.outerbase.com ou
+como app): crie uma conexão do tipo Cloudflare D1 com:
+
+| Campo        | Onde encontrar                                                              |
+|--------------|-----------------------------------------------------------------------------|
+| Account ID   | na URL do painel: `dash.cloudflare.com/<ACCOUNT_ID>/...`, ou na página inicial da conta |
+| Database ID  | `database_id` no `wrangler.toml` (`fb6be5b5-ce16-4c71-a740-ba19ca396642`)  |
+| API Token    | criado como explicado abaixo                                                |
+
+A mesma combinação (Account ID, Database ID e token) serve para o Drizzle Studio
+(driver `d1-http`) ou para scripts que chamem a API HTTP do D1.
+
+**Criar o API Token:** Cloudflare Dashboard → My Profile → API Tokens → Create Token →
+Create Custom Token. Em Permissions, adicione só **Account → D1 → Read** (só consultar) ou
+**Edit** (para alterar dados). Em Account Resources, escolha a sua conta. Se quiser,
+defina uma data de validade.
+
+Cuidados com o token:
+
+- Quem tiver o token acessa o banco (com Edit, pode apagar dados). Guarde num gerenciador
+  de senhas, nunca no repositório nem no `wrangler.toml`.
+- Prefira **Read** para só olhar; crie um token Edit só quando precisar alterar.
+- Se vazar ou não for mais usar: My Profile → API Tokens → Roll (gera outro) ou Delete.
+
+### Local (o banco do `npm run dev:api`)
+
+É um arquivo SQLite comum, abre em qualquer ferramenta de SQLite (DB Browser for SQLite,
+DBeaver com conexão SQLite, extensão de SQLite no VS Code):
+
+```
+.wrangler\state\v3\d1\miniflare-D1DatabaseObject\<hash>.sqlite
+```
+
+Ignore o `metadata.sqlite`; se houver mais de um arquivo com hash, o certo é o modificado
+mais recentemente. Feche a ferramenta antes de rodar o `dev:api`, para não travar o arquivo.
+
+---
+
 ## Bucket R2 (imagens e arquivos)
 
 Tudo que está no bucket `brandsdev-uploads` aparece em
