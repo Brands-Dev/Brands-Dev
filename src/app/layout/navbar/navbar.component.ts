@@ -31,6 +31,11 @@ export class NavbarComponent {
 
   readonly mobileLinks = [...this.links, { path: '/contato', labelKey: 'menu-item-04' }];
 
+  readonly langs: { code: Lang; label: string; flag: string }[] = [
+    { code: 'pt', label: 'Português', flag: '/img/flags/br.svg' },
+    { code: 'en', label: 'English', flag: '/img/flags/us.svg' },
+  ];
+
   constructor() {
     // The offcanvas covers the page, so the page behind it must not scroll.
     effect(() => {

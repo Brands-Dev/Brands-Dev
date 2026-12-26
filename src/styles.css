@@ -510,44 +510,102 @@
   visibility: visible;
 }
 
-/* Staggered three-line hamburger that turns into an X (original .navbar-toggler). */
+/* Round hamburger matching the theme toggle: three lines (the middle one shorter) that
+   fold into an X. */
 .navbar-toggler {
-  display: flex;
-  flex-direction: column;
-  align-items: end;
-  justify-content: space-evenly;
+  position: relative;
   width: 40px;
   height: 40px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  background-color: rgb(0 0 0 / 0.05);
+  color: #292827;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.navbar-toggler:hover {
+  background-color: rgb(0 0 0 / 0.1);
+}
+.dark .navbar-toggler {
+  border-color: rgb(255 255 255 / 0.1);
+  background-color: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+.dark .navbar-toggler:hover {
+  background-color: rgb(255 255 255 / 0.18);
+}
+.navbar-toggler:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 .navbar-toggler__icon {
-  height: 2.5px;
-  background-color: #292827;
-  transition: all 0.3s ease;
-}
-.dark .navbar-toggler__icon {
-  background-color: #fff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 2px;
+  margin: -1px 0 0 -9px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.25s ease,
+    margin 0.25s ease,
+    opacity 0.2s;
 }
 .navbar-toggler__icon:nth-of-type(1) {
-  width: 100%;
+  transform: translateY(-6px);
 }
 .navbar-toggler__icon:nth-of-type(2) {
-  width: 70%;
+  width: 11px;
+  margin-left: -2px;
 }
 .navbar-toggler__icon:nth-of-type(3) {
-  width: 35%;
+  transform: translateY(6px);
 }
-.navbar-toggler:hover .navbar-toggler__icon {
-  width: 100%;
+.navbar-toggler:hover .navbar-toggler__icon:nth-of-type(2) {
+  width: 18px;
+  margin-left: -9px;
 }
 .navbar-toggler.ativo .navbar-toggler__icon:nth-of-type(1) {
-  transform: rotate(45deg) translate(8px, 10px);
+  transform: rotate(45deg);
 }
 .navbar-toggler.ativo .navbar-toggler__icon:nth-of-type(2) {
   opacity: 0;
+  transform: scaleX(0);
 }
 .navbar-toggler.ativo .navbar-toggler__icon:nth-of-type(3) {
-  width: 100%;
-  transform: rotate(-45deg) translate(5px, -8px);
+  transform: rotate(-45deg);
+}
+
+/* Language flags in the mobile menu. */
+.lang-flag {
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  opacity: 0.45;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    outline-color 0.2s,
+    transform 0.2s;
+}
+.lang-flag img {
+  display: block;
+  width: 36px;
+  height: 25px;
+  object-fit: cover;
+}
+.lang-flag:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+.lang-flag--active {
+  opacity: 1;
+  outline-color: var(--color-primary);
 }
 
 /* Custom cursor (original .cursor / .cursor-dot). */

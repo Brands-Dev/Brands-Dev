@@ -11,15 +11,23 @@
       class="flex items-center justify-between gap-4 rounded-full border border-black/5 bg-white/80 py-2 pr-4 pl-5 shadow-sm shadow-black/5 backdrop-blur-md dark:border-white/10 dark:bg-brand-dark/80"
     >
       <a routerLink="/" (click)="closeMenu()" class="shrink-0" title="BrandsDev - Desenvolvedor Front-End">
+        <!-- Full logo while the links live in the mobile menu; the diamond icon on desktop. -->
+        <img
+          [src]="theme.dark() ? '/img/logo-horizontal-branco.png' : '/img/logo-horizontal-azul.png'"
+          alt="BrandsDev"
+          width="975"
+          height="330"
+          class="h-9 w-auto sm:h-10 lg:hidden"
+        />
         <img
           [src]="theme.dark() ? '/img/icon-logo.webp' : '/img/icon-logo-dark.webp'"
           alt="Icone do logo"
-          class="h-auto transition-[width] duration-300"
-          [class]="fixed() ? 'w-[44px] sm:w-[50px]' : 'w-[44px] sm:w-[54px] md:w-[62px]'"
+          class="hidden h-auto transition-[width] duration-300 lg:block"
+          [class]="fixed() ? 'w-[50px]' : 'w-[62px]'"
         />
       </a>
 
-      <ul class="hidden items-center gap-8 font-medium md:flex">
+      <ul class="hidden items-center gap-8 font-medium lg:flex">
         @for (link of links; track link.path) {
           <li>
             <a
@@ -35,7 +43,7 @@
       </ul>
 
       <div class="flex items-center gap-3">
-        <div class="hidden items-center gap-1 font-semibold sm:flex">
+        <div class="hidden items-center gap-1 font-semibold lg:flex">
           <button
             type="button"
             (click)="setLang('pt')"
@@ -72,7 +80,7 @@
         <a
           routerLink="/contato"
           (click)="closeMenu()"
-          class="hidden items-center rounded-full bg-primary px-5 py-2.5 font-semibold text-white transition-colors hover:bg-secondary sm:inline-flex"
+          class="hidden items-center rounded-full bg-primary px-5 py-2.5 font-semibold text-white transition-colors hover:bg-secondary lg:inline-flex"
         >
           {{ 'menu-item-04' | translate }}
         </a>
@@ -80,8 +88,9 @@
         <button
           type="button"
           (click)="toggleMenu()"
-          aria-label="Abrir menu"
-          class="navbar-toggler md:hidden"
+          [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+          [attr.aria-expanded]="menuOpen()"
+          class="navbar-toggler lg:hidden"
           [class.ativo]="menuOpen()"
         >
           <span class="navbar-toggler__icon"></span>
@@ -94,8 +103,15 @@
 </header>
 
 <!-- Mobile offcanvas (original .offcanvas-menu): full screen, numbered links, socials. -->
-<div class="offcanvas-menu md:hidden" [class.offcanvas-menu--open]="menuOpen()" [attr.aria-hidden]="!menuOpen()">
+<div class="offcanvas-menu lg:hidden" [class.offcanvas-menu--open]="menuOpen()" [attr.aria-hidden]="!menuOpen()">
   <div class="container flex flex-col items-center pt-36 pb-12">
+    <img
+      [src]="theme.dark() ? '/img/logo-horizontal-branco.png' : '/img/logo-horizontal-azul.png'"
+      alt="BrandsDev"
+      width="975"
+      height="330"
+      class="mb-8 h-14 w-auto"
+    />
     <ul>
       @for (link of mobileLinks; track link.path; let i = $index) {
         <li>
@@ -113,10 +129,20 @@
       }
     </ul>
 
-    <div class="mt-6 flex items-center gap-4 font-semibold">
-      <button type="button" (click)="setLang('pt')" [class.text-primary]="i18n.currentLang() === 'pt'">PT</button>
-      <span class="opacity-30">|</span>
-      <button type="button" (click)="setLang('en')" [class.text-primary]="i18n.currentLang() === 'en'">EN</button>
+    <div class="mt-8 flex items-center gap-4">
+      @for (lang of langs; track lang.code) {
+        <button
+          type="button"
+          (click)="setLang(lang.code)"
+          class="lang-flag"
+          [class.lang-flag--active]="i18n.currentLang() === lang.code"
+          [attr.aria-pressed]="i18n.currentLang() === lang.code"
+          [attr.aria-label]="lang.label"
+          [title]="lang.label"
+        >
+          <img [src]="lang.flag" alt="" width="36" height="25" />
+        </button>
+      }
     </div>
 
     <div class="mt-6">
