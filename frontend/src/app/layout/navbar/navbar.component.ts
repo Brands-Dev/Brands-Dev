@@ -1,15 +1,16 @@
-import { Component, HostListener, inject, signal } from '@angular/core';
+import { Component, HostListener, effect, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslateService, Lang } from '../../core/i18n/translate.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ThemeService } from '../../core/theme.service';
+import { SocialLinksComponent } from '../social-links/social-links.component';
 
 // Past this point the in-flow header is fully off-screen, so it can become a hidden fixed bar.
 const FIXED_FROM_Y = 300;
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, RouterLinkActive, TranslatePipe],
+  imports: [RouterLink, RouterLinkActive, TranslatePipe, SocialLinksComponent],
   templateUrl: './navbar.component.html',
 })
 export class NavbarComponent {
@@ -27,6 +28,15 @@ export class NavbarComponent {
     { path: '/quem-sou', labelKey: 'menu-item-02' },
     { path: '/projetos', labelKey: 'menu-item-03' },
   ];
+
+  readonly mobileLinks = [...this.links, { path: '/contato', labelKey: 'menu-item-04' }];
+
+  constructor() {
+    // The offcanvas covers the page, so the page behind it must not scroll.
+    effect(() => {
+      document.body.style.overflow = this.menuOpen() ? 'hidden' : '';
+    });
+  }
 
   @HostListener('window:scroll')
   onScroll(): void {

@@ -82,9 +82,11 @@
     <p class="lg:w-3/4" appWow="fadeInUp" wowDuration=".8s" wowDelay=".8s">{{ 'skill-desc' | translate }}</p>
 
     <div class="mt-12 hidden lg:block" appWow="fadeInUp" wowDuration=".8s" wowDelay="1s">
-      <div class="skill-progress" [style.opacity]="hoveredLevel() ? 1 : 0">
-        <div class="skill-progress__bar" [style.width]="hoveredLevel() ?? '0'">{{ hoveredLevel() ?? '0%' }}</div>
-        <p class="text-sm">{{ 'skill-legend' | translate }}</p>
+      <div class="transition-opacity duration-300" [style.opacity]="hoveredLevel() ? 1 : 0">
+        <div class="skill-progress">
+          <div class="skill-progress__bar" [style.width]="hoveredLevel() ?? '0'">{{ hoveredLevel() ?? '0%' }}</div>
+        </div>
+        <p class="mt-1 text-sm">{{ 'skill-legend' | translate }}</p>
       </div>
       <p class="mt-2 text-center">{{ 'skill-hover' | translate }}</p>
     </div>

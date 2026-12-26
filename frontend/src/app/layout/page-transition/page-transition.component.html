@@ -1,5 +1,8 @@
-<div [class]="overlayClass">
-  @if (phase() !== 'hidden') {
-    <p class="fs-1 capitalize text-white">{{ title() }}</p>
-  }
+<div
+  class="fixed inset-0 z-[9999] flex items-center justify-center bg-secondary transition-transform ease-[cubic-bezier(0.65,0,0.35,1)] dark:bg-[#141517]"
+  [style.transition-duration.ms]="slideMs"
+  [class.translate-y-full]="!transition.covered()"
+  [attr.aria-hidden]="!transition.covered()"
+>
+  <p class="fs-1 capitalize text-white">{{ transition.title() }}</p>
 </div>
