@@ -10,3 +10,5 @@ Thumbs.db
 npm-debug.log
 .wrangler
 .dev.vars
+# Database exports/backups at the repo root (contain contact data)
+/*.sql
