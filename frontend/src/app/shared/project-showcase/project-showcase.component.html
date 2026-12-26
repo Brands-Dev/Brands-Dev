@@ -1,0 +1,55 @@
+@if (effectiveMode() === 'list') {
+  <div class="grid grid-cols-4 border-b border-[#dee2e6] py-6 text-center">
+    <div>{{ 'project-th01' | translate }}</div>
+    <div>{{ 'project-th02' | translate }}</div>
+    <div>{{ 'project-th03' | translate }}</div>
+    <div>{{ 'project-th04' | translate }}</div>
+  </div>
+
+  <div class="l-projects__list relative">
+    <div #grid>
+      @for (project of projects(); track project.slug) {
+        <a
+          [routerLink]="['/projetos', project.slug]"
+          class="l-projects__item js-project-item grid w-full grid-cols-4 items-center border-b border-[#dee2e6] py-6 text-center"
+          [class]="categoryClasses(project)"
+          (mouseenter)="previewImage.set(project.imagemThumbnailUrl)"
+        >
+          <div class="l-projects__text fs-1">{{ firstWord(project.titulo) }}</div>
+          <div class="l-projects__text">{{ project.tipoServico }}</div>
+          <div class="l-projects__text capitalize">{{ project.tecnologiaPrincipal.replaceAll('-', ' ') }}</div>
+          <div class="l-projects__text">{{ project.ano }}</div>
+        </a>
+      }
+    </div>
+
+    <div class="l-projects__hover bg-brand-light px-6 py-12" [style.top.px]="previewTop()" [style.left.px]="previewLeft()">
+      <div class="l-projects__image" data-text="Ver projeto">
+        <img [src]="previewImage()" class="w-full" alt="" />
+      </div>
+    </div>
+  </div>
+} @else {
+  <div #grid class="-mx-3">
+    @for (project of projects(); track project.slug) {
+      <div class="js-project-item w-full px-3 pb-6 md:w-1/2" [class]="categoryClasses(project)">
+        <article class="c-card-projects">
+          <a [routerLink]="['/projetos', project.slug]">
+            <img [src]="project.imagemThumbnailUrl" class="c-card-projects__image" [alt]="project.titulo" />
+            <div class="c-card-projects__hover">
+              <h2 class="h4 text-white">{{ project.titulo }}</h2>
+              <p class="mb-4 text-sm text-white">{{ project.descricao.slice(0, 60) }}...</p>
+              <div class="flex justify-center gap-2.5 lg:justify-start">
+                @for (category of project.categorias; track category) {
+                  <span class="rounded-full bg-primary px-[15px] py-2 text-xs text-white capitalize">
+                    {{ category.replaceAll('-', ' ') }}
+                  </span>
+                }
+              </div>
+            </div>
+          </a>
+        </article>
+      </div>
+    }
+  </div>
+}

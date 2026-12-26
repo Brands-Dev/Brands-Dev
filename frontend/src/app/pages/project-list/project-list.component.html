@@ -1,89 +1,43 @@
-<section class="container pt-10 pb-6">
-  <app-breadcrumbs [items]="crumbs" />
+<section class="pt-40">
+  <div class="container">
+    <app-breadcrumbs [items]="crumbs" />
+    <h1 class="display-3 mb-4 capitalize">{{ 'page-project-title' | translate }}</h1>
+    <p>{{ 'page-project-desc' | translate }}</p>
+  </div>
 </section>
 
-<section class="container pb-6">
-  <h1 class="text-4xl font-bold sm:text-5xl">{{ 'page-project-title' | translate }}</h1>
-  <p class="mt-4 max-w-2xl opacity-80">{{ 'page-project-desc' | translate }}</p>
-</section>
+<section class="u-py-5 mt-12">
+  <div class="container">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex flex-wrap justify-center gap-6 lg:justify-start">
+        @for (filter of filters; track filter.value) {
+          <button
+            type="button"
+            (click)="activeFilter.set(filter.value)"
+            class="rounded-lg border border-primary px-6 py-4 text-sm leading-none font-semibold transition-colors"
+            [class]="
+              activeFilter() === filter.value
+                ? 'bg-primary text-white'
+                : 'text-primary hover:bg-primary hover:text-white'
+            "
+          >
+            {{ filter.labelKey | translate }}
+          </button>
+        }
+      </div>
 
-<section class="container pb-20">
-  <div class="flex flex-wrap items-center justify-between gap-4">
-    <div class="flex flex-wrap gap-2">
-      @for (filter of filters; track filter.value) {
-        <button
-          type="button"
-          (click)="setFilter(filter.value)"
-          class="rounded-full border px-4 py-2 text-sm font-medium transition-colors"
-          [class]="
-            activeFilter() === filter.value
-              ? 'border-primary bg-primary text-white'
-              : 'border-primary/40 hover:border-primary'
-          "
-        >
-          {{ filter.labelKey | translate }}
+      <div class="hidden gap-6 lg:flex">
+        <button type="button" (click)="viewMode.set('list')" aria-label="Lista" class="view-toggle">
+          <i class="ph ph-list"></i>
         </button>
-      }
+        <button type="button" (click)="viewMode.set('grid')" aria-label="Grade" class="view-toggle">
+          <i class="ph ph-squares-four"></i>
+        </button>
+      </div>
     </div>
 
-    <div class="hidden gap-3 sm:flex">
-      <button
-        type="button"
-        (click)="setViewMode('list')"
-        class="grid size-10 place-items-center rounded-full bg-white text-lg text-brand-dark shadow-sm"
-        aria-label="Lista"
-      >
-        <i class="ph ph-rows"></i>
-      </button>
-      <button
-        type="button"
-        (click)="setViewMode('grid')"
-        class="grid size-10 place-items-center rounded-full bg-white text-lg text-brand-dark shadow-sm"
-        aria-label="Grade"
-      >
-        <i class="ph ph-squares-four"></i>
-      </button>
+    <div class="mt-12">
+      <app-project-showcase [projects]="projects()" [mode]="viewMode()" [filter]="activeFilter()" />
     </div>
   </div>
-
-  @if (viewMode() === 'list') {
-    <div class="mt-8 divide-y divide-black/5 border-y border-black/5 dark:divide-white/10 dark:border-white/10">
-      <div class="hidden grid-cols-4 gap-4 py-4 text-center text-sm font-semibold opacity-60 sm:grid">
-        <span>{{ 'project-th01' | translate }}</span>
-        <span>{{ 'project-th02' | translate }}</span>
-        <span>{{ 'project-th03' | translate }}</span>
-        <span>{{ 'project-th04' | translate }}</span>
-      </div>
-      @for (project of filteredProjects(); track project.slug) {
-        <a
-          [routerLink]="['/projetos', project.slug]"
-          class="grid grid-cols-2 items-center gap-4 py-6 text-center transition-colors hover:text-primary sm:grid-cols-4"
-        >
-          <span class="text-2xl font-bold sm:text-4xl">{{ project.titulo }}</span>
-          <span class="opacity-70">{{ project.tipoServico }}</span>
-          <span class="capitalize opacity-70">{{ project.tecnologiaPrincipal }}</span>
-          <span class="opacity-70">{{ project.ano }}</span>
-        </a>
-      }
-    </div>
-  } @else {
-    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      @for (project of filteredProjects(); track project.slug) {
-        <a
-          [routerLink]="['/projetos', project.slug]"
-          class="group overflow-hidden rounded-2xl border border-black/5 dark:border-white/10"
-        >
-          <img
-            [src]="project.imagemThumbnailUrl"
-            [alt]="project.titulo"
-            class="h-44 w-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-          <div class="p-4">
-            <p class="font-semibold">{{ project.titulo }}</p>
-            <p class="text-sm opacity-60">{{ project.tecnologiaPrincipal }} &middot; {{ project.ano }}</p>
-          </div>
-        </a>
-      }
-    </div>
-  }
 </section>

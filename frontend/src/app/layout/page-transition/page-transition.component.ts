@@ -21,7 +21,7 @@ export class PageTransitionComponent implements OnInit {
 
   get overlayClass(): string {
     const base =
-      'fixed inset-0 z-[9999] flex items-center justify-center bg-brand-dark [border-radius:50%_50%_0_0/60px_60px_0_0]';
+      'fixed inset-0 z-[9999] flex items-center justify-center bg-secondary dark:bg-[#141517] [border-radius:50%_50%_0_0/60px_60px_0_0]';
     const transition = this.instant()
       ? 'duration-0'
       : `transition-transform duration-[${SLIDE_MS}ms] ease-[cubic-bezier(0.65,0,0.35,1)]`;

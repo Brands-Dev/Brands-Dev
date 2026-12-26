@@ -12,13 +12,14 @@ export interface Project {
   ano: string;
   descricaoCurta: string;
   descricao: string;
+  conteudo: string;
   imagemCapaUrl: string;
   imagemThumbnailUrl: string;
   linkProjeto: string;
   destaque: boolean;
 }
 
-const SHEET_RANGE = 'Projetos!A2:M';
+const SHEET_RANGE = 'Projetos!A2:N';
 const CACHE_KEY = 'projects:list';
 const CACHE_TTL_SECONDS = 300;
 
@@ -37,6 +38,7 @@ function rowToProject(row: string[]): Project {
     imagemThumbnailUrl,
     linkProjeto,
     destaque,
+    conteudo,
   ] = row;
 
   return {
@@ -53,6 +55,7 @@ function rowToProject(row: string[]): Project {
     imagemThumbnailUrl: imagemThumbnailUrl ?? '',
     linkProjeto: linkProjeto ?? '',
     destaque: (destaque ?? '').toUpperCase() === 'TRUE',
+    conteudo: conteudo ?? '',
   };
 }
 
@@ -71,6 +74,7 @@ function projectToRow(project: Project): unknown[] {
     project.imagemThumbnailUrl,
     project.linkProjeto,
     project.destaque ? 'TRUE' : 'FALSE',
+    project.conteudo,
   ];
 }
 
@@ -124,7 +128,7 @@ export async function updateProject(env: Env, project: Project): Promise<boolean
   if (rowIndex === -1) return false;
 
   // +2: range starts at row 2 (header is row 1), rowIndex is 0-based.
-  const targetRange = `Projetos!A${rowIndex + 2}:M${rowIndex + 2}`;
+  const targetRange = `Projetos!A${rowIndex + 2}:N${rowIndex + 2}`;
   await updateRow(env, targetRange, projectToRow(project));
   await invalidateCache(env);
   return true;

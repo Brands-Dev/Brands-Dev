@@ -47,6 +47,7 @@ adminRoute.post('/projetos', async (c) => {
     ano: body.ano ?? '',
     descricaoCurta: body.descricaoCurta ?? '',
     descricao: body.descricao ?? '',
+    conteudo: body.conteudo ?? '',
     imagemCapaUrl: body.imagemCapaUrl ?? '',
     imagemThumbnailUrl: body.imagemThumbnailUrl ?? '',
     linkProjeto: body.linkProjeto ?? '',

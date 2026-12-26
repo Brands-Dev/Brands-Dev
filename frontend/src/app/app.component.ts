@@ -3,10 +3,11 @@ import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './layout/navbar/navbar.component';
 import { FooterComponent } from './layout/footer/footer.component';
 import { PageTransitionComponent } from './layout/page-transition/page-transition.component';
+import { CursorComponent } from './layout/cursor/cursor.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, NavbarComponent, FooterComponent, PageTransitionComponent],
+  imports: [RouterOutlet, NavbarComponent, FooterComponent, PageTransitionComponent, CursorComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })

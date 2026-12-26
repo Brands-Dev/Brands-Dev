@@ -1,10 +1,14 @@
-<nav class="flex items-center gap-2 text-sm opacity-70">
+<ul class="breadcrumbs mb-12">
   @for (item of items(); track item.label; let last = $last) {
-    @if (item.link && !last) {
-      <a [routerLink]="item.link" class="hover:text-primary">{{ item.label }}</a>
-      <span>/</span>
-    } @else {
-      <span [class.opacity-60]="last">{{ item.label }}</span>
-    }
+    <li class="capitalize">
+      @if (item.link && !last) {
+        <a [routerLink]="item.link" class="text-primary dark:text-white">{{ item.label }}</a>
+      } @else {
+        <span class="cursor-no-drop text-primary opacity-50 dark:text-white">{{ item.label }}</span>
+      }
+      @if (!last) {
+        <span class="mx-[15px]">/</span>
+      }
+    </li>
   }
-</nav>
+</ul>

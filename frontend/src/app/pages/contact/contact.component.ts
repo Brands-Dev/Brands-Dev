@@ -6,6 +6,7 @@ import { TranslateService } from '../../core/i18n/translate.service';
 import { environment } from '../../../environments/environment';
 import { SocialLinksComponent } from '../../layout/social-links/social-links.component';
 import { BreadcrumbsComponent } from '../../layout/breadcrumbs/breadcrumbs.component';
+import { ArrowLinkComponent } from '../../shared/arrow-link/arrow-link.component';
 
 declare global {
   interface Window {
@@ -18,7 +19,7 @@ type SubmitState = 'idle' | 'sending' | 'success' | 'error';
 
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule, TranslatePipe, SocialLinksComponent, BreadcrumbsComponent],
+  imports: [ReactiveFormsModule, TranslatePipe, SocialLinksComponent, BreadcrumbsComponent, ArrowLinkComponent],
   templateUrl: './contact.component.html',
 })
 export class ContactComponent implements OnInit {

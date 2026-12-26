@@ -8,6 +8,7 @@ export interface Project {
   ano: string;
   descricaoCurta: string;
   descricao: string;
+  conteudo: string;
   imagemCapaUrl: string;
   imagemThumbnailUrl: string;
   linkProjeto: string;

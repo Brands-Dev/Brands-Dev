@@ -1,7 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Sen:wght@400..800&display=swap");
 @import "tailwindcss";
 @import "@phosphor-icons/web/regular/style.css";
-@import "@fortawesome/fontawesome-free/css/all.min.css";
+@import "@fortawesome/fontawesome-free/css/fontawesome.min.css";
+@import "@fortawesome/fontawesome-free/css/brands.min.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -9,8 +10,10 @@
   --color-primary: #326273;
   --color-primary-light: #4a84a6;
   --color-secondary: #0e3d59;
-  --color-brand-dark: #1f1f1f;
+  --color-brand-dark: #1f1f21;
+  --color-brand-text: #1f1f1f;
   --color-brand-light: #f8f9fa;
+  --color-page-light: #f3f3f3;
 
   --font-sans: "Sen", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
@@ -22,7 +25,19 @@
   }
 
   body {
-    @apply bg-white text-brand-dark dark:bg-brand-dark dark:text-white font-sans transition-colors duration-300;
+    @apply bg-page-light text-brand-text dark:bg-brand-dark dark:text-white font-sans transition-colors duration-300;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-weight: 700;
+    line-height: 1.2;
   }
 }
 
@@ -30,7 +45,7 @@
 .container {
   width: 100%;
   margin-inline: auto;
-  padding-inline: 1rem;
+  padding-inline: 0.75rem;
 }
 @media (min-width: 576px) {
   .container {
@@ -56,6 +71,502 @@
   .container {
     max-width: 1320px;
   }
+}
+
+/* Original IcoMoon font, only for the brand-coloured skill logos. */
+@font-face {
+  font-family: "icomoon";
+  src:
+    url("/fonts/icomoon.woff") format("woff"),
+    url("/fonts/icomoon.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Ported component styles live in the components layer so Tailwind utilities
+   (md:hidden, mx-auto, ...) can still override them, like Bootstrap utilities did. */
+@layer components {
+/* Bootstrap's responsive (RFS) type scale, same values the PHP site renders. */
+.display-2 {
+  font-size: calc(1.625rem + 4.5vw);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.display-3 {
+  font-size: calc(1.575rem + 3.9vw);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.h1,
+.fs-1 {
+  font-size: calc(1.375rem + 1.5vw);
+  line-height: 1.2;
+}
+.h1 {
+  font-weight: 700;
+}
+.h2 {
+  font-size: calc(1.325rem + 0.9vw);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.h4 {
+  font-size: calc(1.275rem + 0.3vw);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.fs-5 {
+  font-size: 1.25rem;
+}
+@media (min-width: 1200px) {
+  .display-2 {
+    font-size: 5rem;
+  }
+  .display-3 {
+    font-size: 4.5rem;
+  }
+  .h1,
+  .fs-1 {
+    font-size: 2.5rem;
+  }
+  .h2 {
+    font-size: 2rem;
+  }
+  .h4 {
+    font-size: 1.5rem;
+  }
+}
+
+.u-py-5 {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.text-outline {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px var(--color-primary);
+}
+
+/* Outlined 404 that fills on hover (original .l-presentation__404). */
+.error-404 {
+  font-size: 10rem;
+  line-height: 0.8;
+  font-weight: 700;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px var(--color-primary);
+  transition: all 0.3s ease-in;
+}
+.error-404:hover {
+  -webkit-text-fill-color: var(--color-primary);
+  -webkit-text-stroke-color: #fff;
+}
+@media (min-width: 992px) {
+  .error-404 {
+    font-size: 20rem;
+  }
+}
+
+/* Pill button with the sliding arrow (original .btn-icon). */
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 35px;
+  height: 60px;
+  width: max-content;
+  padding: 0 2rem 0 4rem;
+  border-radius: 100px;
+  background-color: var(--color-secondary);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 0.15s ease;
+}
+.btn-icon:hover {
+  background-color: #0c344c;
+}
+.btn-icon__arrow {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #fff;
+  color: var(--color-primary);
+  font-size: 1rem;
+}
+.btn-icon__arrow i {
+  position: absolute;
+  transition: transform 0.3s ease;
+}
+.btn-icon__arrow i:last-child {
+  transform: translateX(-50px);
+}
+.btn-icon:hover .btn-icon__arrow i:first-child {
+  transform: translateX(50px);
+}
+.btn-icon:hover .btn-icon__arrow i:last-child {
+  transform: translateX(0);
+}
+.btn-icon--sm {
+  font-size: 1rem;
+}
+@media (max-width: 575.98px) {
+  .btn-icon {
+    font-size: 15px;
+    padding: 0 1rem 0 3rem;
+  }
+}
+
+/* Round outlined social button (original .btn-rs). */
+.btn-rs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-primary);
+  border-radius: 100%;
+  color: var(--color-primary);
+  transition: all 0.3s ease;
+}
+.btn-rs:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+.dark .btn-rs {
+  border-color: #fff;
+  color: #fff;
+}
+.dark .btn-rs:hover {
+  background: #fff;
+  color: var(--color-primary);
+}
+
+.icomoon {
+  font-family: "icomoon" !important;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
+.icon-html5::before { content: "\e92c"; color: #e34f26; }
+.icon-css3::before { content: "\e92b"; color: #1572b6; }
+.icon-javascript::before { content: "\e926"; color: #f7df1e; }
+.icon-sass::before { content: "\e92a"; color: #c69; }
+.icon-jquery::before { content: "\e92f"; color: #0769ad; }
+.icon-wordpress::before { content: "\e930"; color: #21759b; }
+.icon-php::before { content: "\e92e"; color: #777bb4; }
+.icon-mysql::before { content: "\e92d"; color: #4479a1; }
+.icon-docker::before { content: "\e929"; color: #1488c6; }
+.icon-git::before { content: "\e931"; color: #f05032; }
+.icon-node-dot-js::before { content: "\e928"; color: #393; }
+.icon-angular-icon::before { content: "\e933"; }
+
+/* Skill card (original .c-card-skill): icon rises and the name shows on hover. */
+.c-card-skill {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--color-brand-light);
+  color: var(--color-primary);
+  transition: all 0.3s ease;
+}
+.c-card-skill .icomoon {
+  font-size: 50px;
+  transition: 0.3s linear;
+}
+.c-card-skill__title {
+  color: var(--color-primary);
+  transition: 0.3s ease-in-out;
+}
+.skill-progress {
+  width: 100%;
+  height: 13px;
+  background-color: #cdcdcd;
+  transition: all 0.3s ease;
+}
+.skill-progress__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 13px;
+  font-size: 13px;
+  color: #fff;
+  background-color: var(--color-primary);
+  transition: all 0.5s 0.3s ease;
+}
+@media (min-width: 992px) {
+  .c-card-skill .icomoon {
+    transform: translateY(30px);
+  }
+  .c-card-skill__title {
+    opacity: 0;
+  }
+  .c-card-skill:hover {
+    transform: scale(1.05);
+  }
+  .c-card-skill:hover .icomoon {
+    transform: translateY(0);
+  }
+  .c-card-skill:hover .c-card-skill__title {
+    opacity: 1;
+  }
+}
+
+/* Project list row + floating preview that follows the mouse (original .l-projects). */
+.l-projects__text {
+  transition: 0.3s ease;
+}
+.l-projects__item:hover .l-projects__text {
+  opacity: 0.4;
+  transform: scale(1.1);
+}
+.l-projects__hover {
+  position: fixed;
+  z-index: 30;
+  width: 460px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s ease;
+}
+.l-projects__list:hover .l-projects__hover {
+  opacity: 1;
+}
+.l-projects__image {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.l-projects__image::after {
+  content: attr(data-text);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  border-radius: 100px;
+  font-size: 12px;
+  color: #fff;
+  background-color: var(--color-primary);
+}
+
+/* Project grid card (original .c-card-projects). */
+.c-card-projects {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  border: 1px solid #dee2e6;
+}
+.dark .c-card-projects {
+  border-color: #495057;
+}
+.c-card-projects__image {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  transition: all 0.2s ease-in;
+}
+.c-card-projects__hover {
+  position: absolute;
+  inset: 0;
+  bottom: -15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 0 2rem 2rem 2rem;
+  background: linear-gradient(0deg, #1f1f1f 20%, transparent 80%);
+  transition: all 0.3s ease;
+}
+.c-card-projects:hover .c-card-projects__image {
+  transform: scale(1.05);
+}
+.c-card-projects:hover .c-card-projects__hover {
+  opacity: 1;
+  bottom: 0;
+}
+@media (min-width: 992px) {
+  .c-card-projects__hover {
+    opacity: 0;
+  }
+}
+
+/* Round list/grid toggles on the projects page (original #projetos [class*="icon-"]). */
+.view-toggle {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  border-radius: 100px;
+  font-size: 1.25rem;
+  line-height: 1;
+  background: var(--color-primary);
+  color: #fff;
+  transition: all 0.3s ease;
+}
+.view-toggle:hover {
+  background: #fff;
+  color: var(--color-primary);
+}
+.dark .view-toggle {
+  background: #fff;
+  color: var(--color-primary);
+}
+.dark .view-toggle:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Breadcrumbs with the hairline running off to the left edge (original #breadcrumbs). */
+.breadcrumbs {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.breadcrumbs::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  right: calc(100% + 30px);
+  width: 100vw;
+  height: 1px;
+  background-color: #2928274d;
+}
+.dark .breadcrumbs::before {
+  background-color: #fff;
+}
+
+/* Two-column zig-zag timeline (original .l-quem__timeline): cards are 5/12 wide with
+   space-around, so the centre line sits 10% of a card's width beyond its inner edge. */
+.timeline-dot-left,
+.timeline-dot-right {
+  left: calc(19px - 10% - 7.5px);
+}
+@media (min-width: 768px) {
+  .timeline-dot-left {
+    left: auto;
+    right: calc(-10% - 7.5px);
+  }
+  .timeline-dot-right {
+    left: calc(-10% - 7.5px);
+  }
+  .timeline-offset {
+    margin-top: 100px;
+  }
+}
+
+/* Staggered three-line hamburger that turns into an X (original .navbar-toggler). */
+.navbar-toggler {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  justify-content: space-evenly;
+  width: 40px;
+  height: 40px;
+}
+.navbar-toggler__icon {
+  height: 2.5px;
+  background-color: #292827;
+  transition: all 0.3s ease;
+}
+.dark .navbar-toggler__icon {
+  background-color: #fff;
+}
+.navbar-toggler__icon:nth-of-type(1) {
+  width: 100%;
+}
+.navbar-toggler__icon:nth-of-type(2) {
+  width: 70%;
+}
+.navbar-toggler__icon:nth-of-type(3) {
+  width: 35%;
+}
+.navbar-toggler:hover .navbar-toggler__icon {
+  width: 100%;
+}
+.navbar-toggler.ativo .navbar-toggler__icon:nth-of-type(1) {
+  transform: rotate(45deg) translate(8px, 10px);
+}
+.navbar-toggler.ativo .navbar-toggler__icon:nth-of-type(2) {
+  opacity: 0;
+}
+.navbar-toggler.ativo .navbar-toggler__icon:nth-of-type(3) {
+  width: 100%;
+  transform: rotate(-45deg) translate(5px, -8px);
+}
+
+/* Custom cursor (original .cursor / .cursor-dot). */
+.cursor,
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  /* behind content, like the original, so the filled hover state never covers link text */
+  z-index: -1;
+  border-radius: 100px;
+  pointer-events: none;
+}
+.cursor {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-primary);
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.cursor-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-primary);
+  transform: translate(15px, 15px);
+}
+
+/* Project detail labels (original .single-cat/.single-year/.single-lang). */
+.project-label {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+@media (min-width: 1200px) {
+  .project-label {
+    font-size: 26px;
+  }
+}
+
+/* Rich project content coming from the sheet (original .entry-content-post). */
+.entry-content h2 {
+  font-size: calc(1.325rem + 0.9vw);
+  margin: 0.5rem 0;
+}
+@media (min-width: 1200px) {
+  .entry-content h2 {
+    font-size: 2rem;
+  }
+}
+.entry-content p {
+  margin-bottom: 1rem;
+}
+.entry-content ul {
+  list-style: disc;
+  padding-left: 2rem;
+  margin-bottom: 1rem;
+}
+/* Angular's sanitizer strips the inline style="width:100%" the content uses. */
+.entry-content img {
+  width: 100%;
+}
+.entry-content code {
+  font-size: 0.875em;
+  color: #d63384;
+}
 }
 
 ::view-transition-old(root),

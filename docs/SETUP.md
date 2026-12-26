@@ -67,13 +67,23 @@ configurados, o Worker lê/escreve direto na planilha. Duas abas são esperadas:
 
 **Aba `Projetos`** (cabeçalho na linha 1, dados a partir da linha 2):
 
-| A  | B    | C      | D          | E            | F                     | G   | H               | I         | J               | K                   | L           | M        |
-|----|------|--------|------------|--------------|-----------------------|-----|-----------------|-----------|-----------------|---------------------|-------------|----------|
-| id | slug | titulo | categorias | tipo_servico | tecnologia_principal  | ano | descricao_curta | descricao | imagem_capa_url | imagem_thumbnail_url| link_projeto| destaque |
+| A  | B    | C      | D          | E            | F                     | G   | H               | I         | J               | K                   | L           | M        | N        |
+|----|------|--------|------------|--------------|-----------------------|-----|-----------------|-----------|-----------------|---------------------|-------------|----------|----------|
+| id | slug | titulo | categorias | tipo_servico | tecnologia_principal  | ano | descricao_curta | descricao | imagem_capa_url | imagem_thumbnail_url| link_projeto| destaque | conteudo |
 
-- `categorias`: valores separados por vírgula (ex.: `wordpress,php`)
+- `categorias`: valores separados por vírgula (ex.: `wordpress,bootstrap`) — são as classes que o filtro da página de projetos usa (`wordpress`, `php`, `bootstrap`, `html-css`, `angular`)
+- `tecnologia_principal`: use hífen no lugar de espaço (ex.: `html5-css3`)
 - `destaque`: `TRUE` ou `FALSE`
 - `imagem_capa_url` / `imagem_thumbnail_url`: URL pública (R2) da imagem
+- `conteudo`: HTML da seção abaixo da descrição na página do projeto (títulos, listas, a imagem "full page"…), igual ao campo `content` do banco antigo
+
+## Imagens e documentos
+
+Hoje as imagens e o `CV.pdf` ficam na pasta `uploads/` da raiz do repositório
+(a mesma do site PHP). O Angular serve essa pasta em `/uploads/...` sem
+duplicar arquivos (`assets` em `frontend/angular.json`), então os caminhos são
+os mesmos do site atual. Quando os projetos passarem a ser cadastrados pelo
+admin, as imagens novas vão para o R2 e a planilha guarda a URL do R2.
 
 **Aba `Contatos`** (só leitura/registro, preenchida automaticamente pelo
 formulário de contato): `timestamp, nome, email, telefone, motivo, onde_encontrou, assunto, mensagem`.

@@ -2,6 +2,7 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  HostListener,
   OnDestroy,
   OnInit,
   ViewChild,
@@ -15,15 +16,25 @@ import { ProjectsService } from '../../core/projects.service';
 import { Project } from '../../core/project.model';
 import { SocialLinksComponent } from '../../layout/social-links/social-links.component';
 import { ParticlesBackgroundComponent } from '../../layout/particles-background/particles-background.component';
+import { ArrowLinkComponent } from '../../shared/arrow-link/arrow-link.component';
+import { ProjectShowcaseComponent } from '../../shared/project-showcase/project-showcase.component';
 
 interface Skill {
   name: string;
   icon: string;
+  level: string;
 }
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, TranslatePipe, SocialLinksComponent, ParticlesBackgroundComponent],
+  imports: [
+    RouterLink,
+    TranslatePipe,
+    SocialLinksComponent,
+    ParticlesBackgroundComponent,
+    ArrowLinkComponent,
+    ProjectShowcaseComponent,
+  ],
   templateUrl: './home.component.html',
 })
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
@@ -32,22 +43,30 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   @ViewChild('profession') professionEl!: ElementRef<HTMLElement>;
 
+  // Same names, icons and levels as the live site's skills table.
   readonly skills: Skill[] = [
-    { name: 'HTML5', icon: 'fa-brands fa-html5' },
-    { name: 'CSS3', icon: 'fa-brands fa-css3-alt' },
-    { name: 'JavaScript', icon: 'fa-brands fa-square-js' },
-    { name: 'Sass', icon: 'fa-brands fa-sass' },
-    { name: 'jQuery', icon: 'fa-solid fa-code' },
-    { name: 'WordPress', icon: 'fa-brands fa-wordpress' },
-    { name: 'PHP', icon: 'fa-brands fa-php' },
-    { name: 'MySQL', icon: 'fa-solid fa-database' },
-    { name: 'Docker', icon: 'fa-brands fa-docker' },
-    { name: 'Git', icon: 'fa-brands fa-git-alt' },
-    { name: 'Node.js', icon: 'fa-brands fa-node-js' },
-    { name: 'Angular', icon: 'fa-brands fa-angular' },
+    { name: 'Html', icon: 'icon-html5', level: '80%' },
+    { name: 'Css', icon: 'icon-css3', level: '78%' },
+    { name: 'JavaScript', icon: 'icon-javascript', level: '53%' },
+    { name: 'Sass', icon: 'icon-sass', level: '74%' },
+    { name: 'jQuery', icon: 'icon-jquery', level: '47%' },
+    { name: 'WordPress', icon: 'icon-wordpress', level: '86%' },
+    { name: 'Php', icon: 'icon-php', level: '68%' },
+    { name: 'MySQL', icon: 'icon-mysql', level: '60%' },
+    { name: 'Docker', icon: 'icon-docker', level: '8%' },
+    { name: 'Git', icon: 'icon-git', level: '64%' },
+    { name: 'NodeJS', icon: 'icon-node-dot-js', level: '18%' },
+    { name: 'Angular', icon: 'icon-angular-icon', level: '40%' },
   ];
 
+  readonly hoveredLevel = signal<string | null>(null);
+  readonly scrolled = signal(false);
   readonly featuredProjects = signal<Project[]>([]);
+
+  @HostListener('window:scroll')
+  onScroll(): void {
+    this.scrolled.set(window.scrollY > 50);
+  }
 
   ngOnInit(): void {
     this.projectsService.list().subscribe({
