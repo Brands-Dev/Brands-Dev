@@ -34,7 +34,7 @@
 <section id="about" class="u-py-5">
   <div class="container u-py-5">
     <div class="flex flex-col items-center justify-between gap-6 lg:flex-row">
-      <div class="text-center xl:text-left">
+      <div class="text-center xl:text-left" appWow="bounceInLeft" wowDuration=".8s" wowDelay=".8s">
         <img
           src="/img/lucas_brandao.webp"
           alt="Lucas Brandão"
@@ -42,7 +42,7 @@
         />
       </div>
 
-      <div class="text-center lg:w-7/12 lg:text-left">
+      <div class="text-center lg:w-7/12 lg:text-left" appWow="bounceInRight" wowDuration=".8s" wowDelay=".8s">
         <h2 class="h2 mb-6">
           {{ 'why-title01' | translate }} <span class="text-primary">layouts</span>{{ 'why-title02' | translate }}
           <span class="text-primary">{{ 'why-title03' | translate }}</span> {{ 'why-title04' | translate }}
@@ -76,10 +76,12 @@
 <!-- Skills (original sc-skills) -->
 <section>
   <div class="container u-py-5">
-    <h2 class="h1 mb-4 text-primary dark:text-white">{{ 'skill-title' | translate }}</h2>
-    <p class="lg:w-3/4">{{ 'skill-desc' | translate }}</p>
+    <h2 class="h1 mb-4 text-primary dark:text-white" appWow="fadeInUp" wowDuration=".8s" wowDelay=".5s">
+      {{ 'skill-title' | translate }}
+    </h2>
+    <p class="lg:w-3/4" appWow="fadeInUp" wowDuration=".8s" wowDelay=".8s">{{ 'skill-desc' | translate }}</p>
 
-    <div class="mt-12 hidden lg:block">
+    <div class="mt-12 hidden lg:block" appWow="fadeInUp" wowDuration=".8s" wowDelay="1s">
       <div class="skill-progress" [style.opacity]="hoveredLevel() ? 1 : 0">
         <div class="skill-progress__bar" [style.width]="hoveredLevel() ?? '0'">{{ hoveredLevel() ?? '0%' }}</div>
         <p class="text-sm">{{ 'skill-legend' | translate }}</p>
@@ -87,7 +89,12 @@
       <p class="mt-2 text-center">{{ 'skill-hover' | translate }}</p>
     </div>
 
-    <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+    <div
+      class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6"
+      appWow="fadeInUp"
+      wowDuration=".8s"
+      wowDelay="1.2s"
+    >
       @for (skill of skills; track skill.name) {
         <div
           class="c-card-skill px-4 py-6 text-center"
@@ -106,7 +113,7 @@
 </section>
 
 <!-- Projects (original sc-projetos) -->
-<section>
+<section appWow="fadeInUp" wowDuration=".7s" wowDelay=".7s">
   <div class="container u-py-5 text-center">
     <h2 class="h2 mb-12 text-primary dark:text-white">{{ 'project-title' | translate }}</h2>
 
@@ -120,7 +127,7 @@
 
 <!-- End (original sc-end) -->
 <section class="u-py-5 lg:flex lg:h-screen lg:items-center lg:justify-center">
-  <div class="u-py-5 text-center">
+  <div class="u-py-5 text-center" appWow="flipInX" wowDuration="1s" wowDelay=".5s">
     <h2 class="display-3">
       {{ 'end-title01' | translate }} <br />
       {{ 'end-title02' | translate }}

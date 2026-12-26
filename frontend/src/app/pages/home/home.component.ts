@@ -18,6 +18,7 @@ import { SocialLinksComponent } from '../../layout/social-links/social-links.com
 import { ParticlesBackgroundComponent } from '../../layout/particles-background/particles-background.component';
 import { ArrowLinkComponent } from '../../shared/arrow-link/arrow-link.component';
 import { ProjectShowcaseComponent } from '../../shared/project-showcase/project-showcase.component';
+import { WowDirective } from '../../shared/wow.directive';
 
 interface Skill {
   name: string;
@@ -34,6 +35,7 @@ interface Skill {
     ParticlesBackgroundComponent,
     ArrowLinkComponent,
     ProjectShowcaseComponent,
+    WowDirective,
   ],
   templateUrl: './home.component.html',
 })

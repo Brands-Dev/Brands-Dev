@@ -4,6 +4,8 @@
 
 <app-navbar />
 
-<router-outlet />
+<div #page style="--animate-duration: 1.5s" (animationend)="onAnimationEnd($event)">
+  <router-outlet />
 
-<app-footer />
+  <app-footer />
+</div>

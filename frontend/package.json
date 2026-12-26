@@ -23,6 +23,7 @@
     "@tsparticles/angular": "^4.6.0",
     "@tsparticles/engine": "^4.6.0",
     "@tsparticles/slim": "^4.6.0",
+    "animate.css": "^4.1.1",
     "isotope-layout": "^3.0.6",
     "postcss": "^8.5.35",
     "rxjs": "~7.8.0",
