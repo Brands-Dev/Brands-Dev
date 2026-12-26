@@ -36,18 +36,20 @@ export async function sendContactEmail(env: Env, data: ContactEmailData): Promis
     </ul>
   `;
 
-  await fetch('https://api.resend.com/emails', {
+  const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${env.RESEND_API_KEY}`,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: 'BrandsDev <contato@brandsdev.com.br>',
+      from: env.CONTACT_FROM_EMAIL,
       to: env.CONTACT_TO_EMAIL,
       reply_to: data.email,
       subject: `Novo contato: ${data.assunto}`,
       html,
     }),
   });
+  // fetch doesn't throw on 4xx/5xx: surface Resend's reason (e.g. unverified domain) in the logs.
+  if (!response.ok) throw new Error(`Resend ${response.status}: ${await response.text()}`);
 }

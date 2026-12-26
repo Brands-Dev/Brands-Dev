@@ -63,6 +63,28 @@ npx wrangler secret put RESEND_API_KEY
 - `RESEND_API_KEY` é opcional: sem ela as mensagens ficam salvas no D1 e aparecem em
   `/admin/mensagens`, só não chega o e-mail de aviso.
 
+### E-mail de aviso (Resend)
+
+Sem domínio verificado, o Resend só envia **de** `onboarding@resend.dev` e só **para** o
+e-mail da sua conta no Resend. É assim que o `wrangler.toml` vem configurado
+(`CONTACT_FROM_EMAIL` e `CONTACT_TO_EMAIL`).
+
+Para enviar como `contato@brandsdev.com.br` e para qualquer endereço:
+
+1. Resend → Domains → Add Domain → `brandsdev.com.br`.
+2. Ele mostra registros DNS (MX, TXT de SPF e DKIM). Como o domínio está na Cloudflare,
+   use o botão de configurar automaticamente com a Cloudflare, ou crie os registros em
+   Cloudflare Dashboard → DNS. Aguarde o status **Verified**.
+3. No `wrangler.toml`, troque e publique (`npm run deploy`):
+
+   ```toml
+   CONTACT_FROM_EMAIL = "BrandsDev <contato@brandsdev.com.br>"
+   CONTACT_TO_EMAIL = "o-endereço-que-deve-receber@exemplo.com"
+   ```
+
+Se o e-mail não chegar, `npx wrangler tail` mostra o motivo que o Resend devolveu
+(linha "Falha ao enviar e-mail de contato").
+
 Cada `secret put` vale na hora, sem novo deploy. Até as chaves do Turnstile estarem
 configuradas, o formulário de contato recusa os envios e o painel não deixa entrar
 sem `ADMIN_PASSWORD`.
@@ -108,6 +130,7 @@ no banco local e o `npm run deploy` aplica em produção.
 |------------------------|-----------------------------------|----------|
 | `ADMIN_USERNAME`       | `wrangler.toml` [vars]            | não      |
 | `CONTACT_TO_EMAIL`     | `wrangler.toml` [vars]            | não      |
+| `CONTACT_FROM_EMAIL`   | `wrangler.toml` [vars]            | não      |
 | `R2_PUBLIC_URL`        | `wrangler.toml` [vars]            | não      |
 | `ADMIN_PASSWORD`       | `wrangler secret put`             | sim      |
 | `JWT_SECRET`           | `wrangler secret put`             | sim      |
