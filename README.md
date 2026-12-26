@@ -8,7 +8,6 @@ site PHP do repositório `BrandsDeveloper/BrandsDev`.
 | `src/`, `public/`     | Site: Angular 19 + Tailwind v4                                  |
 | `server/`             | API em `/api` (projetos, categorias, contato, admin, upload)    |
 | `server/migrations/`  | Tabelas e dados iniciais do banco D1                            |
-| `uploads/`            | Imagens dos projetos atuais e CV, servidas em `/uploads/...`    |
 | `wrangler.toml`       | Configuração do Worker da Cloudflare                            |
 | `docs/`               | Como rodar local e fazer deploy                                 |
 

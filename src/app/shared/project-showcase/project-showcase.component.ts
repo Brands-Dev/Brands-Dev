@@ -35,7 +35,7 @@ export class ProjectShowcaseComponent {
   // Like the original, the list (and its hover preview) only exists on large screens.
   readonly effectiveMode = computed<ShowcaseMode>(() => (this.isLg() ? this.mode() : 'grid'));
 
-  readonly previewImage = signal('/uploads/home.webp');
+  readonly previewImage = signal('/img/home.webp');
   readonly previewTop = signal(0);
   readonly previewLeft = signal(0);
 

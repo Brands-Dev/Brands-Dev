@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
@@ -23,6 +23,9 @@ export interface ContactMessage {
 /** Admin-only endpoints; the token is added by adminAuthInterceptor. */
 @Injectable({ providedIn: 'root' })
 export class AdminService {
+  /** Unread contact messages, shown on the Mensagens tab. */
+  readonly unread = signal(0);
+
   private http = inject(HttpClient);
   private base = `${environment.apiBaseUrl}/api/admin`;
 
@@ -50,6 +53,11 @@ export class AdminService {
 
   updateCategory(category: Category): Observable<Category> {
     return this.http.put<Category>(`${this.base}/categorias/${encodeURIComponent(category.slug)}`, category);
+  }
+
+  /** Saves the category order shown in the list (first = ordem 1). */
+  reorderCategories(slugs: string[]): Observable<void> {
+    return this.http.put<void>(`${this.base}/categorias/ordem`, { slugs });
   }
 
   deleteCategory(slug: string): Observable<void> {

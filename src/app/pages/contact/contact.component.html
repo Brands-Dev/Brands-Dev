@@ -55,8 +55,13 @@
           <label class="block">
             <span class="text-sm font-medium opacity-80">{{ 'form-tel' | translate }}</span>
             <input
-              type="text"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel"
+              placeholder="(11) 91234-5678"
+              maxlength="15"
               formControlName="tel"
+              (input)="maskPhone()"
               class="mt-1.5 w-full rounded-xl border border-black/10 dark:border-white/10 bg-transparent px-4 py-2.5 outline-none transition-colors focus:border-primary"
             />
           </label>

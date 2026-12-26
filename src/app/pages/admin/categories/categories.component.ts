@@ -4,12 +4,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { AdminService } from '../../../core/admin.service';
 import { CategoriesService, Category } from '../../../core/categories.service';
 import { ProjectsService } from '../../../core/projects.service';
-import { AdminNavComponent } from '../../../shared/admin-nav/admin-nav.component';
 import { slugify } from '../project-form/project-form.component';
 
 @Component({
   selector: 'app-admin-categories',
-  imports: [ReactiveFormsModule, FormsModule, AdminNavComponent],
+  imports: [ReactiveFormsModule, FormsModule],
   templateUrl: './categories.component.html',
 })
 export class CategoriesComponent implements OnInit {
@@ -25,6 +24,11 @@ export class CategoriesComponent implements OnInit {
   readonly busy = signal<string | null>(null);
   readonly notice = signal<{ type: 'ok' | 'error'; text: string } | null>(null);
   private slugTouched = false;
+
+  /** Row being dragged, and the row whose handle is pressed (only that row is draggable). */
+  readonly dragging = signal<string | null>(null);
+  readonly handle = signal<string | null>(null);
+  private orderBeforeDrag = '';
 
   readonly form = this.fb.nonNullable.group({
     nomePt: ['', Validators.required],
@@ -101,6 +105,57 @@ export class CategoriesComponent implements OnInit {
       error: (err: HttpErrorResponse) => {
         this.busy.set(null);
         this.showError(err.error?.error ?? 'Não foi possível excluir a categoria.');
+      },
+    });
+  }
+
+  startDrag(event: DragEvent, slug: string): void {
+    this.dragging.set(slug);
+    this.orderBeforeDrag = this.order();
+    event.dataTransfer?.setData('text/plain', slug);
+    if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
+  }
+
+  dragOver(event: DragEvent, target: string): void {
+    const slug = this.dragging();
+    if (!slug) return;
+    event.preventDefault();
+    if (slug !== target) this.moveTo(slug, this.categories().findIndex((c) => c.slug === target));
+  }
+
+  endDrag(): void {
+    this.dragging.set(null);
+    this.handle.set(null);
+    this.saveOrder(this.orderBeforeDrag);
+  }
+
+  moveBy(slug: string, delta: number): void {
+    const before = this.order();
+    this.moveTo(slug, this.categories().findIndex((c) => c.slug === slug) + delta);
+    this.saveOrder(before);
+  }
+
+  private moveTo(slug: string, index: number): void {
+    this.categories.update((list) => {
+      if (index < 0 || index >= list.length) return list;
+      const rest = list.filter((c) => c.slug !== slug);
+      rest.splice(index, 0, list.find((c) => c.slug === slug)!);
+      return rest;
+    });
+  }
+
+  private order(): string {
+    return this.categories().map((c) => c.slug).join(',');
+  }
+
+  private saveOrder(before: string): void {
+    if (this.order() === before) return;
+    this.categories().forEach((category, index) => (category.ordem = index + 1));
+    this.admin.reorderCategories(this.categories().map((c) => c.slug)).subscribe({
+      next: () => this.notice.set({ type: 'ok', text: 'Ordem salva.' }),
+      error: (err: HttpErrorResponse) => {
+        this.showError(err.error?.error ?? 'Não foi possível salvar a ordem.');
+        this.load();
       },
     });
   }

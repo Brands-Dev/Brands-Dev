@@ -83,12 +83,18 @@ export class ContactComponent implements OnInit, OnDestroy {
   readonly form = this.fb.nonNullable.group({
     nome: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
-    tel: ['', Validators.required],
+    tel: ['', [Validators.required, Validators.pattern(/^\(\d{2}\) \d{4,5}-\d{4}$/)]],
     assunto: ['', Validators.required],
     motivo: ['', Validators.required],
     encontrou: ['', Validators.required],
     mensagem: ['', Validators.required],
   });
+
+  /** Formats the phone as (11) 4002-8922 or (11) 91234-5678 while typing. */
+  maskPhone(): void {
+    const control = this.form.controls.tel;
+    control.setValue(formatPhone(control.value), { emitEvent: false });
+  }
 
   ngOnInit(): void {
     this.mountCaptcha();
@@ -165,4 +171,12 @@ export class ContactComponent implements OnInit, OnDestroy {
     this.turnstileToken.set('');
     if (this.widgetId) this.turnstile?.reset(this.widgetId);
   }
+}
+
+export function formatPhone(value: string): string {
+  const d = value.replace(/\D/g, '').slice(0, 11);
+  if (d.length <= 2) return d.length ? `(${d}` : '';
+  const split = d.length === 11 ? 7 : 6; // mobile numbers have 9 digits after the area code
+  if (d.length <= split) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  return `(${d.slice(0, 2)}) ${d.slice(2, split)}-${d.slice(split)}`;
 }

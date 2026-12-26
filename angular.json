@@ -27,11 +27,6 @@
               {
                 "glob": "**/*",
                 "input": "public"
-              },
-              {
-                "glob": "**/*",
-                "input": "uploads",
-                "output": "uploads"
               }
             ],
             "styles": [

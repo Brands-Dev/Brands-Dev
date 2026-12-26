@@ -8,6 +8,7 @@ import {
   createCategory,
   deleteCategory,
   listCategories,
+  reorderCategories,
   updateCategory,
   type Category,
 } from '../lib/category-repo';
@@ -126,6 +127,18 @@ adminRoute.post('/categorias', async (c) => {
 
   await createCategory(c.env, category);
   return c.json(category, 201);
+});
+
+// Registered before /categorias/:slug so "ordem" isn't read as a slug.
+adminRoute.put('/categorias/ordem', async (c) => {
+  const body = await c.req.json<{ slugs?: unknown }>().catch(() => ({}) as { slugs?: unknown });
+  const slugs = Array.isArray(body.slugs) ? body.slugs.filter((s): s is string => typeof s === 'string') : [];
+  const current = (await listCategories(c.env)).map((category) => category.slug);
+  const sameSet = slugs.length === current.length && new Set(slugs).size === slugs.length && slugs.every((s) => current.includes(s));
+  if (!sameSet) return c.json({ error: 'A lista deve ter todas as categorias, uma vez cada.' }, 400);
+
+  await reorderCategories(c.env, slugs);
+  return c.body(null, 204);
 });
 
 adminRoute.put('/categorias/:slug', async (c) => {

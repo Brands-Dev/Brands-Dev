@@ -1,52 +1,46 @@
-<section class="pt-40 pb-20">
-  <div class="container">
-    <app-admin-nav title="Mensagens" />
+@if (error()) {
+  <p class="mt-6 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">{{ error() }}</p>
+}
 
-    @if (error()) {
-      <p class="mt-6 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">{{ error() }}</p>
+<div class="mt-8 space-y-4">
+  @if (loading()) {
+    <p class="admin-card p-8 text-center opacity-60">Carregando…</p>
+  } @else {
+    @for (message of messages(); track message.id) {
+      <article class="admin-card p-6" [class.admin-card--unread]="!message.lida">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div class="min-w-0">
+            <p class="flex flex-wrap items-center gap-2 text-lg" [class.font-bold]="!message.lida" [class.font-semibold]="message.lida">
+              {{ message.assunto }}
+              @if (!message.lida) {
+                <span class="rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-white">nova</span>
+              }
+            </p>
+            <p class="text-sm opacity-70">
+              {{ message.nome }} · <a [href]="'mailto:' + message.email" class="text-primary hover:underline">{{ message.email }}</a> ·
+              {{ message.tel }}
+            </p>
+            <p class="mt-1 text-xs opacity-60">
+              {{ message.criadoEm | date: "dd/MM/yyyy 'às' HH:mm" }} · {{ message.motivo | translate }} ·
+              encontrou por {{ message.encontrou | translate }}
+            </p>
+          </div>
+          <div class="flex shrink-0 gap-2">
+            <a [href]="replyLink(message)" class="admin-icon-btn" title="Responder por e-mail">
+              <i class="ph ph-arrow-bend-up-left"></i>
+            </a>
+            <button type="button" (click)="toggleRead(message)" class="admin-icon-btn" [title]="message.lida ? 'Marcar como não lida' : 'Marcar como lida'">
+              <i class="ph" [class]="message.lida ? 'ph-envelope-simple' : 'ph-envelope-open'"></i>
+            </button>
+            <button type="button" (click)="remove(message)" class="admin-icon-btn hover:border-red-500! hover:text-red-500!" title="Excluir">
+              <i class="ph ph-trash"></i>
+            </button>
+          </div>
+        </div>
+        <p class="mt-4 whitespace-pre-line">{{ message.mensagem }}</p>
+      </article>
+    } @empty {
+      <p class="admin-card p-8 text-center opacity-60">Nenhuma mensagem recebida ainda.</p>
     }
-
-    <div class="mt-8 space-y-4">
-      @if (loading()) {
-        <p class="admin-card p-8 text-center opacity-60">Carregando…</p>
-      } @else {
-        @for (message of messages(); track message.id) {
-          <article class="admin-card p-6" [class.admin-card--unread]="!message.lida">
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-              <div class="min-w-0">
-                <p class="flex flex-wrap items-center gap-2 text-lg" [class.font-bold]="!message.lida" [class.font-semibold]="message.lida">
-                  {{ message.assunto }}
-                  @if (!message.lida) {
-                    <span class="rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-white">nova</span>
-                  }
-                </p>
-                <p class="text-sm opacity-70">
-                  {{ message.nome }} · <a [href]="'mailto:' + message.email" class="text-primary hover:underline">{{ message.email }}</a> ·
-                  {{ message.tel }}
-                </p>
-                <p class="mt-1 text-xs opacity-60">
-                  {{ message.criadoEm | date: "dd/MM/yyyy 'às' HH:mm" }} · {{ message.motivo | translate }} ·
-                  encontrou por {{ message.encontrou | translate }}
-                </p>
-              </div>
-              <div class="flex shrink-0 gap-2">
-                <a [href]="replyLink(message)" class="admin-icon-btn" title="Responder por e-mail">
-                  <i class="ph ph-arrow-bend-up-left"></i>
-                </a>
-                <button type="button" (click)="toggleRead(message)" class="admin-icon-btn" [title]="message.lida ? 'Marcar como não lida' : 'Marcar como lida'">
-                  <i class="ph" [class]="message.lida ? 'ph-envelope-simple' : 'ph-envelope-open'"></i>
-                </button>
-                <button type="button" (click)="remove(message)" class="admin-icon-btn hover:border-red-500! hover:text-red-500!" title="Excluir">
-                  <i class="ph ph-trash"></i>
-                </button>
-              </div>
-            </div>
-            <p class="mt-4 whitespace-pre-line">{{ message.mensagem }}</p>
-          </article>
-        } @empty {
-          <p class="admin-card p-8 text-center opacity-60">Nenhuma mensagem recebida ainda.</p>
-        }
-      }
-    </div>
-  </div>
-</section>
+  }
+</div>

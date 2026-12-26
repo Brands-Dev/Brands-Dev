@@ -5,6 +5,7 @@ import { NavbarComponent } from './layout/navbar/navbar.component';
 import { FooterComponent } from './layout/footer/footer.component';
 import { PageTransitionComponent } from './layout/page-transition/page-transition.component';
 import { CursorComponent } from './layout/cursor/cursor.component';
+import { isAdminTabSwitch } from './core/admin-tabs';
 
 const PAGE_ENTRANCE = ['animated', 'fadeInUpBig'];
 
@@ -19,9 +20,14 @@ export class AppComponent {
 
   constructor() {
     // Original .wrapper-content "wow fadeInUpBig" (1.5s), replayed on every navigation.
+    // Admin tabs slide their own content instead.
+    let previousUrl = '';
     const subscription = inject(Router)
       .events.pipe(filter((event) => event instanceof NavigationEnd))
-      .subscribe(() => this.playEntrance());
+      .subscribe((event) => {
+        if (!isAdminTabSwitch(previousUrl, event.urlAfterRedirects)) this.playEntrance();
+        previousUrl = event.urlAfterRedirects;
+      });
     inject(DestroyRef).onDestroy(() => subscription.unsubscribe());
   }
 

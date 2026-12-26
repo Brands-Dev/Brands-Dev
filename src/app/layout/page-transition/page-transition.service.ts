@@ -1,5 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { CanActivateChildFn } from '@angular/router';
+import { CanActivateChildFn, Router } from '@angular/router';
+import { isAdminTabSwitch } from '../../core/admin-tabs';
 
 export const SLIDE_MS = 450;
 export const FLATTEN_MS = 120;
@@ -54,7 +55,9 @@ const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, 
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
 /** Holds every navigation until the curtain fully covers the old page. */
-export const coverBeforeNavigate: CanActivateChildFn = async (route) => {
+export const coverBeforeNavigate: CanActivateChildFn = async (route, state) => {
+  // Runs once per activated route: only the leaf covers. Admin tabs swap without the curtain.
+  if (route.firstChild || isAdminTabSwitch(inject(Router).url, state.url)) return true;
   await inject(PageTransitionService).cover((route.data['title'] as string) ?? '');
   return true;
 };

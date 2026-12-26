@@ -45,6 +45,12 @@ export async function updateCategory(env: Env, category: Category): Promise<bool
 }
 
 /** How many projects still use the category. */
+/** Saves the given order: the first slug gets ordem 1, the next 2, and so on. */
+export async function reorderCategories(env: Env, slugs: string[]): Promise<void> {
+  const statement = env.DB.prepare('UPDATE categories SET ordem = ? WHERE slug = ?');
+  await env.DB.batch(slugs.map((slug, index) => statement.bind(index + 1, slug)));
+}
+
 export async function categoryUsage(env: Env, slug: string): Promise<number> {
   const row = await env.DB.prepare(
     'SELECT COUNT(*) AS total FROM projects WHERE EXISTS (SELECT 1 FROM json_each(projects.categorias) WHERE value = ?)',

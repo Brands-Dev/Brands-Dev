@@ -4,7 +4,6 @@
 src/, public/        Site Angular 19 + Tailwind v4
 server/              API (/api), roda no mesmo Cloudflare Worker que serve o site
 server/migrations/   Tabelas e dados iniciais do banco D1
-uploads/             Imagens dos projetos e CV
 wrangler.toml        Configuração do Worker
 ```
 
@@ -88,9 +87,21 @@ npx wrangler d1 execute brandsdev --local --command "SELECT slug, titulo, ano FR
 
 ## Imagens e documentos
 
-As imagens dos projetos atuais e o `CV.pdf` ficam na pasta `uploads/` da raiz do
-repositório (copiada do site PHP, mesmos caminhos). O build copia essa pasta para o site
-(`assets` em `angular.json`), servida em `/uploads/...`. As imagens novas, enviadas
-pelo painel, vão para o R2.
+Imagens dos projetos e o `CV.pdf` ficam no bucket R2 `brandsdev-uploads`, servido em
+`https://cdn.brandsdev.com.br/<caminho>` (ex.: `https://cdn.brandsdev.com.br/lion/lion.webp`).
+Imagens fixas do layout (logo, fotos, fundos) ficam em `public/img/` e vão junto com o site.
+
+Para colocar uma imagem no bucket:
+
+- **Pelo painel** (o normal): no formulário do projeto, "Enviar imagem" ou "Inserir imagem"
+  no conteúdo. O arquivo vai para o bucket e a URL já fica salva no projeto. Rodando
+  local, o upload vai para um bucket simulado em `.wrangler/` e aparece em `/api/uploads/...`.
+- **Pelo painel da Cloudflare**: R2 → `brandsdev-uploads` → Upload. A URL é o domínio do CDN
+  mais o caminho do arquivo; cole no campo de imagem do projeto.
+- **Pelo terminal** (vários arquivos, ou trocar o CV mantendo o mesmo endereço):
+
+```powershell
+npx wrangler r2 object put brandsdev-uploads/CV.pdf --file CV.pdf --content-type application/pdf --remote
+```
 
 Como colocar tudo no ar: [DEPLOY.md](./DEPLOY.md).

@@ -45,27 +45,6 @@ export const routes: Routes = [
           import('./pages/admin/login/login.component').then((m) => m.LoginComponent),
       },
       {
-        path: 'admin',
-        canActivate: [authGuard],
-        data: { title: 'Admin' },
-        loadComponent: () =>
-          import('./pages/admin/dashboard/dashboard.component').then((m) => m.DashboardComponent),
-      },
-      {
-        path: 'admin/categorias',
-        canActivate: [authGuard],
-        data: { title: 'Categorias' },
-        loadComponent: () =>
-          import('./pages/admin/categories/categories.component').then((m) => m.CategoriesComponent),
-      },
-      {
-        path: 'admin/mensagens',
-        canActivate: [authGuard],
-        data: { title: 'Mensagens' },
-        loadComponent: () =>
-          import('./pages/admin/messages/messages.component').then((m) => m.MessagesComponent),
-      },
-      {
         path: 'admin/projetos/novo',
         canActivate: [authGuard],
         data: { title: 'Novo projeto' },
@@ -78,6 +57,33 @@ export const routes: Routes = [
         data: { title: 'Editar projeto' },
         loadComponent: () =>
           import('./pages/admin/project-form/project-form.component').then((m) => m.ProjectFormComponent),
+      },
+      {
+        // Header and tabs stay; only the tab content below them changes.
+        path: 'admin',
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./shared/admin-nav/admin-nav.component').then((m) => m.AdminNavComponent),
+        children: [
+          {
+            path: '',
+            data: { title: 'Admin' },
+            loadComponent: () =>
+              import('./pages/admin/dashboard/dashboard.component').then((m) => m.DashboardComponent),
+          },
+          {
+            path: 'categorias',
+            data: { title: 'Categorias' },
+            loadComponent: () =>
+              import('./pages/admin/categories/categories.component').then((m) => m.CategoriesComponent),
+          },
+          {
+            path: 'mensagens',
+            data: { title: 'Mensagens' },
+            loadComponent: () =>
+              import('./pages/admin/messages/messages.component').then((m) => m.MessagesComponent),
+          },
+        ],
       },
       {
         path: '**',

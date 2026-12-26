@@ -3,11 +3,10 @@ import { RouterLink } from '@angular/router';
 import { AdminService } from '../../../core/admin.service';
 import { ProjectsService } from '../../../core/projects.service';
 import { Project } from '../../../core/project.model';
-import { AdminNavComponent } from '../../../shared/admin-nav/admin-nav.component';
 
 @Component({
   selector: 'app-admin-dashboard',
-  imports: [RouterLink, AdminNavComponent],
+  imports: [RouterLink],
   templateUrl: './dashboard.component.html',
 })
 export class DashboardComponent implements OnInit {

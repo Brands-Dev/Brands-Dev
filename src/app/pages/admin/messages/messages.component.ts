@@ -1,17 +1,15 @@
-import { Component, OnInit, inject, signal, viewChild } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { AdminService, ContactMessage } from '../../../core/admin.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { AdminNavComponent } from '../../../shared/admin-nav/admin-nav.component';
 
 @Component({
   selector: 'app-admin-messages',
-  imports: [DatePipe, TranslatePipe, AdminNavComponent],
+  imports: [DatePipe, TranslatePipe],
   templateUrl: './messages.component.html',
 })
 export class MessagesComponent implements OnInit {
   private admin = inject(AdminService);
-  private nav = viewChild.required(AdminNavComponent);
 
   readonly messages = signal<ContactMessage[]>([]);
   readonly loading = signal(true);
@@ -52,6 +50,6 @@ export class MessagesComponent implements OnInit {
 
   private update(change: (list: ContactMessage[]) => ContactMessage[]): void {
     this.messages.update(change);
-    this.nav().setUnread(this.messages().filter((m) => !m.lida).length);
+    this.admin.unread.set(this.messages().filter((m) => !m.lida).length);
   }
 }

@@ -586,6 +586,10 @@
   border-color: rgb(255 255 255 / 0.08);
   background: rgb(255 255 255 / 0.03);
 }
+.admin-row--dragging {
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  opacity: 0.7;
+}
 .admin-card--unread {
   border-left: 4px solid var(--color-primary);
 }
