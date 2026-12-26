@@ -23,7 +23,8 @@ export class ParticlesBackgroundComponent implements OnInit {
       fpsLimit: 60,
       particles: {
         move: { enable: true, speed: { min: 0.1, max: 1 } },
-        color: { value: dark ? '#ffffff' : '#326273' },
+        // tsParticles v4 moved the particle colour from `color` to `paint.color`.
+        paint: { color: { value: dark ? '#ffffff' : '#326273' } },
         opacity: { value: { min: 0.3, max: 0.7 } },
         size: { value: { min: 1, max: 3 } },
         number: { value: 80 },
