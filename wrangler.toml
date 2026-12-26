@@ -1,0 +1,38 @@
+# One Worker serves the whole site: the compiled Angular app as static assets and the
+# API (server/) under /api. Static files are served without running the Worker.
+name = "brandsdev"
+main = "server/index.ts"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "dist/frontend/browser"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# When ready to replace the PHP site, point the domain here (Cloudflare creates the DNS):
+# routes = [
+#   { pattern = "brandsdev.com.br", custom_domain = true },
+#   { pattern = "www.brandsdev.com.br", custom_domain = true },
+# ]
+
+# Production values. Locally, .dev.vars overrides R2_PUBLIC_URL.
+[vars]
+ADMIN_USERNAME = "admin"
+CONTACT_TO_EMAIL = "contato@brandsdev.com"
+# Public domain of the R2 bucket. Empty = the Worker serves uploads at /api/uploads/<key>.
+R2_PUBLIC_URL = "https://cdn.brandsdev.com.br"
+
+# Projects, categories and contact messages. Locally, `npm run dev:api` uses a local copy.
+[[d1_databases]]
+binding = "DB"
+database_name = "brandsdev"
+database_id = "fb6be5b5-ce16-4c71-a740-ba19ca396642"
+migrations_dir = "server/migrations"
+
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "brandsdev-uploads"
+
+# Secrets (never put real values here, set with `npx wrangler secret put <NAME>`):
+# ADMIN_PASSWORD, JWT_SECRET, TURNSTILE_SECRET_KEY, TURNSTILE_SITE_KEY, RESEND_API_KEY
+# (don't also declare any of these under [vars]: a var and a secret can't share a name)

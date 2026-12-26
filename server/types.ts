@@ -1,5 +1,4 @@
 export interface Env {
-  ALLOWED_ORIGINS: string;
   ADMIN_USERNAME: string;
   ADMIN_PASSWORD: string;
   JWT_SECRET: string;

@@ -1,5 +1,4 @@
 import { Hono } from 'hono';
-import { cors } from 'hono/cors';
 import type { Env } from './types';
 import { projetosRoute } from './routes/projetos';
 import { contatoRoute } from './routes/contato';
@@ -8,18 +7,14 @@ import { listCategories } from './lib/category-repo';
 
 const app = new Hono<{ Bindings: Env }>();
 
-app.use('*', async (c, next) => {
-  const allowed = c.env.ALLOWED_ORIGINS.split(',').map((o) => o.trim());
-  return cors({ origin: allowed, allowHeaders: ['Content-Type', 'Authorization'] })(c, next);
-});
-
-app.get('/', (c) => c.json({ status: 'ok', service: 'brandsdev-api' }));
+// The site and the API share one origin (static assets + /api on the same Worker), so no CORS.
 
 // Public runtime config for the frontend. The Turnstile site key is public by design
 // (it ends up in the page); keeping it here means both keys are configured in one place.
 app.get('/api/config', (c) => c.json({ turnstileSiteKey: c.env.TURNSTILE_SITE_KEY ?? '' }));
 
-app.get('/uploads/:key', async (c) => {
+// Uploads served by the Worker when R2_PUBLIC_URL is empty (local dev).
+app.get('/api/uploads/:key', async (c) => {
   const object = await c.env.UPLOADS.get(c.req.param('key'));
   if (!object) return c.notFound();
 

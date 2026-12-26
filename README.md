@@ -3,16 +3,20 @@
 Nova versão do portfólio de Lucas Brandão (brandsdev.com.br), que substitui o
 site PHP do repositório `BrandsDeveloper/BrandsDev`.
 
-| Pasta       | O que é                                                        |
-|-------------|-----------------------------------------------------------------|
-| raiz (`src/`, `public/`, `angular.json`) | Site: Angular 19 + Tailwind v4 (Cloudflare Pages) |
-| `worker/`   | API: Cloudflare Worker (projetos, contato, admin, upload no R2) |
-| `uploads/`  | Imagens dos projetos e CV, servidas em `/uploads/...`           |
-| `docs/`     | Como rodar local e fazer deploy                                 |
+| Onde                  | O que é                                                        |
+|-----------------------|----------------------------------------------------------------|
+| `src/`, `public/`     | Site: Angular 19 + Tailwind v4                                  |
+| `server/`             | API em `/api` (projetos, categorias, contato, admin, upload)    |
+| `server/migrations/`  | Tabelas e dados iniciais do banco D1                            |
+| `uploads/`            | Imagens dos projetos atuais e CV, servidas em `/uploads/...`    |
+| `wrangler.toml`       | Configuração do Worker da Cloudflare                            |
+| `docs/`               | Como rodar local e fazer deploy                                 |
 
-Projetos, categorias e mensagens de contato ficam no Cloudflare D1 e são
-gerenciados pelo painel `/admin`; imagens novas vão para o Cloudflare R2, e o
-formulário de contato usa Cloudflare Turnstile. Tudo roda na Cloudflare.
+Um único Cloudflare Worker publica tudo: o site compilado como arquivos
+estáticos e a API em `/api`, no mesmo domínio. Projetos, categorias e
+mensagens ficam no Cloudflare D1 e são gerenciados pelo painel `/admin`;
+imagens novas vão para o Cloudflare R2, e o formulário de contato usa
+Cloudflare Turnstile.
 
 ## Para começar
 

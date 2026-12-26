@@ -193,7 +193,6 @@ adminRoute.post('/upload', async (c) => {
     httpMetadata: { contentType: file.type },
   });
 
-  // Absolute URL: a bare "/uploads/..." would resolve against the site, not this Worker.
-  const base = c.env.R2_PUBLIC_URL || `${new URL(c.req.url).origin}/uploads`;
+  const base = c.env.R2_PUBLIC_URL || '/api/uploads';
   return c.json({ key, url: `${base}/${key}` }, 201);
 });

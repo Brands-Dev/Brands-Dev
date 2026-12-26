@@ -1,10 +1,11 @@
 # Rodando o projeto localmente
 
 ```
-src/        Angular 19 + Tailwind v4 (site, SPA), na raiz do repositório
-worker/     Cloudflare Worker (API: projetos, contato, admin, upload)
-uploads/    Imagens dos projetos e CV
-docs/       Esta documentação
+src/, public/        Site Angular 19 + Tailwind v4
+server/              API (/api), roda no mesmo Cloudflare Worker que serve o site
+server/migrations/   Tabelas e dados iniciais do banco D1
+uploads/             Imagens dos projetos e CV
+wrangler.toml        Configuração do Worker
 ```
 
 O site atual em produção (brandsdev.com.br) ainda é o PHP do repositório
@@ -16,44 +17,42 @@ O site atual em produção (brandsdev.com.br) ainda é o PHP do repositório
 - Node.js 22.22+ (ou 24.15+/26+) — `node -v` para conferir
 - npm 11+
 
-## 1. Site (Angular)
+## Instalar (uma vez)
 
 Na raiz do repositório:
 
 ```powershell
 npm install
+Copy-Item .dev.vars.example .dev.vars
+```
+
+O `.dev.vars` é o ".env" local do Worker (fora do git). Ele já vem com a senha
+de admin `change-me` e as chaves de teste do Turnstile (sempre aprovam).
+
+## Rodar (dois terminais, ambos na raiz)
+
+```powershell
+npm run dev:api
+```
+
+```powershell
 npm start
 ```
 
-Abre em `http://localhost:4200`. Por padrão ele chama a API em
-`http://127.0.0.1:8787` (veja `src/environments/environment.development.ts`).
+Abra `http://localhost:4200`. O `ng serve` repassa tudo que começa com `/api`
+para o Worker local em `http://127.0.0.1:8787` (`proxy.conf.json`), então o site
+chama a API no mesmo endereço, igual à produção.
 
-## 2. Worker (API)
+O `npm run dev:api` aplica as migrations de `server/migrations/` num banco D1
+local (em `.wrangler/`, fora do git) e inicia o Worker. Na primeira vez o banco já
+nasce com as 5 categorias e os 10 projetos do site atual. Nenhuma conta é
+necessária: D1 e R2 são simulados localmente. Para zerar o banco local, apague
+`.wrangler/state` e rode de novo.
 
-```powershell
-cd worker
-npm install
-Copy-Item .dev.vars.example .dev.vars
-npm run dev
-```
+Para ver o site exatamente como vai para produção (o Worker servindo o build):
+`npm run build` e abra `http://localhost:8787` com o `dev:api` rodando.
 
-Sobe em `http://127.0.0.1:8787`. O `npm run dev` primeiro aplica as migrations de
-`worker/migrations/` num banco D1 local (fica em `worker/.wrangler/`, fora do git)
-e depois inicia o Worker. Na primeira vez o banco já nasce com as 5 categorias e
-os 10 projetos do site atual. Nenhuma conta ou credencial é necessária: o D1 e o
-R2 são simulados localmente, e o Turnstile já vem com a chave de teste da
-Cloudflare (sempre aprova).
-
-Edite `worker/.dev.vars` (nunca commitado) para trocar a senha do admin ou testar
-o e-mail (Resend) — veja o que cada variável faz em `.dev.vars.example`.
-
-Para começar o banco local do zero, apague a pasta `worker/.wrangler/state` e
-rode `npm run dev` de novo.
-
-## 3. Rodando os dois juntos
-
-Abra dois terminais, um na raiz e outro em `worker`, e rode os comandos acima. No Claude Code, os atalhos `frontend` e `worker` de `.claude/launch.json`
-fazem o mesmo.
+No Claude Code, os atalhos `frontend` e `worker` de `.claude/launch.json` fazem o mesmo.
 
 ## Login admin em dev
 
@@ -74,7 +73,7 @@ O painel (`/admin`) tem três abas:
 
 ## Banco de dados (D1)
 
-O schema está em `worker/migrations/0001_init.sql`:
+O schema está em `server/migrations/0001_init.sql`:
 
 - `projects`: um projeto por linha. `categorias` é uma lista JSON com os slugs das
   categorias; `conteudo` é o HTML da seção abaixo da descrição.
@@ -90,8 +89,8 @@ npx wrangler d1 execute brandsdev --local --command "SELECT slug, titulo, ano FR
 ## Imagens e documentos
 
 As imagens dos projetos atuais e o `CV.pdf` ficam na pasta `uploads/` da raiz do
-repositório (copiada do site PHP, mesmos caminhos). O Angular serve essa pasta em
-`/uploads/...` (`assets` em `angular.json`). As imagens novas, enviadas
+repositório (copiada do site PHP, mesmos caminhos). O build copia essa pasta para o site
+(`assets` em `angular.json`), servida em `/uploads/...`. As imagens novas, enviadas
 pelo painel, vão para o R2.
 
 Como colocar tudo no ar: [DEPLOY.md](./DEPLOY.md).

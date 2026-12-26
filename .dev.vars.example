@@ -16,7 +16,6 @@ TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 # Resend.com API key used to email new contact-form submissions (optional locally)
 RESEND_API_KEY=
 
-# Local overrides of the production [vars] in wrangler.toml
-ALLOWED_ORIGINS=http://localhost:4200
-# Empty: the local Worker serves uploads itself at /uploads/<key>
+# Local override of the production [vars] in wrangler.toml
+# Empty: the local Worker serves uploads itself at /api/uploads/<key>
 R2_PUBLIC_URL=

@@ -16,10 +16,8 @@
       "name": "worker",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
-        "--prefix",
-        "worker",
         "run",
-        "dev"
+        "dev:api"
       ],
       "port": 8787
     }
