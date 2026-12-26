@@ -184,9 +184,9 @@ estiver pronto para substituir o PHP:
 
 1. Workers & Pages → seu projeto Pages → Custom domains → adicionar
    `brandsdev.com.br` e `www.brandsdev.com.br`.
-2. Isso muda o DNS para apontar pro Pages — a partir daí o PHP na raiz do
-   repositório para de receber tráfego (o workflow antigo em
-   `.github/workflows/main.yml` pode ser removido nesse momento).
+2. Isso muda o DNS para apontar pro Pages — a partir daí o site PHP (repositório
+   `BrandsDeveloper/BrandsDev`) para de receber tráfego, e o deploy por rsync de lá
+   (`.github/workflows/main.yml`) pode ser desativado.
 
 ## Variáveis de ambiente — resumo
 

@@ -1,23 +1,18 @@
-# BrandsDev
+# BrandsDev — site (Angular + Cloudflare)
 
-Portfólio pessoal de Lucas Brandão (brandsdev.com.br).
+Nova versão do portfólio de Lucas Brandão (brandsdev.com.br), que substitui o
+site PHP do repositório `BrandsDeveloper/BrandsDev`.
 
-## Status da migração
+| Pasta       | O que é                                                        |
+|-------------|-----------------------------------------------------------------|
+| `frontend/` | Site: Angular 19 + Tailwind v4 (Cloudflare Pages)               |
+| `worker/`   | API: Cloudflare Worker (projetos, contato, admin, upload no R2) |
+| `uploads/`  | Imagens dos projetos e CV, servidas em `/uploads/...`           |
+| `docs/`     | Como rodar local e fazer deploy                                 |
 
-O site em produção hoje é o PHP na raiz deste repositório (MySQL + sessão
-PHP). Uma nova stack está sendo construída ao lado, sem interromper o site
-atual:
-
-| Pasta        | O que é                                                      |
-|--------------|---------------------------------------------------------------|
-| `frontend/`  | Site novo: Angular 19 + Tailwind v4                           |
-| `worker/`    | API nova: Cloudflare Worker (projetos, contato, admin, upload) |
-| `docs/`      | Como rodar local e fazer deploy                               |
-| *(raiz)*     | Site atual em produção: PHP + MySQL                           |
-
-Dados de projetos passam a viver no Google Sheets (editável pelo site e
-direto na planilha), imagens/documentos no Cloudflare R2, e o formulário de
-contato ganha Cloudflare Turnstile no lugar do reCAPTCHA.
+Dados dos projetos e contatos ficam no Google Sheets (editável pelo painel
+`/admin` e direto na planilha), imagens novas no Cloudflare R2, e o formulário
+de contato usa Cloudflare Turnstile.
 
 ## Para começar
 

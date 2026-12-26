@@ -1,16 +1,15 @@
 # Rodando o projeto localmente
 
-Este repositório está em transição: o site em produção (brandsdev.com.br) ainda é o
-PHP na raiz do repositório, enquanto a nova stack está sendo construída em paralelo em:
-
 ```
-frontend/   Angular 19 + Tailwind v4 (site novo, SPA)
+frontend/   Angular 19 + Tailwind v4 (site, SPA)
 worker/     Cloudflare Worker (API: projetos, contato, admin, upload)
+uploads/    Imagens dos projetos e CV
 docs/       Esta documentação
 ```
 
-Nada no PHP da raiz foi alterado — ele continua rodando normalmente até a virada
-("cutover") descrita em [DEPLOY.md](./DEPLOY.md).
+O site atual em produção (brandsdev.com.br) ainda é o PHP do repositório
+`BrandsDeveloper/BrandsDev`; ele continua no ar até a virada descrita em
+[DEPLOY.md](./DEPLOY.md).
 
 ## Pré-requisitos
 
@@ -91,7 +90,7 @@ configurados, o Worker lê/escreve direto na planilha. Duas abas são esperadas:
 ## Imagens e documentos
 
 Hoje as imagens e o `CV.pdf` ficam na pasta `uploads/` da raiz do repositório
-(a mesma do site PHP). O Angular serve essa pasta em `/uploads/...` sem
+(copiada do site PHP, mesmos caminhos). O Angular serve essa pasta em `/uploads/...` sem
 duplicar arquivos (`assets` em `frontend/angular.json`), então os caminhos são
 os mesmos do site atual. Quando os projetos passarem a ser cadastrados pelo
 admin, as imagens novas vão para o R2 e a planilha guarda a URL do R2.
