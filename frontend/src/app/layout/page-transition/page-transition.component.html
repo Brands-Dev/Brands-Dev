@@ -1,8 +1,12 @@
-<div
-  class="fixed inset-0 z-[9999] flex items-center justify-center bg-secondary transition-transform ease-[cubic-bezier(0.65,0,0.35,1)] dark:bg-[#141517]"
-  [style.transition-duration.ms]="slideMs"
-  [class.translate-y-full]="!transition.covered()"
-  [attr.aria-hidden]="!transition.covered()"
->
-  <p class="fs-1 capitalize text-white">{{ transition.title() }}</p>
+<div class="pointer-events-none fixed inset-0 z-[9999] overflow-hidden" [attr.aria-hidden]="transition.phase() !== 'covered'">
+  <!-- Wider than the screen, so the 50% radius reads as a soft curve across it. -->
+  <div
+    class="absolute top-0 left-[-30%] flex h-full w-[160%] items-center justify-center bg-secondary dark:bg-[#141517]"
+    [class.pointer-events-auto]="transition.phase() !== 'above'"
+    [style.transform]="transform()"
+    [style.border-radius]="radius()"
+    [style.transition]="cssTransition()"
+  >
+    <p class="fs-1 capitalize text-white">{{ transition.title() }}</p>
+  </div>
 </div>

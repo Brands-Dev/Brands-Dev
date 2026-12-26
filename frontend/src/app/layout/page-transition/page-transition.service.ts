@@ -1,31 +1,57 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { CanActivateChildFn } from '@angular/router';
 
-export const SLIDE_MS = 600;
+export const SLIDE_MS = 700;
+export const FLATTEN_MS = 200;
 const HOLD_MS = 350;
 
 /**
- * Full-screen curtain between pages: it rises to cover 100% of the screen, the route
- * only swaps once it is fully covered, then it slides back down over the new page.
+ * below: waiting under the page · rising: moving up with a rounded top ·
+ * covered: full screen, flat · above: left through the top with a rounded bottom
+ */
+export type CurtainPhase = 'below' | 'rising' | 'covered' | 'above';
+
+/**
+ * Full-screen curtain between pages (same sequence as the original preloader): it rises
+ * with a rounded top, flattens once it covers the screen, the route swaps behind it, then
+ * it keeps going up and leaves through the top with a rounded bottom.
  */
 @Injectable({ providedIn: 'root' })
 export class PageTransitionService {
   // Starts covering the screen: the first load reveals the page like the old preloader.
-  readonly covered = signal(true);
+  readonly phase = signal<CurtainPhase>('covered');
+  readonly animate = signal(true);
   readonly title = signal('');
 
-  cover(title: string): Promise<void> {
+  async cover(title: string): Promise<void> {
     this.title.set(title);
-    if (this.covered()) return Promise.resolve();
+    if (this.phase() === 'covered') return;
 
-    this.covered.set(true);
-    return new Promise((resolve) => setTimeout(resolve, SLIDE_MS));
+    if (this.phase() === 'above') {
+      // Jump back under the page without animating, then rise from there.
+      this.animate.set(false);
+      this.phase.set('below');
+      await nextFrame();
+      await nextFrame();
+    }
+
+    this.animate.set(true);
+    this.phase.set('rising');
+    await wait(SLIDE_MS);
+    this.phase.set('covered');
+    await wait(FLATTEN_MS);
   }
 
   reveal(): void {
-    setTimeout(() => this.covered.set(false), HOLD_MS);
+    setTimeout(() => {
+      this.animate.set(true);
+      this.phase.set('above');
+    }, HOLD_MS);
   }
 }
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
 /** Holds every navigation until the curtain fully covers the old page. */
 export const coverBeforeNavigate: CanActivateChildFn = async (route) => {
