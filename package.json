@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "dev:api": "node -e \"require('fs').mkdirSync('dist/frontend/browser',{recursive:true})\" && wrangler d1 migrations apply brandsdev --local && wrangler dev --port 8787",
+    "dev:api": "node -e \"require('fs').mkdirSync('dist/brandsdev/browser',{recursive:true})\" && wrangler d1 migrations apply brandsdev --local && wrangler dev --port 8787",
     "deploy": "ng build && wrangler d1 migrations apply brandsdev --remote && wrangler deploy",
     "typecheck:server": "tsc -p server"
   },
