@@ -106,7 +106,10 @@
           ></textarea>
         </label>
 
-        <div class="cf-turnstile" [attr.data-sitekey]="turnstileSiteKey" data-callback="onTurnstileSuccess"></div>
+        <div #captcha class="min-h-[65px]"></div>
+        @if (captchaUnavailable()) {
+          <p class="text-sm text-red-600 dark:text-red-400">{{ 'contact-error-captcha' | translate }}</p>
+        }
 
         @if (state() === 'success') {
           <p class="rounded-xl bg-green-500/10 px-4 py-3 text-sm text-green-600 dark:text-green-400">

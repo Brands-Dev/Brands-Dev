@@ -23,4 +23,5 @@ bucket_name = "brandsdev-uploads"
 
 # Secrets (never put real values here, set with `wrangler secret put <NAME>`):
 # ADMIN_PASSWORD, JWT_SECRET, GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_PRIVATE_KEY,
-# TURNSTILE_SECRET_KEY, RESEND_API_KEY
+# TURNSTILE_SECRET_KEY, TURNSTILE_SITE_KEY, RESEND_API_KEY
+# (don't also declare any of these under [vars]: a var and a secret can't share a name)

@@ -1,18 +1,42 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, inject, signal, viewChild } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ContactService } from '../../core/contact.service';
 import { TranslateService } from '../../core/i18n/translate.service';
+import { ThemeService } from '../../core/theme.service';
 import { environment } from '../../../environments/environment';
 import { SocialLinksComponent } from '../../layout/social-links/social-links.component';
 import { BreadcrumbsComponent } from '../../layout/breadcrumbs/breadcrumbs.component';
 import { ArrowLinkComponent } from '../../shared/arrow-link/arrow-link.component';
 
+interface Turnstile {
+  render(el: HTMLElement, options: Record<string, unknown>): string;
+  reset(widgetId: string): void;
+  remove(widgetId: string): void;
+}
+
 declare global {
   interface Window {
-    turnstile?: { reset: (widget?: string) => void };
-    onTurnstileSuccess?: (token: string) => void;
+    turnstile?: Turnstile;
   }
+}
+
+const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+let turnstileLoaded: Promise<Turnstile> | undefined;
+
+/** Loads the Turnstile script once per app; later contact visits reuse it. */
+function loadTurnstile(): Promise<Turnstile> {
+  turnstileLoaded ??= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = TURNSTILE_SCRIPT;
+    script.async = true;
+    script.onload = () => resolve(window.turnstile!);
+    script.onerror = () => reject(new Error('Turnstile failed to load'));
+    document.head.appendChild(script);
+  });
+  return turnstileLoaded;
 }
 
 type SubmitState = 'idle' | 'sending' | 'success' | 'error';
@@ -22,14 +46,21 @@ type SubmitState = 'idle' | 'sending' | 'success' | 'error';
   imports: [ReactiveFormsModule, TranslatePipe, SocialLinksComponent, BreadcrumbsComponent, ArrowLinkComponent],
   templateUrl: './contact.component.html',
 })
-export class ContactComponent implements OnInit {
+export class ContactComponent implements OnInit, OnDestroy {
   private fb = inject(FormBuilder);
+  private http = inject(HttpClient);
   private contactService = inject(ContactService);
   private i18n = inject(TranslateService);
+  private theme = inject(ThemeService);
+
+  private readonly captchaEl = viewChild.required<ElementRef<HTMLElement>>('captcha');
+  private turnstile?: Turnstile;
+  private widgetId?: string;
+  private destroyed = false;
 
   readonly crumbs = [{ label: 'Home', link: '/' }, { label: 'Contato' }];
-  readonly turnstileSiteKey = environment.turnstileSiteKey;
   readonly turnstileToken = signal('');
+  readonly captchaUnavailable = signal(false);
   readonly state = signal<SubmitState>('idle');
   readonly errorMessage = signal('');
 
@@ -60,15 +91,12 @@ export class ContactComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    window.onTurnstileSuccess = (token: string) => this.turnstileToken.set(token);
-    if (!document.querySelector('script[data-turnstile]')) {
-      const script = document.createElement('script');
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-      script.async = true;
-      script.defer = true;
-      script.setAttribute('data-turnstile', 'true');
-      document.head.appendChild(script);
-    }
+    this.mountCaptcha();
+  }
+
+  ngOnDestroy(): void {
+    this.destroyed = true;
+    if (this.widgetId) this.turnstile?.remove(this.widgetId);
   }
 
   submit(): void {
@@ -91,20 +119,50 @@ export class ContactComponent implements OnInit {
       .send({ ...this.form.getRawValue(), turnstileToken: this.turnstileToken() })
       .subscribe({
         next: (response) => {
+          // A Turnstile token is single-use: get a fresh one whatever the outcome.
+          this.resetCaptcha();
           if (response.status === 'sucesso') {
             this.state.set('success');
             this.form.reset();
-            this.turnstileToken.set('');
-            window.turnstile?.reset();
           } else {
             this.state.set('error');
             this.errorMessage.set(response.error ?? this.i18n.translate('contact-error-generic'));
           }
         },
         error: () => {
+          this.resetCaptcha();
           this.state.set('error');
           this.errorMessage.set(this.i18n.translate('contact-error-generic'));
         },
       });
+  }
+
+  private async mountCaptcha(): Promise<void> {
+    try {
+      // The site key comes from the Worker (secret / .dev.vars), not from the build.
+      const [config, turnstile] = await Promise.all([
+        firstValueFrom(this.http.get<{ turnstileSiteKey: string }>(`${environment.apiBaseUrl}/api/config`)),
+        loadTurnstile(),
+      ]);
+      if (this.destroyed) return;
+      if (!config.turnstileSiteKey) throw new Error('TURNSTILE_SITE_KEY is not configured on the Worker');
+
+      this.turnstile = turnstile;
+      this.widgetId = turnstile.render(this.captchaEl().nativeElement, {
+        sitekey: config.turnstileSiteKey,
+        theme: this.theme.dark() ? 'dark' : 'light',
+        callback: (token: string) => this.turnstileToken.set(token),
+        'expired-callback': () => this.turnstileToken.set(''),
+        'error-callback': () => this.turnstileToken.set(''),
+      });
+    } catch (error) {
+      console.error(error);
+      this.captchaUnavailable.set(true);
+    }
+  }
+
+  private resetCaptcha(): void {
+    this.turnstileToken.set('');
+    if (this.widgetId) this.turnstile?.reset(this.widgetId);
   }
 }

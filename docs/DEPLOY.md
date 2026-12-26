@@ -92,15 +92,28 @@ causa disso.
 
 ## 5. Cloudflare Turnstile (captcha do formulário de contato)
 
-Cloudflare Dashboard → Turnstile → Add widget → domínio do site → copia a
-**Site Key** e a **Secret Key**.
+Cloudflare Dashboard → Turnstile → Add widget → hostnames: `brandsdev.com.br`,
+`www.brandsdev.com.br` (e o `*.pages.dev`, se for testar lá) → modo **Managed** →
+copia a **Site Key** e a **Secret Key**.
+
+As duas ficam como secret do Worker — nada vai no código nem no build do Angular:
 
 ```powershell
+cd worker
+npx wrangler secret put TURNSTILE_SITE_KEY
 npx wrangler secret put TURNSTILE_SECRET_KEY
 ```
 
-A Site Key vai no front-end, em `frontend/src/environments/environment.ts`
-(`turnstileSiteKey`).
+O formulário busca a Site Key em `GET /api/config` do Worker e a Secret Key só é
+usada no Worker, para validar o token em `POST /api/contato`. A Site Key é pública
+por natureza (aparece no HTML da página); a Secret Key nunca sai do Worker.
+
+**No local**, as duas vêm do `worker/.dev.vars` (o ".env" do Worker, fora do git),
+que já vem com as chaves de teste oficiais da Cloudflare — o widget sempre aprova.
+Para testar com as chaves reais no seu PC, é só trocar os valores lá.
+
+Não declare essas chaves em `[vars]` no `wrangler.toml`: uma var e uma secret com o
+mesmo nome conflitam no deploy.
 
 ## 6. Admin e tokens
 
@@ -188,5 +201,6 @@ estiver pronto para substituir o PHP:
 | `JWT_SECRET`                     | `wrangler secret put`       | sim      |
 | `GOOGLE_SERVICE_ACCOUNT_EMAIL`   | `wrangler secret put`       | sim      |
 | `GOOGLE_PRIVATE_KEY`             | `wrangler secret put`       | sim      |
+| `TURNSTILE_SITE_KEY`             | `wrangler secret put`       | pública, mas guardada junto |
 | `TURNSTILE_SECRET_KEY`           | `wrangler secret put`       | sim      |
 | `RESEND_API_KEY`                 | `wrangler secret put`       | sim      |

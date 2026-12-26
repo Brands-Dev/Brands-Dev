@@ -12,7 +12,10 @@ JWT_SECRET=replace-with-a-long-random-string
 GOOGLE_SERVICE_ACCOUNT_EMAIL=
 GOOGLE_PRIVATE_KEY=
 
-# Cloudflare Turnstile secret key (test secret always passes, safe for local dev)
+# Cloudflare Turnstile (captcha do contato). These are Cloudflare's published test keys:
+# the widget always passes, so local dev works without a real widget. In production
+# set the real ones with `npx wrangler secret put TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY`.
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
 TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
 
 # Resend.com API key used to email new contact-form submissions (optional locally)

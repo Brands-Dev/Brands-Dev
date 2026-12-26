@@ -14,6 +14,10 @@ app.use('*', async (c, next) => {
 
 app.get('/', (c) => c.json({ status: 'ok', service: 'brandsdev-api' }));
 
+// Public runtime config for the frontend. The Turnstile site key is public by design
+// (it ends up in the page); keeping it here means both keys are configured in one place.
+app.get('/api/config', (c) => c.json({ turnstileSiteKey: c.env.TURNSTILE_SITE_KEY ?? '' }));
+
 app.get('/uploads/:key', async (c) => {
   const object = await c.env.UPLOADS.get(c.req.param('key'));
   if (!object) return c.notFound();

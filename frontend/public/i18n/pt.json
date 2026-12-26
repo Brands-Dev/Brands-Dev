@@ -120,6 +120,7 @@
   "contact-error-generic": "Ocorreu um erro ao enviar sua mensagem. Tente novamente em instantes.",
   "contact-error-required": "Preencha todos os campos corretamente.",
   "contact-error-turnstile": "Confirme que você não é um robô antes de enviar.",
+  "contact-error-captcha": "Não foi possível carregar a verificação anti-robô. Recarregue a página ou envie um e-mail.",
 
   "single-cat": "Categoria:",
   "single-year": "Ano:",
