@@ -47,6 +47,12 @@
     font-weight: 700;
     line-height: 1.2;
   }
+
+  /* Tailwind v4's preflight resets buttons to the default arrow cursor. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 /* Bootstrap 5's exact container breakpoints, so ported pages keep the same measure. */
@@ -568,6 +574,97 @@
   height: 10px;
   background-color: var(--color-primary);
   transform: translate(15px, 15px);
+}
+
+/* Admin panel building blocks. */
+.admin-card {
+  border: 1px solid rgb(0 0 0 / 0.06);
+  border-radius: 1.25rem;
+  background: #fff;
+}
+.dark .admin-card {
+  border-color: rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.03);
+}
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+.admin-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.admin-btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.admin-btn--primary:hover:not(:disabled) {
+  background: var(--color-secondary);
+}
+.admin-btn--ghost {
+  border: 1px solid rgb(0 0 0 / 0.12);
+}
+.dark .admin-btn--ghost {
+  border-color: rgb(255 255 255 / 0.15);
+}
+.admin-btn--ghost:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.admin-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  font-size: 1.1rem;
+  transition: all 0.2s ease;
+}
+.dark .admin-icon-btn {
+  border-color: rgb(255 255 255 / 0.15);
+}
+.admin-icon-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.admin-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.admin-hint {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+.admin-input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  background: transparent;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.dark .admin-input {
+  border-color: rgb(255 255 255 / 0.15);
+}
+.admin-input:focus {
+  border-color: var(--color-primary);
+}
+.admin-input.ng-invalid.ng-touched {
+  border-color: #dc2626;
+}
+.dark select.admin-input option {
+  color: #1f1f1f;
 }
 
 /* Project detail labels (original .single-cat/.single-year/.single-lang). */

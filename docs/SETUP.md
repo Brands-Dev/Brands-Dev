@@ -57,8 +57,19 @@ só abrir dois terminais, um em cada pasta, e rodar os comandos acima.
 - Usuário: `admin` (ou o que estiver em `ADMIN_USERNAME` no `wrangler.toml`)
 - Senha: o que você colocar em `ADMIN_PASSWORD` no `.dev.vars`
 
-O painel (`/admin`) nesta fase só confirma que o login protegido funciona —
-cadastro/edição de projetos pela tela chega na próxima fase.
+No painel (`/admin`) dá para cadastrar, editar e excluir projetos:
+
+- **Imagem do projeto**: o upload vai para o R2 (localmente, o Wrangler simula o
+  bucket em `worker/.wrangler/`) e a URL é salva no projeto.
+- **Conteúdo (HTML)**: o botão "Inserir imagem" faz upload e já coloca a tag
+  `<img>` no texto; a pré-visualização ao lado usa o mesmo estilo da página pública.
+- **Atualizar cache**: use depois de editar direto na planilha, para o site
+  mostrar a mudança na hora (senão ela aparece em até 5 minutos).
+
+Sem Google Sheets configurado, o que você cadastra em dev fica só na memória do
+Worker e some quando ele reinicia. Com a planilha configurada, tudo vai para ela,
+e linhas digitadas direto no Google também aparecem no site e no painel (sem
+`id`, o `slug` é usado como identificador).
 
 ## Estrutura de dados (Google Sheets)
 

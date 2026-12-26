@@ -1,5 +1,5 @@
 import type { Env } from '../types';
-import { appendRow, readRange, sheetsConfigured, updateRow } from './sheets';
+import { appendRow, deleteRow, readRange, sheetsConfigured, updateRow } from './sheets';
 import { SEED_PROJECTS } from '../seed';
 
 export interface Project {
@@ -23,6 +23,8 @@ const SHEET_RANGE = 'Projetos!A2:N';
 const CACHE_KEY = 'projects:list';
 const CACHE_TTL_SECONDS = 300;
 
+const rowId = (row: string[]) => row[0] || row[1];
+
 function rowToProject(row: string[]): Project {
   const [
     id,
@@ -42,7 +44,8 @@ function rowToProject(row: string[]): Project {
   ] = row;
 
   return {
-    id: id ?? '',
+    // Rows typed straight into the sheet may have no id: the slug identifies them then.
+    id: id || slug || '',
     slug: slug ?? '',
     titulo: titulo ?? '',
     categorias: (categorias ?? '').split(',').map((c) => c.trim()).filter(Boolean),
@@ -78,16 +81,21 @@ function projectToRow(project: Project): unknown[] {
   ];
 }
 
+// Newest year first, like the old `ORDER BY dt_criacao DESC`; same-year projects keep
+// their sheet order, so new rows appended in a year show after that year's older ones.
+const byYearDesc = (projects: Project[]) =>
+  [...projects].sort((a, b) => (Number(b.ano) || 0) - (Number(a.ano) || 0));
+
 export async function listProjects(env: Env): Promise<Project[]> {
   if (!sheetsConfigured(env)) {
-    return SEED_PROJECTS;
+    return byYearDesc(SEED_PROJECTS);
   }
 
   const cached = await env.PROJECTS_CACHE.get(CACHE_KEY, 'json');
   if (cached) return cached as Project[];
 
   const rows = await readRange(env, SHEET_RANGE);
-  const projects = rows.filter((row) => row.length > 0).map(rowToProject);
+  const projects = byYearDesc(rows.filter((row) => row[1]).map(rowToProject));
 
   await env.PROJECTS_CACHE.put(CACHE_KEY, JSON.stringify(projects), {
     expirationTtl: CACHE_TTL_SECONDS,
@@ -124,12 +132,29 @@ export async function updateProject(env: Env, project: Project): Promise<boolean
   }
 
   const rows = await readRange(env, SHEET_RANGE);
-  const rowIndex = rows.findIndex((row) => row[0] === project.id);
+  const rowIndex = rows.findIndex((row) => rowId(row) === project.id);
   if (rowIndex === -1) return false;
 
   // +2: range starts at row 2 (header is row 1), rowIndex is 0-based.
   const targetRange = `Projetos!A${rowIndex + 2}:N${rowIndex + 2}`;
   await updateRow(env, targetRange, projectToRow(project));
+  await invalidateCache(env);
+  return true;
+}
+
+export async function deleteProject(env: Env, id: string): Promise<boolean> {
+  if (!sheetsConfigured(env)) {
+    const index = SEED_PROJECTS.findIndex((p) => p.id === id);
+    if (index === -1) return false;
+    SEED_PROJECTS.splice(index, 1);
+    return true;
+  }
+
+  const rows = await readRange(env, SHEET_RANGE);
+  const rowIndex = rows.findIndex((row) => rowId(row) === id);
+  if (rowIndex === -1) return false;
+
+  await deleteRow(env, 'Projetos', rowIndex + 2);
   await invalidateCache(env);
   return true;
 }

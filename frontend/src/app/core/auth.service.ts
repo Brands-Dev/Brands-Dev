@@ -32,7 +32,17 @@ export class AuthService {
     this.token.set(null);
   }
 
+  /** True while the stored token exists and hasn't expired (the Worker issues 8h tokens). */
   isAuthenticated(): boolean {
-    return !!this.token();
+    const token = this.token();
+    if (!token) return false;
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+      if (typeof payload.exp === 'number' && payload.exp * 1000 > Date.now()) return true;
+    } catch {
+      // malformed token: treat as logged out
+    }
+    this.logout();
+    return false;
   }
 }

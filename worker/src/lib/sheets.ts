@@ -84,3 +84,39 @@ export async function updateRow(env: Env, range: string, row: unknown[]): Promis
     throw new Error(`Sheets update failed: ${response.status} ${await response.text()}`);
   }
 }
+
+/** Deletes one row (1-based, as shown in the Sheets UI) of the named tab. */
+export async function deleteRow(env: Env, tabName: string, rowNumber: number): Promise<void> {
+  const token = await getAccessToken(env);
+  const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
+
+  // Row deletion needs the tab's numeric sheetId, not its name.
+  const metaResponse = await fetch(
+    `${SHEETS_API}/${env.GOOGLE_SHEET_ID}?fields=sheets.properties(sheetId,title)`,
+    { headers },
+  );
+  if (!metaResponse.ok) {
+    throw new Error(`Sheets metadata failed: ${metaResponse.status} ${await metaResponse.text()}`);
+  }
+  const meta = await metaResponse.json<{ sheets: { properties: { sheetId: number; title: string } }[] }>();
+  const sheetId = meta.sheets.find((s) => s.properties.title === tabName)?.properties.sheetId;
+  if (sheetId === undefined) throw new Error(`Sheet tab "${tabName}" not found`);
+
+  const response = await fetch(`${SHEETS_API}/${env.GOOGLE_SHEET_ID}:batchUpdate`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      requests: [
+        {
+          deleteDimension: {
+            range: { sheetId, dimension: 'ROWS', startIndex: rowNumber - 1, endIndex: rowNumber },
+          },
+        },
+      ],
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Sheets delete failed: ${response.status} ${await response.text()}`);
+  }
+}

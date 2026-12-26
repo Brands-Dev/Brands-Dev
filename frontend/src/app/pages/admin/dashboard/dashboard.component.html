@@ -1,18 +1,82 @@
-<section class="mx-auto max-w-4xl px-6 py-16">
-  <div class="flex items-center justify-between">
-    <h1 class="text-2xl font-bold">Painel administrativo</h1>
-    <button
-      type="button"
-      (click)="logout()"
-      class="rounded-full border border-black/10 dark:border-white/10 px-4 py-2 text-sm font-semibold hover:border-primary"
-    >
-      Sair
-    </button>
-  </div>
+<section class="pt-40 pb-20">
+  <div class="container">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-sm font-semibold tracking-wide text-primary uppercase">Painel administrativo</p>
+        <h1 class="h1 mt-1">Projetos</h1>
+      </div>
 
-  <p class="mt-6 rounded-2xl bg-primary/10 px-5 py-4 text-sm text-primary">
-    Cadastro e atualização de projetos chegam na próxima fase (ligada ao Worker + Google Sheets +
-    upload de imagens no R2). Por enquanto, esta tela só confirma que o login protegido está
-    funcionando.
-  </p>
+      <div class="flex flex-wrap gap-3">
+        <button type="button" (click)="revalidate()" class="admin-btn admin-btn--ghost" title="Use depois de editar direto na planilha">
+          <i class="ph ph-arrows-clockwise"></i> Atualizar cache
+        </button>
+        <button type="button" (click)="logout()" class="admin-btn admin-btn--ghost">
+          <i class="ph ph-sign-out"></i> Sair
+        </button>
+        <a routerLink="/admin/projetos/novo" class="admin-btn admin-btn--primary">
+          <i class="ph ph-plus"></i> Novo projeto
+        </a>
+      </div>
+    </div>
+
+    @if (notice(); as notice) {
+      <p
+        class="mt-6 rounded-xl px-4 py-3 text-sm"
+        [class]="notice.type === 'ok' ? 'bg-green-500/10 text-green-700 dark:text-green-400' : 'bg-red-500/10 text-red-600 dark:text-red-400'"
+      >
+        {{ notice.text }}
+      </p>
+    }
+
+    <div class="admin-card mt-8 overflow-hidden">
+      @if (loading()) {
+        <p class="p-8 text-center opacity-60">Carregando projetos…</p>
+      } @else if (projects().length === 0) {
+        <p class="p-8 text-center opacity-60">Nenhum projeto cadastrado ainda.</p>
+      } @else {
+        <ul class="divide-y divide-black/5 dark:divide-white/10">
+          @for (project of projects(); track project.id) {
+            <li class="flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
+              <img
+                [src]="project.imagemThumbnailUrl || '/img/icon-logo-dark.webp'"
+                [alt]="project.titulo"
+                class="h-16 w-24 shrink-0 rounded-lg object-cover bg-black/5"
+              />
+              <div class="min-w-0 flex-1">
+                <p class="truncate font-semibold">
+                  {{ project.titulo }}
+                  @if (project.destaque) {
+                    <span class="ml-2 rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold text-primary">destaque</span>
+                  }
+                </p>
+                <p class="truncate text-sm opacity-60">/projetos/{{ project.slug }} · {{ project.ano || 'sem ano' }}</p>
+                <div class="mt-1 flex flex-wrap gap-1.5">
+                  @for (category of project.categorias; track category) {
+                    <span class="rounded-full bg-black/5 px-2 py-0.5 text-xs dark:bg-white/10">{{ category }}</span>
+                  }
+                </div>
+              </div>
+              <div class="flex shrink-0 gap-2">
+                <a [routerLink]="['/projetos', project.slug]" class="admin-icon-btn" title="Ver no site" target="_blank">
+                  <i class="ph ph-arrow-square-out"></i>
+                </a>
+                <a [routerLink]="['/admin/projetos', project.id]" class="admin-icon-btn" title="Editar">
+                  <i class="ph ph-pencil-simple"></i>
+                </a>
+                <button
+                  type="button"
+                  (click)="remove(project)"
+                  [disabled]="busyId() === project.id"
+                  class="admin-icon-btn hover:border-red-500! hover:text-red-500!"
+                  title="Excluir"
+                >
+                  <i class="ph ph-trash"></i>
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
 </section>

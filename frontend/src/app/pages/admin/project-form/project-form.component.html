@@ -1,0 +1,164 @@
+<section class="pt-40 pb-20">
+  <div class="container">
+    <a routerLink="/admin" class="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+      <i class="ph ph-arrow-left"></i> Voltar para os projetos
+    </a>
+    <h1 class="h1 mt-3">{{ isEdit ? 'Editar projeto' : 'Novo projeto' }}</h1>
+
+    @if (loading()) {
+      <p class="mt-8 opacity-60">Carregando…</p>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="save()" class="mt-8 grid gap-6 lg:grid-cols-[1fr_340px]" novalidate>
+        <!-- Main column -->
+        <div class="space-y-6">
+          <div class="admin-card space-y-5 p-6">
+            <div>
+              <label class="admin-label" for="titulo">Título *</label>
+              <input id="titulo" class="admin-input" formControlName="titulo" placeholder="Gerador de Certificado" />
+            </div>
+
+            <div>
+              <label class="admin-label" for="slug">Slug (endereço) *</label>
+              <div class="flex items-center gap-2">
+                <span class="shrink-0 text-sm opacity-60">/projetos/</span>
+                <input id="slug" class="admin-input" formControlName="slug" (input)="markSlugTouched()" placeholder="gerador-de-certificado" />
+              </div>
+              <p class="admin-hint">Gerado a partir do título. Só letras minúsculas, números e hífens.</p>
+            </div>
+
+            <div>
+              <label class="admin-label" for="descricao">Descrição</label>
+              <textarea id="descricao" class="admin-input" rows="4" formControlName="descricao"></textarea>
+              <p class="admin-hint">Aparece ao lado das informações na página do projeto; os primeiros 60 caracteres vão no card.</p>
+            </div>
+          </div>
+
+          <div class="admin-card p-6">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <label class="admin-label mb-0!" for="conteudo">Conteúdo (HTML)</label>
+                <p class="admin-hint mt-0!">Seção abaixo da descrição. Use h2, p, ul/li, strong, img…</p>
+              </div>
+              <label class="admin-btn admin-btn--ghost cursor-pointer" [class.opacity-50]="uploading() === 'content'">
+                <i class="ph ph-image"></i>
+                {{ uploading() === 'content' ? 'Enviando…' : 'Inserir imagem' }}
+                <input type="file" accept="image/*" class="hidden" (change)="uploadIntoContent($event)" [disabled]="!!uploading()" />
+              </label>
+            </div>
+
+            <div class="grid gap-4 xl:grid-cols-2">
+              <textarea
+                id="conteudo"
+                class="admin-input min-h-[320px] font-mono text-sm"
+                formControlName="conteudo"
+                placeholder="<h2>Sobre o projeto</h2>&#10;<p>…</p>"
+              ></textarea>
+              <div class="min-h-[320px] overflow-auto rounded-xl border border-dashed border-black/15 p-4 dark:border-white/15">
+                <p class="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase opacity-50">
+                  <i class="ph ph-eye"></i> Pré-visualização
+                </p>
+                @if (conteudo()) {
+                  <div class="project-content" [innerHTML]="conteudo()"></div>
+                } @else {
+                  <p class="text-sm opacity-50">O conteúdo aparece aqui como na página do projeto.</p>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side column -->
+        <div class="space-y-6">
+          <div class="admin-card space-y-4 p-6">
+            <p class="admin-label">Imagem do projeto</p>
+            @if (imageUrl()) {
+              <div class="relative">
+                <img [src]="imageUrl()" alt="" class="aspect-video w-full rounded-xl object-cover" />
+                <button
+                  type="button"
+                  (click)="form.controls.imagemThumbnailUrl.setValue('')"
+                  class="absolute top-2 right-2 grid size-8 place-items-center rounded-full bg-black/60 text-white"
+                  title="Remover imagem"
+                >
+                  <i class="ph ph-x"></i>
+                </button>
+              </div>
+            } @else {
+              <div class="grid aspect-video place-items-center rounded-xl border border-dashed border-black/15 text-sm opacity-60 dark:border-white/15">
+                Nenhuma imagem
+              </div>
+            }
+            <label class="admin-btn admin-btn--ghost w-full cursor-pointer justify-center" [class.opacity-50]="uploading() === 'image'">
+              <i class="ph ph-upload-simple"></i>
+              {{ uploading() === 'image' ? 'Enviando…' : 'Enviar imagem' }}
+              <input type="file" accept="image/*" class="hidden" (change)="uploadImage($event)" [disabled]="!!uploading()" />
+            </label>
+            <input class="admin-input text-sm" formControlName="imagemThumbnailUrl" placeholder="…ou cole a URL da imagem" />
+            <p class="admin-hint">Usada na lista com preview, nos cards e no painel.</p>
+          </div>
+
+          <div class="admin-card space-y-4 p-6">
+            <div>
+              <p class="admin-label">Categorias (filtro do site)</p>
+              <div class="flex flex-wrap gap-2">
+                @for (category of categories; track category.value) {
+                  <button
+                    type="button"
+                    (click)="toggleCategory(category.value)"
+                    class="rounded-lg border border-primary px-3 py-1.5 text-sm font-semibold transition-colors"
+                    [class]="form.controls.categorias.value.includes(category.value) ? 'bg-primary text-white' : 'text-primary'"
+                  >
+                    {{ category.label }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="admin-label" for="ano">Ano</label>
+                <input id="ano" class="admin-input" formControlName="ano" inputmode="numeric" />
+              </div>
+              <div>
+                <label class="admin-label" for="tipoServico">Tipo de serviço</label>
+                <input id="tipoServico" class="admin-input" formControlName="tipoServico" />
+              </div>
+            </div>
+
+            <div>
+              <label class="admin-label" for="tecnologia">Tecnologia principal</label>
+              <input id="tecnologia" class="admin-input" formControlName="tecnologiaPrincipal" list="tecnologias" placeholder="angular" />
+              <datalist id="tecnologias">
+                <option value="angular"></option>
+                <option value="php"></option>
+                <option value="wordpress"></option>
+                <option value="bootstrap"></option>
+                <option value="html5-css3"></option>
+              </datalist>
+              <p class="admin-hint">Use hífen no lugar de espaço (ex.: html5-css3).</p>
+            </div>
+
+            <div>
+              <label class="admin-label" for="link">Link do projeto</label>
+              <input id="link" class="admin-input" formControlName="linkProjeto" type="url" placeholder="https://" />
+            </div>
+
+            <label class="flex cursor-pointer items-center gap-3">
+              <input type="checkbox" formControlName="destaque" class="size-4 accent-primary" />
+              <span class="text-sm font-semibold">Destaque</span>
+            </label>
+          </div>
+
+          @if (error()) {
+            <p class="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">{{ error() }}</p>
+          }
+
+          <button type="submit" class="admin-btn admin-btn--primary w-full justify-center py-3" [disabled]="saving() || !!uploading()">
+            <i class="ph ph-floppy-disk"></i>
+            {{ saving() ? 'Salvando…' : isEdit ? 'Salvar alterações' : 'Cadastrar projeto' }}
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</section>

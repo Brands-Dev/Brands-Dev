@@ -52,6 +52,20 @@ export const routes: Routes = [
           import('./pages/admin/dashboard/dashboard.component').then((m) => m.DashboardComponent),
       },
       {
+        path: 'admin/projetos/novo',
+        canActivate: [authGuard],
+        data: { title: 'Novo projeto' },
+        loadComponent: () =>
+          import('./pages/admin/project-form/project-form.component').then((m) => m.ProjectFormComponent),
+      },
+      {
+        path: 'admin/projetos/:id',
+        canActivate: [authGuard],
+        data: { title: 'Editar projeto' },
+        loadComponent: () =>
+          import('./pages/admin/project-form/project-form.component').then((m) => m.ProjectFormComponent),
+      },
+      {
         path: '**',
         data: { title: '404' },
         loadComponent: () =>
