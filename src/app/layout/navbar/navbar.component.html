@@ -11,19 +11,11 @@
       class="flex items-center justify-between gap-4 rounded-full border border-black/5 bg-white/80 py-2 pr-4 pl-5 shadow-sm shadow-black/5 backdrop-blur-md dark:border-white/10 dark:bg-brand-dark/80"
     >
       <a routerLink="/" (click)="closeMenu()" class="shrink-0" title="BrandsDev - Desenvolvedor Front-End">
-        <!-- Full logo while the links live in the mobile menu; the diamond icon on desktop. -->
-        <img
-          [src]="theme.dark() ? '/img/logo-horizontal-branco.png' : '/img/logo-horizontal-azul.png'"
-          alt="BrandsDev"
-          width="975"
-          height="330"
-          class="h-9 w-auto sm:h-10 lg:hidden"
-        />
         <img
           [src]="theme.dark() ? '/img/icon-logo.webp' : '/img/icon-logo-dark.webp'"
           alt="Icone do logo"
-          class="hidden h-auto transition-[width] duration-300 lg:block"
-          [class]="fixed() ? 'w-[50px]' : 'w-[62px]'"
+          class="h-auto transition-[width] duration-300"
+          [class]="fixed() ? 'w-[44px] sm:w-[50px]' : 'w-[44px] sm:w-[54px] md:w-[62px]'"
         />
       </a>
 
@@ -110,7 +102,7 @@
       alt="BrandsDev"
       width="975"
       height="330"
-      class="mb-8 h-14 w-auto"
+      class="mb-10 h-20 w-auto sm:h-24"
     />
     <ul>
       @for (link of mobileLinks; track link.path; let i = $index) {
