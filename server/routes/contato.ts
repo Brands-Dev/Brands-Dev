@@ -27,7 +27,11 @@ interface ContactBody {
   encontrou: string;
   mensagem: string;
   turnstileToken: string;
+  lang?: string;
 }
+
+// The address also receives the confirmation email, so it must at least look like one.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 contatoRoute.post('/', async (c) => {
   const body = await c.req.json<Partial<ContactBody>>().catch(() => ({}) as Partial<ContactBody>);
@@ -42,6 +46,10 @@ contatoRoute.post('/', async (c) => {
     }
   }
 
+  if (!EMAIL_PATTERN.test(body.email!.trim())) {
+    return c.json({ status: 'error', error: 'Informe um e-mail válido.' }, 400);
+  }
+
   const ip = c.req.header('CF-Connecting-IP');
   const validCaptcha = await verifyTurnstile(c.env, body.turnstileToken ?? '', ip);
   if (!validCaptcha) {
@@ -51,7 +59,7 @@ contatoRoute.post('/', async (c) => {
     );
   }
 
-  const data = body as ContactBody;
+  const data = { ...(body as ContactBody), email: body.email!.trim(), lang: body.lang === 'en' ? 'en' : 'pt' };
 
   try {
     await saveContact(c.env, data);

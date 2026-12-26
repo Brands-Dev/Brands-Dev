@@ -122,7 +122,7 @@ export class ContactComponent implements OnInit, OnDestroy {
     this.state.set('sending');
 
     this.contactService
-      .send({ ...this.form.getRawValue(), turnstileToken: this.turnstileToken() })
+      .send({ ...this.form.getRawValue(), turnstileToken: this.turnstileToken(), lang: this.i18n.currentLang() })
       .subscribe({
         next: (response) => {
           // A Turnstile token is single-use: get a fresh one whatever the outcome.

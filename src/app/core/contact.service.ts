@@ -12,6 +12,8 @@ export interface ContactPayload {
   encontrou: string;
   mensagem: string;
   turnstileToken: string;
+  /** Language of the visitor's confirmation email. */
+  lang: string;
 }
 
 export interface ContactResponse {
