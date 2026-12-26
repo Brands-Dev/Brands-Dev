@@ -1,16 +1,17 @@
-import { Component, HostListener, effect, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, effect, inject, signal, viewChild } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslateService, Lang } from '../../core/i18n/translate.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ThemeService } from '../../core/theme.service';
 import { SocialLinksComponent } from '../social-links/social-links.component';
+import { ArrowLinkComponent } from '../../shared/arrow-link/arrow-link.component';
 
 // Past this point the in-flow header is fully off-screen, so it can become a hidden fixed bar.
 const FIXED_FROM_Y = 300;
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, RouterLinkActive, TranslatePipe, SocialLinksComponent],
+  imports: [RouterLink, RouterLinkActive, TranslatePipe, SocialLinksComponent, ArrowLinkComponent],
   templateUrl: './navbar.component.html',
 })
 export class NavbarComponent {
@@ -22,6 +23,8 @@ export class NavbarComponent {
   readonly visible = signal(true);
   readonly animate = signal(false);
   private lastY = 0;
+  private readonly mobileMenu = viewChild.required<ElementRef<HTMLElement>>('mobileMenu');
+  private readonly host = inject(ElementRef<HTMLElement>);
 
   readonly links = [
     { path: '/', labelKey: 'menu-item-01' },
@@ -29,7 +32,6 @@ export class NavbarComponent {
     { path: '/projetos', labelKey: 'menu-item-03' },
   ];
 
-  readonly mobileLinks = [...this.links, { path: '/contato', labelKey: 'menu-item-04' }];
 
   readonly langs: { code: Lang; label: string; flag: string }[] = [
     { code: 'pt', label: 'Português', flag: '/img/flags/br.svg' },
@@ -70,12 +72,41 @@ export class NavbarComponent {
     if (!goingUp) this.menuOpen.set(false);
   }
 
+  @HostListener('document:keydown', ['$event'])
+  onKeydown(event: KeyboardEvent): void {
+    if (!this.menuOpen()) return;
+    if (event.key === 'Escape') {
+      this.closeMenu();
+      this.toggler()?.focus();
+    } else if (event.key === 'Tab') {
+      this.keepFocusInMenu(event);
+    }
+  }
+
   toggleMenu(): void {
     this.menuOpen.update((open) => !open);
   }
 
   closeMenu(): void {
     this.menuOpen.set(false);
+  }
+
+  /** While the menu is open, Tab cycles through its links and the close button only. */
+  private keepFocusInMenu(event: KeyboardEvent): void {
+    const toggler = this.toggler();
+    const items = [
+      ...(toggler ? [toggler] : []),
+      ...this.mobileMenu().nativeElement.querySelectorAll<HTMLElement>('a[href], button'),
+    ];
+    if (!items.length) return;
+    const index = items.indexOf(document.activeElement as HTMLElement);
+    const next = event.shiftKey ? index - 1 : index + 1;
+    event.preventDefault();
+    items[(next + items.length) % items.length].focus();
+  }
+
+  private toggler(): HTMLElement | null {
+    return this.host.nativeElement.querySelector('.navbar-toggler');
   }
 
   setLang(lang: Lang): void {

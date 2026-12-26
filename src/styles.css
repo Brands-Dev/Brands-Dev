@@ -487,27 +487,142 @@
   }
 }
 
-/* Mobile full-screen menu (original .offcanvas-menu); sits under the header (z-50). */
+/* Mobile menu: solid page colour with a soft primary glow, opened as a circle that grows
+   from the hamburger (top right). Sits under the header (z-50), whose button closes it. */
 .offcanvas-menu {
   position: fixed;
   inset: 0;
   z-index: 40;
   overflow-y: auto;
-  background-color: #ffffffa6;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  opacity: 0;
+  overscroll-behavior: contain;
+  background-color: #f3f3f3;
+  clip-path: circle(0 at calc(100% - 3.5rem) 3rem);
   visibility: hidden;
   transition:
-    opacity 0.5s linear,
-    visibility 0.2s;
+    clip-path 0.45s cubic-bezier(0.7, 0, 0.3, 1),
+    visibility 0s linear 0.45s;
 }
 .dark .offcanvas-menu {
-  background-color: #1f1f21ed;
+  background-color: #1f1f21;
 }
 .offcanvas-menu--open {
-  opacity: 1;
+  clip-path: circle(150% at calc(100% - 3.5rem) 3rem);
   visibility: visible;
+  transition:
+    clip-path 0.6s cubic-bezier(0.7, 0, 0.3, 1),
+    visibility 0s;
+}
+.offcanvas-menu__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(32rem 32rem at 110% -5%, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 65%),
+    radial-gradient(26rem 26rem at -15% 105%, color-mix(in srgb, var(--color-primary-light) 16%, transparent), transparent 65%);
+}
+
+/* Items rise in one after another (--i is the order); they leave together, fast. */
+.offcanvas-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.offcanvas-menu--open .offcanvas-item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(0.18s + var(--i, 0) * 0.06s);
+}
+
+.offcanvas-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 9vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  transition:
+    color 0.25s,
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.offcanvas-link__num {
+  align-self: flex-start;
+  min-width: 1.6rem;
+  padding-top: 0.55em;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+}
+.offcanvas-link__arrow {
+  font-size: 0.55em;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity 0.25s,
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.offcanvas-link:hover,
+.offcanvas-link:focus-visible {
+  transform: translateX(6px);
+}
+.offcanvas-link:hover,
+.offcanvas-link:focus-visible,
+.offcanvas-link--active {
+  color: var(--color-primary);
+}
+.offcanvas-link:hover .offcanvas-link__arrow,
+.offcanvas-link:focus-visible .offcanvas-link__arrow,
+.offcanvas-link--active .offcanvas-link__arrow {
+  opacity: 1;
+  transform: none;
+}
+.dark .offcanvas-link__num,
+.dark .offcanvas-link:hover,
+.dark .offcanvas-link:focus-visible,
+.dark .offcanvas-link--active {
+  color: var(--color-primary-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offcanvas-menu,
+  .offcanvas-menu--open,
+  .offcanvas-item,
+  .offcanvas-menu--open .offcanvas-item {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Header logo swap: the icon fades/shrinks out and the full logo slides in when the menu opens. */
+.logo-swap {
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.3s;
+}
+.logo-swap--full {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+.logo-swap--out {
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+}
+.logo-swap--full.logo-swap--out {
+  transform: translate(-12px, -50%);
+}
+.logo-swap:not(.logo-swap--out).logo-swap--full {
+  transition-delay: 0.12s;
 }
 
 /* Round hamburger matching the theme toggle: three lines (the middle one shorter) that
@@ -579,33 +694,54 @@
   transform: rotate(-45deg);
 }
 
-/* Language flags in the mobile menu. */
-.lang-flag {
-  display: block;
-  overflow: hidden;
-  border-radius: 6px;
-  opacity: 0.45;
-  outline: 2px solid transparent;
-  outline-offset: 3px;
+/* Language switch in the mobile menu: a pill like the theme toggle, flag + code. */
+.lang-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9999px;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  background-color: rgb(0 0 0 / 0.05);
+}
+.dark .lang-switch {
+  border-color: rgb(255 255 255 / 0.1);
+  background-color: rgb(255 255 255 / 0.08);
+}
+.lang-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  opacity: 0.55;
   cursor: pointer;
   transition:
-    opacity 0.2s,
-    outline-color 0.2s,
-    transform 0.2s;
+    background-color 0.25s,
+    opacity 0.25s,
+    box-shadow 0.25s;
 }
-.lang-flag img {
-  display: block;
-  width: 36px;
-  height: 25px;
+.lang-switch__btn img {
+  width: 20px;
+  height: 14px;
+  border-radius: 3px;
   object-fit: cover;
 }
-.lang-flag:hover {
-  opacity: 0.8;
-  transform: translateY(-2px);
+.lang-switch__btn:hover {
+  opacity: 0.85;
 }
-.lang-flag--active {
+.lang-switch__btn--active {
   opacity: 1;
-  outline-color: var(--color-primary);
+  background-color: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+.dark .lang-switch__btn--active {
+  background-color: rgb(255 255 255 / 0.14);
+}
+.lang-switch__btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 /* Custom cursor (original .cursor / .cursor-dot). */
