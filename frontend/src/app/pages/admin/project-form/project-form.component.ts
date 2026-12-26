@@ -5,17 +5,9 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AdminService, ProjectInput } from '../../../core/admin.service';
 import { ProjectsService } from '../../../core/projects.service';
+import { CategoriesService, Category } from '../../../core/categories.service';
 
-/** The category classes the public projects filter understands. */
-export const CATEGORIES = [
-  { value: 'wordpress', label: 'WordPress' },
-  { value: 'php', label: 'PHP' },
-  { value: 'bootstrap', label: 'Bootstrap' },
-  { value: 'html-css', label: 'HTML5 e CSS3' },
-  { value: 'angular', label: 'Angular' },
-];
-
-const slugify = (value: string) =>
+export const slugify = (value: string) =>
   value
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -34,8 +26,9 @@ export class ProjectFormComponent implements OnInit {
   private router = inject(Router);
   private admin = inject(AdminService);
   private projectsService = inject(ProjectsService);
+  private categoriesService = inject(CategoriesService);
 
-  readonly categories = CATEGORIES;
+  readonly categories = signal<Category[]>([]);
   readonly id = this.route.snapshot.paramMap.get('id');
   readonly isEdit = !!this.id;
 
@@ -63,6 +56,8 @@ export class ProjectFormComponent implements OnInit {
   readonly imageUrl = toSignal(this.form.controls.imagemThumbnailUrl.valueChanges, { initialValue: '' });
 
   ngOnInit(): void {
+    this.categoriesService.list().subscribe((categories) => this.categories.set(categories));
+
     this.form.controls.titulo.valueChanges.subscribe((titulo) => {
       if (!this.slugTouched) this.form.controls.slug.setValue(slugify(titulo));
     });

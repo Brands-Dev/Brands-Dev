@@ -1,23 +1,10 @@
 <section class="pt-40 pb-20">
   <div class="container">
-    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p class="text-sm font-semibold tracking-wide text-primary uppercase">Painel administrativo</p>
-        <h1 class="h1 mt-1">Projetos</h1>
-      </div>
-
-      <div class="flex flex-wrap gap-3">
-        <button type="button" (click)="revalidate()" class="admin-btn admin-btn--ghost" title="Use depois de editar direto na planilha">
-          <i class="ph ph-arrows-clockwise"></i> Atualizar cache
-        </button>
-        <button type="button" (click)="logout()" class="admin-btn admin-btn--ghost">
-          <i class="ph ph-sign-out"></i> Sair
-        </button>
-        <a routerLink="/admin/projetos/novo" class="admin-btn admin-btn--primary">
-          <i class="ph ph-plus"></i> Novo projeto
-        </a>
-      </div>
-    </div>
+    <app-admin-nav title="Projetos">
+      <a routerLink="/admin/projetos/novo" class="admin-btn admin-btn--primary">
+        <i class="ph ph-plus"></i> Novo projeto
+      </a>
+    </app-admin-nav>
 
     @if (notice(); as notice) {
       <p

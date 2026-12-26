@@ -10,9 +10,9 @@ site PHP do repositório `BrandsDeveloper/BrandsDev`.
 | `uploads/`  | Imagens dos projetos e CV, servidas em `/uploads/...`           |
 | `docs/`     | Como rodar local e fazer deploy                                 |
 
-Dados dos projetos e contatos ficam no Google Sheets (editável pelo painel
-`/admin` e direto na planilha), imagens novas no Cloudflare R2, e o formulário
-de contato usa Cloudflare Turnstile.
+Projetos, categorias e mensagens de contato ficam no Cloudflare D1 e são
+gerenciados pelo painel `/admin`; imagens novas vão para o Cloudflare R2, e o
+formulário de contato usa Cloudflare Turnstile. Tudo roda na Cloudflare.
 
 ## Para começar
 

@@ -52,6 +52,20 @@ export const routes: Routes = [
           import('./pages/admin/dashboard/dashboard.component').then((m) => m.DashboardComponent),
       },
       {
+        path: 'admin/categorias',
+        canActivate: [authGuard],
+        data: { title: 'Categorias' },
+        loadComponent: () =>
+          import('./pages/admin/categories/categories.component').then((m) => m.CategoriesComponent),
+      },
+      {
+        path: 'admin/mensagens',
+        canActivate: [authGuard],
+        data: { title: 'Mensagens' },
+        loadComponent: () =>
+          import('./pages/admin/messages/messages.component').then((m) => m.MessagesComponent),
+      },
+      {
         path: 'admin/projetos/novo',
         canActivate: [authGuard],
         data: { title: 'Novo projeto' },

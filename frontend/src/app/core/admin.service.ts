@@ -3,8 +3,22 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Project } from './project.model';
+import { Category } from './categories.service';
 
 export type ProjectInput = Omit<Project, 'id'>;
+
+export interface ContactMessage {
+  id: number;
+  nome: string;
+  email: string;
+  tel: string;
+  assunto: string;
+  motivo: string;
+  encontrou: string;
+  mensagem: string;
+  lida: boolean;
+  criadoEm: string;
+}
 
 /** Admin-only endpoints; the token is added by adminAuthInterceptor. */
 @Injectable({ providedIn: 'root' })
@@ -30,8 +44,27 @@ export class AdminService {
     return this.http.post<{ key: string; url: string }>(`${this.base}/upload`, body);
   }
 
-  /** Forces the public site to re-read the sheet (e.g. after editing it directly in Google). */
-  revalidate(): Observable<{ status: string }> {
-    return this.http.post<{ status: string }>(`${this.base}/cache/revalidate`, {});
+  createCategory(category: Category): Observable<Category> {
+    return this.http.post<Category>(`${this.base}/categorias`, category);
+  }
+
+  updateCategory(category: Category): Observable<Category> {
+    return this.http.put<Category>(`${this.base}/categorias/${encodeURIComponent(category.slug)}`, category);
+  }
+
+  deleteCategory(slug: string): Observable<void> {
+    return this.http.delete<void>(`${this.base}/categorias/${encodeURIComponent(slug)}`);
+  }
+
+  messages(): Observable<ContactMessage[]> {
+    return this.http.get<ContactMessage[]>(`${this.base}/mensagens`);
+  }
+
+  setMessageRead(id: number, lida: boolean): Observable<unknown> {
+    return this.http.patch(`${this.base}/mensagens/${id}`, { lida });
+  }
+
+  deleteMessage(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.base}/mensagens/${id}`);
   }
 }

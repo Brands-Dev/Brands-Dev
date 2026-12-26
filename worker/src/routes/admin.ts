@@ -1,14 +1,17 @@
 import { Hono } from 'hono';
 import type { Env } from '../types';
 import { signAdminToken, timingSafeEqual, verifyAdminToken } from '../lib/auth';
+import { createProject, deleteProject, slugTaken, updateProject, type Project } from '../lib/project-repo';
 import {
-  createProject,
-  deleteProject,
-  invalidateCache,
-  listProjects,
-  updateProject,
-  type Project,
-} from '../lib/project-repo';
+  categoryExists,
+  categoryUsage,
+  createCategory,
+  deleteCategory,
+  listCategories,
+  updateCategory,
+  type Category,
+} from '../lib/category-repo';
+import { deleteContact, listContacts, setContactRead } from '../lib/contact-repo';
 
 export const adminRoute = new Hono<{ Bindings: Env }>();
 
@@ -25,15 +28,18 @@ async function toProject(env: Env, body: Partial<Project>, id: string): Promise<
 
   if (!titulo) return 'Informe o título do projeto.';
   if (!SLUG_PATTERN.test(slug)) return 'O slug deve ter só letras minúsculas, números e hífens (ex.: meu-projeto).';
+  if (await slugTaken(env, slug, id)) return `Já existe um projeto com o slug "${slug}".`;
 
-  const existing = await listProjects(env);
-  if (existing.some((p) => p.slug === slug && p.id !== id)) return `Já existe um projeto com o slug "${slug}".`;
+  const categorias = Array.isArray(body.categorias) ? [...new Set(body.categorias.map(text).filter(Boolean))] : [];
+  const known = new Set((await listCategories(env)).map((c) => c.slug));
+  const unknown = categorias.filter((c) => !known.has(c));
+  if (unknown.length) return `Categoria inexistente: ${unknown.join(', ')}.`;
 
   return {
     id,
     slug,
     titulo,
-    categorias: Array.isArray(body.categorias) ? body.categorias.map(text).filter(Boolean) : [],
+    categorias,
     tipoServico: text(body.tipoServico),
     tecnologiaPrincipal: text(body.tecnologiaPrincipal),
     ano: text(body.ano),
@@ -45,6 +51,14 @@ async function toProject(env: Env, body: Partial<Project>, id: string): Promise<
     linkProjeto: text(body.linkProjeto),
     destaque: body.destaque === true,
   };
+}
+
+function toCategory(body: Partial<Category>, slug: string): Category | string {
+  const nomePt = text(body.nomePt);
+  const nomeEn = text(body.nomeEn) || nomePt;
+  if (!SLUG_PATTERN.test(slug)) return 'O slug deve ter só letras minúsculas, números e hífens (ex.: react-native).';
+  if (!nomePt) return 'Informe o nome da categoria.';
+  return { slug, nomePt, nomeEn, ordem: Number.isFinite(body.ordem) ? Number(body.ordem) : 0 };
 }
 
 adminRoute.post('/login', async (c) => {
@@ -72,6 +86,8 @@ adminRoute.use('/*', async (c, next) => {
   await next();
 });
 
+/* ---------- Projects ---------- */
+
 adminRoute.post('/projetos', async (c) => {
   const body = await c.req.json<Partial<Project>>().catch(() => ({}));
   const project = await toProject(c.env, body, crypto.randomUUID());
@@ -98,10 +114,65 @@ adminRoute.delete('/projetos/:id', async (c) => {
   return c.body(null, 204);
 });
 
-adminRoute.post('/cache/revalidate', async (c) => {
-  await invalidateCache(c.env);
+/* ---------- Categories ---------- */
+
+adminRoute.post('/categorias', async (c) => {
+  const body = await c.req.json<Partial<Category>>().catch(() => ({}) as Partial<Category>);
+  const category = toCategory(body, text(body.slug));
+  if (typeof category === 'string') return c.json({ error: category }, 400);
+  if (await categoryExists(c.env, category.slug)) {
+    return c.json({ error: `Já existe uma categoria com o slug "${category.slug}".` }, 400);
+  }
+
+  await createCategory(c.env, category);
+  return c.json(category, 201);
+});
+
+adminRoute.put('/categorias/:slug', async (c) => {
+  const body = await c.req.json<Partial<Category>>().catch(() => ({}));
+  const category = toCategory(body, c.req.param('slug'));
+  if (typeof category === 'string') return c.json({ error: category }, 400);
+
+  const updated = await updateCategory(c.env, category);
+  if (!updated) return c.json({ error: 'Categoria não encontrada' }, 404);
+  return c.json(category);
+});
+
+adminRoute.delete('/categorias/:slug', async (c) => {
+  const slug = c.req.param('slug');
+  const usage = await categoryUsage(c.env, slug);
+  if (usage > 0) {
+    return c.json(
+      { error: `Essa categoria ainda está em ${usage} projeto(s). Tire ela desses projetos antes de excluir.` },
+      409,
+    );
+  }
+
+  const deleted = await deleteCategory(c.env, slug);
+  if (!deleted) return c.json({ error: 'Categoria não encontrada' }, 404);
+  return c.body(null, 204);
+});
+
+/* ---------- Contact messages ---------- */
+
+adminRoute.get('/mensagens', async (c) => c.json(await listContacts(c.env)));
+
+adminRoute.patch('/mensagens/:id', async (c) => {
+  const { lida } = await c.req.json<{ lida?: boolean }>().catch(() => ({ lida: undefined }));
+  if (typeof lida !== 'boolean') return c.json({ error: 'Envie { "lida": true | false }.' }, 400);
+
+  const updated = await setContactRead(c.env, Number(c.req.param('id')), lida);
+  if (!updated) return c.json({ error: 'Mensagem não encontrada' }, 404);
   return c.json({ status: 'ok' });
 });
+
+adminRoute.delete('/mensagens/:id', async (c) => {
+  const deleted = await deleteContact(c.env, Number(c.req.param('id')));
+  if (!deleted) return c.json({ error: 'Mensagem não encontrada' }, 404);
+  return c.body(null, 204);
+});
+
+/* ---------- Uploads ---------- */
 
 adminRoute.post('/upload', async (c) => {
   const formData = await c.req.formData();

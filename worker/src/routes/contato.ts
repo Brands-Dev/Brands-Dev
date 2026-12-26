@@ -1,12 +1,22 @@
 import { Hono } from 'hono';
 import type { Env } from '../types';
-import { appendRow, sheetsConfigured } from '../lib/sheets';
 import { verifyTurnstile } from '../lib/turnstile';
 import { sendContactEmail } from '../lib/email';
+import { saveContact } from '../lib/contact-repo';
 
 export const contatoRoute = new Hono<{ Bindings: Env }>();
 
 const REQUIRED_FIELDS = ['nome', 'email', 'tel', 'assunto', 'motivo', 'encontrou', 'mensagem'] as const;
+// Public endpoint: cap sizes so a bot can't fill the database with huge rows.
+const MAX_LENGTH: Record<(typeof REQUIRED_FIELDS)[number], number> = {
+  nome: 120,
+  email: 200,
+  tel: 40,
+  assunto: 200,
+  motivo: 80,
+  encontrou: 80,
+  mensagem: 5000,
+};
 
 interface ContactBody {
   nome: string;
@@ -23,8 +33,12 @@ contatoRoute.post('/', async (c) => {
   const body = await c.req.json<Partial<ContactBody>>().catch(() => ({}) as Partial<ContactBody>);
 
   for (const field of REQUIRED_FIELDS) {
-    if (!body[field]?.trim()) {
+    const value = body[field];
+    if (typeof value !== 'string' || !value.trim()) {
       return c.json({ status: 'error', error: `Preencha o campo de ${field} corretamente!` }, 400);
+    }
+    if (value.length > MAX_LENGTH[field]) {
+      return c.json({ status: 'error', error: `O campo ${field} está muito longo.` }, 400);
     }
   }
 
@@ -40,22 +54,9 @@ contatoRoute.post('/', async (c) => {
   const data = body as ContactBody;
 
   try {
-    if (sheetsConfigured(c.env)) {
-      await appendRow(c.env, 'Contatos!A2:H', [
-        new Date().toISOString(),
-        data.nome,
-        data.email,
-        data.tel,
-        data.motivo,
-        data.encontrou,
-        data.assunto,
-        data.mensagem,
-      ]);
-    } else {
-      console.warn('GOOGLE_SHEET_ID não configurado — contato recebido apenas no log:', data);
-    }
-
-    await sendContactEmail(c.env, data);
+    await saveContact(c.env, data);
+    // The message is already stored; a failed notification email must not fail the request.
+    await sendContactEmail(c.env, data).catch((error) => console.error('Falha ao enviar e-mail de contato', error));
 
     return c.json({ status: 'sucesso' });
   } catch (error) {

@@ -1,0 +1,82 @@
+<section class="pt-40 pb-20">
+  <div class="container">
+    <app-admin-nav title="Categorias" />
+
+    @if (notice(); as notice) {
+      <p
+        class="mt-6 rounded-xl px-4 py-3 text-sm"
+        [class]="notice.type === 'ok' ? 'bg-green-500/10 text-green-700 dark:text-green-400' : 'bg-red-500/10 text-red-600 dark:text-red-400'"
+      >
+        {{ notice.text }}
+      </p>
+    }
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-[340px_1fr]">
+      <!-- New category -->
+      <form [formGroup]="form" (ngSubmit)="create()" class="admin-card h-fit space-y-4 p-6" novalidate>
+        <p class="font-semibold">Nova categoria</p>
+        <div>
+          <label class="admin-label" for="nomePt">Nome (português) *</label>
+          <input id="nomePt" class="admin-input" formControlName="nomePt" placeholder="React" />
+        </div>
+        <div>
+          <label class="admin-label" for="nomeEn">Nome (inglês)</label>
+          <input id="nomeEn" class="admin-input" formControlName="nomeEn" placeholder="Igual ao português se vazio" />
+        </div>
+        <div>
+          <label class="admin-label" for="slug">Slug *</label>
+          <input id="slug" class="admin-input" formControlName="slug" (input)="markSlugTouched()" placeholder="react" />
+          <p class="admin-hint">Identificador usado no filtro. Não pode ser alterado depois.</p>
+        </div>
+        <button type="submit" class="admin-btn admin-btn--primary w-full justify-center" [disabled]="busy() === 'new'">
+          <i class="ph ph-plus"></i> {{ busy() === 'new' ? 'Criando…' : 'Criar categoria' }}
+        </button>
+      </form>
+
+      <!-- Existing categories -->
+      <div class="admin-card overflow-hidden">
+        @if (loading()) {
+          <p class="p-8 text-center opacity-60">Carregando…</p>
+        } @else {
+          <div class="hidden grid-cols-[1fr_1fr_80px_auto] gap-3 border-b border-black/5 px-4 py-3 text-xs font-semibold uppercase opacity-60 sm:grid dark:border-white/10">
+            <span>Português</span>
+            <span>Inglês</span>
+            <span>Ordem</span>
+            <span class="w-[88px]"></span>
+          </div>
+          <ul class="divide-y divide-black/5 dark:divide-white/10">
+            @for (category of categories(); track category.slug) {
+              <li class="grid grid-cols-1 items-center gap-3 p-4 sm:grid-cols-[1fr_1fr_80px_auto]">
+                <div>
+                  <input class="admin-input" [(ngModel)]="category.nomePt" [ngModelOptions]="{ standalone: true }" aria-label="Nome em português" />
+                  <p class="admin-hint">
+                    {{ category.slug }} ·
+                    {{ usage()[category.slug] ? 'em ' + usage()[category.slug] + ' projeto(s)' : 'sem projetos' }}
+                  </p>
+                </div>
+                <input class="admin-input self-start" [(ngModel)]="category.nomeEn" [ngModelOptions]="{ standalone: true }" aria-label="Nome em inglês" />
+                <input class="admin-input self-start" type="number" [(ngModel)]="category.ordem" [ngModelOptions]="{ standalone: true }" aria-label="Ordem" />
+                <div class="flex gap-2 self-start">
+                  <button type="button" (click)="save(category)" [disabled]="busy() === category.slug" class="admin-icon-btn" title="Salvar">
+                    <i class="ph ph-check"></i>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="remove(category)"
+                    [disabled]="busy() === category.slug"
+                    class="admin-icon-btn hover:border-red-500! hover:text-red-500!"
+                    title="Excluir"
+                  >
+                    <i class="ph ph-trash"></i>
+                  </button>
+                </div>
+              </li>
+            } @empty {
+              <li class="p-8 text-center opacity-60">Nenhuma categoria cadastrada.</li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </div>
+</section>

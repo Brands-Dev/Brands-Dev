@@ -4,6 +4,7 @@ import type { Env } from './types';
 import { projetosRoute } from './routes/projetos';
 import { contatoRoute } from './routes/contato';
 import { adminRoute } from './routes/admin';
+import { listCategories } from './lib/category-repo';
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -30,6 +31,7 @@ app.get('/uploads/:key', async (c) => {
   });
 });
 
+app.get('/api/categorias', async (c) => c.json(await listCategories(c.env)));
 app.route('/api/projetos', projetosRoute);
 app.route('/api/contato', contatoRoute);
 app.route('/api/admin', adminRoute);

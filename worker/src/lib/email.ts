@@ -15,19 +15,24 @@ export interface ContactEmailData {
  * free tier (3k emails/month) is plenty for a portfolio contact form.
  * Silently skipped when RESEND_API_KEY isn't set (e.g. local dev).
  */
+// Visitor input goes into an HTML email: escape it so nobody can inject links or markup.
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
+
 export async function sendContactEmail(env: Env, data: ContactEmailData): Promise<void> {
   if (!env.RESEND_API_KEY) return;
 
+  const e = (value: string) => escapeHtml(value).replace(/\n/g, '<br>');
   const html = `
     <p>Novo contato recebido pelo site:</p>
     <ul>
-      <li><strong>Nome:</strong> ${data.nome}</li>
-      <li><strong>E-mail:</strong> ${data.email}</li>
-      <li><strong>Telefone:</strong> ${data.tel}</li>
-      <li><strong>Motivo:</strong> ${data.motivo}</li>
-      <li><strong>Onde encontrou:</strong> ${data.encontrou}</li>
-      <li><strong>Assunto:</strong> ${data.assunto}</li>
-      <li><strong>Mensagem:</strong> ${data.mensagem}</li>
+      <li><strong>Nome:</strong> ${e(data.nome)}</li>
+      <li><strong>E-mail:</strong> ${e(data.email)}</li>
+      <li><strong>Telefone:</strong> ${e(data.tel)}</li>
+      <li><strong>Motivo:</strong> ${e(data.motivo)}</li>
+      <li><strong>Onde encontrou:</strong> ${e(data.encontrou)}</li>
+      <li><strong>Assunto:</strong> ${e(data.assunto)}</li>
+      <li><strong>Mensagem:</strong> ${e(data.mensagem)}</li>
     </ul>
   `;
 

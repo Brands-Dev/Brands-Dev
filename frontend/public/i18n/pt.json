@@ -1,16 +1,13 @@
 {
   "title": "BrandsDev - Desenvolvedor Front-End",
-
   "menu-item-01": "Home",
   "menu-item-02": "Quem sou",
   "menu-item-03": "Projetos",
   "menu-item-04": "Contato",
-
   "presentation-text01": "Transformando",
   "presentation-text02": "ideias em",
   "presentation-text03": "Experiência",
   "presentation-desc": "Olá! eu sou Lucas Brandão, e atuo como",
-
   "why-title01": "Codificando",
   "why-title02": ", criando",
   "why-title03": "experiências",
@@ -25,27 +22,22 @@
   "why-desc": "Graduado em Engenharia da Computação, trabalhou como Técnico em Manutenção de Equipamentos de Informática. Ao longo do tempo, desenvolveu diversos portfólios e adquiriu conhecimentos e experiências em vários nichos da área, complementados por vários cursos. Atualmente, descobriu uma paixão pelo desenvolvimento web e está focado em expandir seus conhecimentos, especialmente no Front-End. Seu objetivo é aprender novas linguagens e tecnologias, crescer profissionalmente e agregar valor ao mercado de trabalho.",
   "why-age": "23 Anos",
   "why-btn": "Saiba mais",
-
   "skill-title": "Conjunto de habilidades",
   "skill-desc": "Todo grande avanço começa com o primeiro passo. Aprenda, adapte-se e siga em frente, pois o sucesso é construído através de desafios superados. É na jornada que encontramos as lições que nos levam ao próximo nível.",
   "skill-legend": "Nível de conhecimento",
   "skill-hover": "Passe o mouse nos cards",
-
   "project-title": "Projetos Realizados",
   "project-btn": "Ver todos",
   "project-th01": "Projeto",
   "project-th02": "Tipo de serviço",
   "project-th03": "Tecnologias",
   "project-th04": "Ano",
-
   "end-title01": "Criar com propósito",
   "end-title02": "impactar com simplicidade",
   "end-btn": "Me envie uma mensagem!",
   "footer-desc": "Todos os direitos reservados",
-
   "404-desc": "Oops! Essa página não existe :(",
   "404-btn": "Voltar para a página inicial",
-
   "page-why-title": "Quem sou",
   "page-why-desc": "Comece de onde você está, utilize o que tem e faça o melhor que puder. Não permita que a inação impeça seus sonhos e objetivos. O sucesso é construído através da prática e dos erros que você comete. É o aprendizado contínuo ao longo do caminho que distingue o certo do errado e o aproxima da realização.",
   "page-why-subtitle": "Sobre mim",
@@ -85,16 +77,9 @@
   "page-why-start-college-date": "Jan. de 2019 - Dez. de 2023",
   "page-why-start-college-description": "Iniciei meus estudos no Centro Universitário Eniac, onde tive a oportunidade de adquirir uma sólida formação em Engenharia da Computação.",
   "page-why-start-college-degree": "Bacharelado em Engenharia da Computação",
-
   "page-project-title": "Projetos",
   "page-project-desc": "Aprender sem aplicar é como cultivar a terra sem semear: o esforço se perde sem frutos. A seguir, apresentamos alguns dos projetos que exemplificam a aplicação prática do conhecimento adquirido, evidenciando o desenvolvimento pessoal e profissional alcançado.",
   "filter-all": "Todos",
-  "filter-wordpress": "WordPress",
-  "filter-php": "PHP",
-  "filter-bootstrap": "Bootstrap",
-  "filter-html-css": "HTML5 e CSS3",
-  "filter-angular": "Angular",
-
   "page-contact-title": "Contato",
   "page-contact-desc": "Entre em contato ou envie-me um e-mail diretamente no",
   "form-name": "Qual seu nome?",
@@ -121,12 +106,10 @@
   "contact-error-required": "Preencha todos os campos corretamente.",
   "contact-error-turnstile": "Confirme que você não é um robô antes de enviar.",
   "contact-error-captcha": "Não foi possível carregar a verificação anti-robô. Recarregue a página ou envie um e-mail.",
-
   "single-cat": "Categoria:",
   "single-year": "Ano:",
   "single-lang": "Linguagem:",
   "single-btn": "Acessar o site",
-
   "admin-login-title": "Área administrativa",
   "admin-login-user": "Usuário",
   "admin-login-pass": "Senha",

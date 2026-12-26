@@ -99,17 +99,22 @@
 
           <div class="admin-card space-y-4 p-6">
             <div>
-              <p class="admin-label">Categorias (filtro do site)</p>
+              <div class="mb-2 flex items-center justify-between">
+                <p class="admin-label mb-0!">Categorias (filtro do site)</p>
+                <a routerLink="/admin/categorias" class="text-xs font-semibold text-primary hover:underline">Gerenciar</a>
+              </div>
               <div class="flex flex-wrap gap-2">
-                @for (category of categories; track category.value) {
+                @for (category of categories(); track category.slug) {
                   <button
                     type="button"
-                    (click)="toggleCategory(category.value)"
+                    (click)="toggleCategory(category.slug)"
                     class="rounded-lg border border-primary px-3 py-1.5 text-sm font-semibold transition-colors"
-                    [class]="form.controls.categorias.value.includes(category.value) ? 'bg-primary text-white' : 'text-primary'"
+                    [class]="form.controls.categorias.value.includes(category.slug) ? 'bg-primary text-white' : 'text-primary'"
                   >
-                    {{ category.label }}
+                    {{ category.nomePt }}
                   </button>
+                } @empty {
+                  <p class="text-sm opacity-60">Nenhuma categoria cadastrada ainda.</p>
                 }
               </div>
             </div>

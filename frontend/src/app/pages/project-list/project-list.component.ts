@@ -1,6 +1,8 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { TranslateService } from '../../core/i18n/translate.service';
 import { ProjectsService } from '../../core/projects.service';
+import { CategoriesService, Category, categoryLabel } from '../../core/categories.service';
 import { Project } from '../../core/project.model';
 import { BreadcrumbsComponent } from '../../layout/breadcrumbs/breadcrumbs.component';
 import {
@@ -15,26 +17,36 @@ import {
 })
 export class ProjectListComponent implements OnInit {
   private projectsService = inject(ProjectsService);
+  private categoriesService = inject(CategoriesService);
+  private i18n = inject(TranslateService);
 
   readonly crumbs = [{ label: 'Home', link: '/' }, { label: 'Projetos' }];
 
-  readonly filters = [
-    { value: '*', labelKey: 'filter-all' },
-    { value: '.wordpress', labelKey: 'filter-wordpress' },
-    { value: '.php', labelKey: 'filter-php' },
-    { value: '.bootstrap', labelKey: 'filter-bootstrap' },
-    { value: '.html-css', labelKey: 'filter-html-css' },
-    { value: '.angular', labelKey: 'filter-angular' },
-  ];
-
   readonly projects = signal<Project[]>([]);
+  readonly categories = signal<Category[]>([]);
   readonly activeFilter = signal('*');
   readonly viewMode = signal<ShowcaseMode>('list');
+
+  /** "All" plus every category (from the admin) that at least one project uses. */
+  readonly filters = computed(() => {
+    const used = new Set(this.projects().flatMap((p) => p.categorias));
+    const lang = this.i18n.currentLang();
+    return [
+      { value: '*', label: this.i18n.translate('filter-all') },
+      ...this.categories()
+        .filter((c) => used.has(c.slug))
+        .map((c) => ({ value: `.${c.slug}`, label: categoryLabel(c, lang) })),
+    ];
+  });
 
   ngOnInit(): void {
     this.projectsService.list().subscribe({
       next: (projects) => this.projects.set(projects),
       error: () => this.projects.set([]),
+    });
+    this.categoriesService.list().subscribe({
+      next: (categories) => this.categories.set(categories),
+      error: () => this.categories.set([]),
     });
   }
 }

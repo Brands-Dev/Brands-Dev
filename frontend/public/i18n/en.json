@@ -1,16 +1,13 @@
 {
   "title": "BrandsDev - Front-End Developer",
-
   "menu-item-01": "Home",
   "menu-item-02": "Who am I",
   "menu-item-03": "Projects",
   "menu-item-04": "Contact",
-
   "presentation-text01": "Transforming",
   "presentation-text02": "ideas into",
   "presentation-text03": "Experience",
   "presentation-desc": "Hello! I'm Lucas Brandão, and I work as",
-
   "why-title01": "Coding",
   "why-title02": ", creating",
   "why-title03": "experiences",
@@ -25,27 +22,22 @@
   "why-desc": "Graduated in Computer Engineering, he worked as a Computer Equipment Maintenance Technician. Over time, he developed several portfolios and acquired knowledge and experience in various niches of the area, complemented by several courses. Currently, he discovered a passion for web development and is focused on expanding his knowledge, especially in Front-End. His goal is to learn new languages and technologies, grow professionally and add value to the job market.",
   "why-age": "23 Years",
   "why-btn": "Learn more",
-
   "skill-title": "Skillset",
   "skill-desc": "Every great breakthrough begins with the first step. Learn, adapt, and move forward, because success is built through overcoming challenges. It is on the journey that we find the lessons that take us to the next level.",
   "skill-legend": "Level of knowledge",
   "skill-hover": "Hover over the cards",
-
   "project-title": "Completed Projects",
   "project-btn": "See all",
   "project-th01": "Project",
   "project-th02": "Type of service",
   "project-th03": "Technologies",
   "project-th04": "Year",
-
   "end-title01": "Create with purpose",
   "end-title02": "impact with simplicity",
   "end-btn": "Send me a message!",
   "footer-desc": "All rights reserved",
-
   "404-desc": "Oops! That page doesn't exist :(",
   "404-btn": "Back to home page",
-
   "page-why-title": "Who am I",
   "page-why-desc": "Start where you are, use what you have, and do the best you can. Don't let inaction get in the way of your dreams and goals. Success is built through practice and the mistakes you make. It's the continuous learning along the way that distinguishes right from wrong and brings you closer to achievement.",
   "page-why-subtitle": "About me",
@@ -85,16 +77,9 @@
   "page-why-start-college-date": "Jan. 2019 - Dec. 2023",
   "page-why-start-college-description": "I began my studies at Eniac University Center, where I had the opportunity to acquire a solid education in Computer Engineering.",
   "page-why-start-college-degree": "Bachelor's in Computer Engineering",
-
   "page-project-title": "Projects",
   "page-project-desc": "Learning without application is like cultivating the land without sowing: the effort is wasted without fruits. Below, we present some of the projects that exemplify the practical application of the knowledge acquired, highlighting the personal and professional development achieved.",
   "filter-all": "All",
-  "filter-wordpress": "WordPress",
-  "filter-php": "PHP",
-  "filter-bootstrap": "Bootstrap",
-  "filter-html-css": "HTML5 & CSS3",
-  "filter-angular": "Angular",
-
   "page-contact-title": "Contact",
   "page-contact-desc": "Get in touch or shoot me an email directly on",
   "form-name": "What is your name?",
@@ -121,12 +106,10 @@
   "contact-error-required": "Please fill in all fields correctly.",
   "contact-error-turnstile": "Please confirm you're not a robot before submitting.",
   "contact-error-captcha": "The anti-bot check couldn't load. Reload the page or send me an email.",
-
   "single-cat": "Category:",
   "single-year": "Year:",
   "single-lang": "Language:",
   "single-btn": "Visit the website",
-
   "admin-login-title": "Admin area",
   "admin-login-user": "Username",
   "admin-login-pass": "Password",
