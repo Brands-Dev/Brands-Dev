@@ -18,10 +18,9 @@ run_worker_first = ["/api/*"]
 # Production values. Locally, .dev.vars overrides R2_PUBLIC_URL.
 [vars]
 ADMIN_USERNAME = "admin"
-# Contact notifications (Resend). Until brandsdev.com.br is verified in Resend, the sender must be
-# onboarding@resend.dev and the recipient must be the Resend account's own email.
+# Contact notifications (Resend). brandsdev.com.br is verified in Resend, so it can be the sender.
 CONTACT_TO_EMAIL = "lucasbrandao392@gmail.com"
-CONTACT_FROM_EMAIL = "BrandsDev <onboarding@resend.dev>"
+CONTACT_FROM_EMAIL = "BrandsDev <contato@brandsdev.com.br>"
 # Public domain of the R2 bucket. Empty = the Worker serves uploads at /api/uploads/<key>.
 R2_PUBLIC_URL = "https://cdn.brandsdev.com.br"
 
