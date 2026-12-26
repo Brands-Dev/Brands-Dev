@@ -1,0 +1,26 @@
+name = "brandsdev-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "http://localhost:4200"
+ADMIN_USERNAME = "admin"
+GOOGLE_SHEET_ID = ""
+CONTACT_TO_EMAIL = "contato@brandsdev.com"
+# Leave empty to serve uploads through the Worker itself (GET /uploads/:key).
+# Set once R2 public access / a custom domain is configured (no Worker cost).
+R2_PUBLIC_URL = ""
+
+# Created with: npx wrangler kv namespace create PROJECTS_CACHE
+[[kv_namespaces]]
+binding = "PROJECTS_CACHE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Created with: npx wrangler r2 bucket create brandsdev-uploads
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "brandsdev-uploads"
+
+# Secrets (never put real values here, set with `wrangler secret put <NAME>`):
+# ADMIN_PASSWORD, JWT_SECRET, GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_PRIVATE_KEY,
+# TURNSTILE_SECRET_KEY, RESEND_API_KEY

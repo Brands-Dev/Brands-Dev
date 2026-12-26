@@ -1,0 +1,19 @@
+# Copy this file to .dev.vars (gitignored) and fill in real values for local development.
+# In production these are set with: npx wrangler secret put <NAME>
+
+# Admin login (single admin user, Phase 2 admin panel)
+ADMIN_PASSWORD=change-me
+
+# Random long string used to sign admin session tokens, e.g. `openssl rand -hex 32`
+JWT_SECRET=replace-with-a-long-random-string
+
+# Google Cloud service account with access to the Google Sheet (see docs/DEPLOY.md)
+# Leave both empty to run with the in-memory seed data (no Google Sheets needed).
+GOOGLE_SERVICE_ACCOUNT_EMAIL=
+GOOGLE_PRIVATE_KEY=
+
+# Cloudflare Turnstile secret key (test secret always passes, safe for local dev)
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# Resend.com API key used to email new contact-form submissions (optional locally)
+RESEND_API_KEY=

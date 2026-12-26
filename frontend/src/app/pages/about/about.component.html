@@ -1,0 +1,71 @@
+<section class="mx-auto max-w-6xl px-6 pt-16 pb-10">
+  <h1 class="text-4xl font-bold sm:text-5xl">{{ 'page-why-title' | translate }}</h1>
+  <p class="mt-4 max-w-2xl opacity-80">{{ 'page-why-desc' | translate }}</p>
+</section>
+
+<section class="mx-auto max-w-6xl px-6 py-10">
+  <div class="grid gap-10 lg:grid-cols-[1fr_auto]">
+    <div>
+      <h2 class="text-sm font-bold uppercase tracking-wide text-primary">{{ 'page-why-subtitle' | translate }}</h2>
+      <p class="mt-4 leading-relaxed opacity-90">{{ 'page-why-text-1' | translate }}</p>
+      <p class="mt-4 leading-relaxed opacity-90">{{ 'page-why-text-2' | translate }}</p>
+      <p class="mt-4 leading-relaxed opacity-90">{{ 'page-why-text-3' | translate }}</p>
+    </div>
+
+    <div class="text-center lg:w-64">
+      <img
+        src="/img/brandao.webp"
+        alt="Lucas Brandão"
+        class="mx-auto size-40 rounded-full border-2 border-primary object-cover p-1"
+      />
+      <p class="mt-4 font-semibold">Lucas Brandão</p>
+      <a
+        href="/docs/CV.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-3 inline-flex items-center justify-center rounded-full border border-primary px-6 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
+      >
+        Download CV
+      </a>
+    </div>
+  </div>
+
+  <div class="mt-14">
+    <h3 class="text-sm font-bold uppercase tracking-wide text-primary">{{ 'page-why-add' | translate }}</h3>
+    <div class="mt-4 grid gap-x-10 gap-y-2 sm:grid-cols-2">
+      <ul class="space-y-2">
+        @for (key of qualificationsLeft; track key) {
+          <li class="flex items-start gap-2 text-sm opacity-90">
+            <span class="mt-1 size-1.5 shrink-0 rounded-full bg-primary"></span>
+            {{ key | translate }}
+          </li>
+        }
+      </ul>
+      <ul class="space-y-2">
+        @for (key of qualificationsRight; track key) {
+          <li class="flex items-start gap-2 text-sm opacity-90">
+            <span class="mt-1 size-1.5 shrink-0 rounded-full bg-primary"></span>
+            {{ key | translate }}
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-6 py-16">
+  <h2 class="text-center text-2xl font-bold sm:text-3xl">{{ 'page-why-timeline' | translate }}</h2>
+
+  <div class="mt-10 grid gap-6 sm:grid-cols-2">
+    @for (item of timeline; track item.titleKey) {
+      <div class="rounded-2xl bg-black/[0.03] dark:bg-white/5 p-6">
+        <h4 class="font-bold text-primary">{{ item.titleKey | translate }}</h4>
+        <p class="mt-1 text-sm opacity-70">{{ item.dateKey | translate }}</p>
+        <p class="mt-3 text-sm opacity-90">{{ item.descKey | translate }}</p>
+        @if (item.extraKey) {
+          <p class="mt-2 text-xs opacity-60">{{ item.extraKey | translate }}</p>
+        }
+      </div>
+    }
+  </div>
+</section>

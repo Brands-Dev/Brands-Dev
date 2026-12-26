@@ -1,0 +1,33 @@
+import { Hono } from 'hono';
+import { cors } from 'hono/cors';
+import type { Env } from './types';
+import { projetosRoute } from './routes/projetos';
+import { contatoRoute } from './routes/contato';
+import { adminRoute } from './routes/admin';
+
+const app = new Hono<{ Bindings: Env }>();
+
+app.use('*', async (c, next) => {
+  const allowed = c.env.ALLOWED_ORIGINS.split(',').map((o) => o.trim());
+  return cors({ origin: allowed, allowHeaders: ['Content-Type', 'Authorization'] })(c, next);
+});
+
+app.get('/', (c) => c.json({ status: 'ok', service: 'brandsdev-api' }));
+
+app.get('/uploads/:key', async (c) => {
+  const object = await c.env.UPLOADS.get(c.req.param('key'));
+  if (!object) return c.notFound();
+
+  return new Response(object.body, {
+    headers: {
+      'Content-Type': object.httpMetadata?.contentType ?? 'application/octet-stream',
+      'Cache-Control': 'public, max-age=31536000, immutable',
+    },
+  });
+});
+
+app.route('/api/projetos', projetosRoute);
+app.route('/api/contato', contatoRoute);
+app.route('/api/admin', adminRoute);
+
+export default app;

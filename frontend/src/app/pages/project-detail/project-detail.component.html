@@ -1,0 +1,44 @@
+@if (project(); as project) {
+  <section class="mx-auto max-w-5xl px-6 pt-16 pb-10">
+    <img
+      [src]="project.imagemCapaUrl"
+      [alt]="project.titulo"
+      class="aspect-video w-full rounded-3xl object-cover"
+    />
+    <h1 class="mt-8 text-3xl font-bold capitalize sm:text-4xl">{{ project.titulo }}</h1>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-6 pb-20">
+    <div class="grid gap-10 lg:grid-cols-[1fr_2fr]">
+      <div class="space-y-4 text-sm">
+        <div>
+          <p class="font-semibold text-primary">{{ 'single-cat' | translate }}</p>
+          <p class="opacity-80">{{ project.tipoServico }}</p>
+        </div>
+        <div>
+          <p class="font-semibold text-primary">{{ 'single-year' | translate }}</p>
+          <p class="opacity-80">{{ project.ano }}</p>
+        </div>
+        <div>
+          <p class="font-semibold text-primary">{{ 'single-lang' | translate }}</p>
+          <p class="opacity-80 capitalize">{{ project.tecnologiaPrincipal }}</p>
+        </div>
+      </div>
+
+      <div>
+        <p class="leading-relaxed opacity-90">{{ project.descricao }}</p>
+
+        @if (project.linkProjeto) {
+          <a
+            [href]="project.linkProjeto"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary"
+          >
+            {{ 'single-btn' | translate }} <span aria-hidden="true">&rarr;</span>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+}

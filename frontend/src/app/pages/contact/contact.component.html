@@ -1,0 +1,128 @@
+<section class="mx-auto max-w-6xl px-6 pt-16 pb-20">
+  <div class="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+    <!-- Left: info -->
+    <div>
+      <h1 class="text-4xl font-bold sm:text-5xl">{{ 'page-contact-title' | translate }}</h1>
+      <p class="mt-4 opacity-80">
+        {{ 'page-contact-desc' | translate }}
+        <a href="mailto:contato@brandsdev.com" class="font-semibold text-primary hover:underline">
+          contato&#64;brandsdev.com
+        </a>
+      </p>
+
+      <div class="mt-10 space-y-4 text-sm">
+        <div class="flex items-center gap-3">
+          <span class="grid size-9 place-items-center rounded-full bg-primary/10 text-primary">&#9742;</span>
+          <span>(11) 95139-7658</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="grid size-9 place-items-center rounded-full bg-primary/10 text-primary">&#128205;</span>
+          <span>Guarulhos - SP, Brasil</span>
+        </div>
+      </div>
+
+      <div class="mt-10">
+        <app-social-links size="sm" />
+      </div>
+    </div>
+
+    <!-- Right: form card -->
+    <div class="rounded-3xl border border-black/5 dark:border-white/10 bg-black/[0.02] dark:bg-white/5 p-6 sm:p-8">
+      <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-5" novalidate>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="block">
+            <span class="text-sm font-medium opacity-80">{{ 'form-name' | translate }}</span>
+            <input
+              type="text"
+              formControlName="nome"
+              class="mt-1.5 w-full rounded-xl border border-black/10 dark:border-white/10 bg-transparent px-4 py-2.5 outline-none transition-colors focus:border-primary"
+            />
+          </label>
+
+          <label class="block">
+            <span class="text-sm font-medium opacity-80">{{ 'form-email' | translate }}</span>
+            <input
+              type="email"
+              formControlName="email"
+              class="mt-1.5 w-full rounded-xl border border-black/10 dark:border-white/10 bg-transparent px-4 py-2.5 outline-none transition-colors focus:border-primary"
+            />
+          </label>
+
+          <label class="block">
+            <span class="text-sm font-medium opacity-80">{{ 'form-tel' | translate }}</span>
+            <input
+              type="text"
+              formControlName="tel"
+              class="mt-1.5 w-full rounded-xl border border-black/10 dark:border-white/10 bg-transparent px-4 py-2.5 outline-none transition-colors focus:border-primary"
+            />
+          </label>
+
+          <label class="block">
+            <span class="text-sm font-medium opacity-80">{{ 'form-subject' | translate }}</span>
+            <input
+              type="text"
+              formControlName="assunto"
+              class="mt-1.5 w-full rounded-xl border border-black/10 dark:border-white/10 bg-transparent px-4 py-2.5 outline-none transition-colors focus:border-primary"
+            />
+          </label>
+
+          <label class="block">
+            <span class="text-sm font-medium opacity-80">{{ 'form-motivo' | translate }}</span>
+            <select
+              formControlName="motivo"
+              class="mt-1.5 w-full rounded-xl border border-black/10 dark:border-white/10 bg-transparent px-4 py-2.5 outline-none transition-colors focus:border-primary"
+            >
+              <option value="" disabled>{{ 'contact-select-placeholder' | translate }}</option>
+              @for (option of motivoOptions; track option) {
+                <option [value]="option">{{ option | translate }}</option>
+              }
+            </select>
+          </label>
+
+          <label class="block">
+            <span class="text-sm font-medium opacity-80">{{ 'form-encontrou' | translate }}</span>
+            <select
+              formControlName="encontrou"
+              class="mt-1.5 w-full rounded-xl border border-black/10 dark:border-white/10 bg-transparent px-4 py-2.5 outline-none transition-colors focus:border-primary"
+            >
+              <option value="" disabled>{{ 'contact-select-placeholder' | translate }}</option>
+              @for (option of encontrouOptions; track option) {
+                <option [value]="option">{{ option | translate }}</option>
+              }
+            </select>
+          </label>
+        </div>
+
+        <label class="block">
+          <span class="text-sm font-medium opacity-80">{{ 'form-message' | translate }}</span>
+          <textarea
+            formControlName="mensagem"
+            rows="5"
+            class="mt-1.5 w-full rounded-xl border border-black/10 dark:border-white/10 bg-transparent px-4 py-2.5 outline-none transition-colors focus:border-primary"
+          ></textarea>
+        </label>
+
+        <div class="cf-turnstile" [attr.data-sitekey]="turnstileSiteKey" data-callback="onTurnstileSuccess"></div>
+
+        @if (state() === 'success') {
+          <p class="rounded-xl bg-green-500/10 px-4 py-3 text-sm text-green-600 dark:text-green-400">
+            {{ 'contact-success' | translate }}
+          </p>
+        }
+        @if (state() === 'error') {
+          <p class="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">
+            {{ errorMessage() }}
+          </p>
+        }
+
+        <button
+          type="submit"
+          [disabled]="state() === 'sending'"
+          class="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-secondary disabled:opacity-50"
+        >
+          {{ 'page-contact-btn' | translate }} <span aria-hidden="true">&rarr;</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
