@@ -1,9 +1,9 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { CanActivateChildFn } from '@angular/router';
 
-export const SLIDE_MS = 700;
-export const FLATTEN_MS = 200;
-const HOLD_MS = 350;
+export const SLIDE_MS = 450;
+export const FLATTEN_MS = 120;
+const HOLD_MS = 150;
 
 /**
  * below: waiting under the page · rising: moving up with a rounded top ·
