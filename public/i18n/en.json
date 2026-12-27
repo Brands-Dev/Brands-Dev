@@ -74,7 +74,7 @@
   "page-why-graduation-description": "I graduated, an important milestone in my academic life. From then on, I focused on sharpening and putting into practice everything I learned in college.",
   "page-why-graduation-degree": "Bachelor's in Computer Engineering - Diploma",
   "page-why-new-journey": "New Journey",
-  "page-why-new-journey-date": "Apr. 2024 - Present",
+  "page-why-new-journey-date": "Apr. 2023",
   "page-why-new-journey-description": "I started my professional journey at Planeta W Agency & Web, where I have the opportunity to work on challenging projects and collaborate with a talented team.",
   "page-why-start-courses": "Starting Courses",
   "page-why-start-courses-date": "Oct. 2019 - Present",
@@ -124,5 +124,13 @@
   "admin-login-user": "Username",
   "admin-login-pass": "Password",
   "admin-login-btn": "Sign in",
-  "admin-login-error": "Invalid username or password."
+  "admin-login-error": "Invalid username or password.",
+  "admin-login-subtitle": "Sign in to manage projects, certificates and messages.",
+  "admin-login-show": "Show password",
+  "admin-login-hide": "Hide password",
+  "admin-login-caps": "Caps Lock is on.",
+  "admin-login-loading": "Signing in…",
+  "admin-login-limit": "Too many attempts. Wait a minute and try again.",
+  "admin-login-failed": "Couldn't connect. Check your connection and try again.",
+  "admin-login-back": "Back to the site"
 }

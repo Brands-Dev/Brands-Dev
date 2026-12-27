@@ -468,22 +468,86 @@
   background-color: #fff;
 }
 
-/* Two-column zig-zag timeline (original .l-quem__timeline): cards are 5/12 wide with
-   space-around, so the centre line sits 10% of a card's width beyond its inner edge. */
-.timeline-dot-left,
-.timeline-dot-right {
-  left: calc(19px - 10% - 7.5px);
+/* Admin login: input with a leading icon and an optional trailing button; soft primary glow behind the card. */
+.login-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(28rem 28rem at 50% 30%, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 70%);
+}
+.login-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.5rem 0 1rem;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 0.75rem;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.dark .login-field {
+  border-color: rgb(255 255 255 / 0.12);
+}
+.login-field:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+.login-field--invalid {
+  border-color: rgb(239 68 68 / 0.7);
+}
+.login-field > i {
+  font-size: 1.15rem;
+  opacity: 0.5;
+}
+.login-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 0;
+  background: transparent;
+  outline: none;
+}
+.login-field__toggle {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  font-size: 1.15rem;
+  opacity: 0.6;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    background-color 0.2s;
+}
+.login-field__toggle:hover {
+  opacity: 1;
+  background-color: rgb(0 0 0 / 0.05);
+}
+.dark .login-field__toggle:hover {
+  background-color: rgb(255 255 255 / 0.08);
+}
+
+/* Zig-zag timeline: on mobile the line is at 19px and cards sit to its right; from md the
+   line is centred between two columns 5rem apart, so each dot is 2.5rem past its card's edge. */
+.timeline-dot {
+  left: calc(19px - 7.5px);
 }
 @media (min-width: 768px) {
-  .timeline-dot-left {
-    left: auto;
-    right: calc(-10% - 7.5px);
+  .timeline-item--left {
+    grid-column: 1;
   }
-  .timeline-dot-right {
-    left: calc(-10% - 7.5px);
-  }
-  .timeline-offset {
+  .timeline-item--right {
+    grid-column: 2;
     margin-top: 100px;
+  }
+  .timeline-item--left .timeline-dot {
+    left: auto;
+    right: calc(-2.5rem - 7.5px);
+  }
+  .timeline-item--right .timeline-dot {
+    left: calc(-2.5rem - 7.5px);
   }
 }
 

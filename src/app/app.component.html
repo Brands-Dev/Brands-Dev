@@ -4,8 +4,8 @@
 
 <app-navbar />
 
-<div #page style="--animate-duration: 1s" (animationend)="onAnimationEnd($event)">
+<div #page class="flex min-h-dvh flex-col" style="--animate-duration: 1s" (animationend)="onAnimationEnd($event)">
   <router-outlet />
 
-  <app-footer />
+  <app-footer class="mt-auto block" />
 </div>

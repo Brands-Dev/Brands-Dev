@@ -74,7 +74,7 @@
   "page-why-graduation-description": "Realizei minha colação de grau, um marco importante na minha vida acadêmica. A partir daí, foquei em aprimorar e colocar em prática tudo o que aprendi na graduação.",
   "page-why-graduation-degree": "Bacharelado em Engenharia da Computação - Diploma",
   "page-why-new-journey": "Nova Jornada",
-  "page-why-new-journey-date": "Abr. de 2024 - Atualmente",
+  "page-why-new-journey-date": "Abr. de 2023",
   "page-why-new-journey-description": "Iniciei minha trajetória profissional na Planeta W Agência & Web, onde tenho a oportunidade de trabalhar em projetos desafiadores e colaborar com uma equipe talentosa.",
   "page-why-start-courses": "Início de Cursos",
   "page-why-start-courses-date": "Out. de 2019 - Atualmente",
@@ -124,5 +124,13 @@
   "admin-login-user": "Usuário",
   "admin-login-pass": "Senha",
   "admin-login-btn": "Entrar",
-  "admin-login-error": "Usuário ou senha inválidos."
+  "admin-login-error": "Usuário ou senha inválidos.",
+  "admin-login-subtitle": "Entre para gerenciar projetos, certificados e mensagens.",
+  "admin-login-show": "Mostrar senha",
+  "admin-login-hide": "Ocultar senha",
+  "admin-login-caps": "Caps Lock está ativado.",
+  "admin-login-loading": "Entrando…",
+  "admin-login-limit": "Muitas tentativas. Aguarde um minuto e tente de novo.",
+  "admin-login-failed": "Não foi possível conectar. Verifique sua internet e tente de novo.",
+  "admin-login-back": "Voltar ao site"
 }

@@ -234,6 +234,12 @@ npx wrangler r2 object put brandsdev-uploads/CV.pdf --file .\CV.pdf --content-ty
 
 O CDN pode levar alguns minutos para mostrar a versão nova de um arquivo substituído.
 
+**Não abra o endereço de um arquivo antes de enviá-lo.** A regra de cache do domínio guarda também
+as respostas "não encontrado" (404) por até 24 horas: se você abrir `cdn.brandsdev.com.br/x.webp` antes
+de subir o `x.webp`, ele continua dando 404 mesmo depois do envio. Se acontecer, use outro nome de
+arquivo ou limpe o cache em Cloudflare Dashboard → Caching → Configuration → Purge Cache (Custom Purge,
+com o endereço do arquivo).
+
 ### Enviar uma pasta inteira (com subpastas)
 
 Troque `C:\caminho\da\pasta` pela pasta no seu PC e `meu-projeto` pelo prefixo que quiser

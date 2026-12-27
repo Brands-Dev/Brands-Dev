@@ -58,14 +58,14 @@
 
     <h2 class="h2 my-12 text-center">{{ 'page-why-timeline' | translate }}</h2>
 
-    <div class="relative mb-12 flex flex-wrap justify-around gap-y-6 md:gap-y-0">
+    <!-- Cards alternate left/right of the centre line (one column on mobile, line on the left). -->
+    <div class="timeline relative mb-12 grid gap-y-6 md:grid-cols-2 md:gap-x-20 md:gap-y-0">
       <span class="absolute top-0 bottom-0 left-[18px] w-0.5 bg-secondary md:left-1/2 md:-translate-x-1/2"></span>
 
       @for (item of timeline; track item.titleKey; let even = $even) {
-        <div class="relative w-10/12 md:w-5/12" [class.timeline-offset]="!even">
+        <div class="timeline-item relative pl-12 md:pl-0" [class]="even ? 'timeline-item--left' : 'timeline-item--right'">
           <span
-            class="absolute top-6 size-[15px] rounded-full border-2 border-primary bg-page-light dark:border-white dark:bg-brand-dark"
-            [class]="even ? 'timeline-dot-left' : 'timeline-dot-right'"
+            class="timeline-dot absolute top-6 size-[15px] rounded-full border-2 border-primary bg-page-light dark:border-white dark:bg-brand-dark"
           ></span>
           <div class="rounded-lg bg-white p-6 text-brand-text">
             <h4 class="h4 mb-2 text-primary">{{ item.titleKey | translate }}</h4>

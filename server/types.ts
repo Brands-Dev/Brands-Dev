@@ -11,5 +11,7 @@ export interface Env {
   CONTACT_FROM_EMAIL: string;
   R2_PUBLIC_URL: string;
   DB: D1Database;
+  /** Rate limit for the admin login (wrangler.toml [[ratelimits]]). */
+  LOGIN_LIMITER?: RateLimit;
   UPLOADS: R2Bucket;
 }

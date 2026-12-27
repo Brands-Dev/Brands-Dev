@@ -64,6 +64,12 @@ function toCategory(body: Partial<Category>, slug: string): Category | string {
 }
 
 adminRoute.post('/login', async (c) => {
+  // Slows down password guessing: a few attempts per minute per IP.
+  const ip = c.req.header('CF-Connecting-IP') ?? 'unknown';
+  if (c.env.LOGIN_LIMITER && !(await c.env.LOGIN_LIMITER.limit({ key: ip })).success) {
+    return c.json({ error: 'Muitas tentativas. Aguarde um minuto e tente de novo.' }, 429);
+  }
+
   const { username, password } = await c.req
     .json<{ username?: string; password?: string }>()
     .catch(() => ({ username: '', password: '' }));
