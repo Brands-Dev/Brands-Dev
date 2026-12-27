@@ -9,19 +9,13 @@
       <h1 class="display-3 capitalize">{{ 'page-contact-title' | translate }}</h1>
       <p class="mt-4">
         {{ 'page-contact-desc' | translate }}
-        <a href="mailto:contato@brandsdev.com" class="font-semibold text-primary hover:underline">
-          contato&#64;brandsdev.com
-        </a>
+        <a [href]="'mailto:' + info.email" class="font-semibold text-primary hover:underline">{{ info.email }}</a>
       </p>
 
       <div class="mt-10 space-y-4 text-sm">
         <div class="flex items-center gap-3">
-          <span class="grid size-9 place-items-center rounded-full bg-primary/10 text-primary"><i class="ph ph-phone"></i></span>
-          <span>(11) 95139-7658</span>
-        </div>
-        <div class="flex items-center gap-3">
           <span class="grid size-9 place-items-center rounded-full bg-primary/10 text-primary"><i class="ph ph-map-pin"></i></span>
-          <span>Guarulhos - SP, Brasil</span>
+          <span>{{ info.city }}, {{ info.country }}</span>
         </div>
       </div>
 

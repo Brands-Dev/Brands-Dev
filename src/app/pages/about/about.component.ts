@@ -33,18 +33,20 @@ export class AboutComponent {
     'page-why-list-10',
   ];
 
+  // Newest first.
   readonly timeline: TimelineItem[] = [
     { titleKey: 'page-why-current', dateKey: 'page-why-current-year', descKey: 'page-why-current-description' },
+    { titleKey: 'page-why-2025', dateKey: 'page-why-2025-date', descKey: 'page-why-2025-description' },
+    {
+      titleKey: 'page-why-new-journey',
+      dateKey: 'page-why-new-journey-date',
+      descKey: 'page-why-new-journey-description',
+    },
     {
       titleKey: 'page-why-graduation',
       dateKey: 'page-why-graduation-date',
       descKey: 'page-why-graduation-description',
       extraKey: 'page-why-graduation-degree',
-    },
-    {
-      titleKey: 'page-why-new-journey',
-      dateKey: 'page-why-new-journey-date',
-      descKey: 'page-why-new-journey-description',
     },
     {
       titleKey: 'page-why-start-courses',

@@ -51,19 +51,23 @@
 
         <p class="mb-4">{{ 'why-desc' | translate }}</p>
 
-        <div class="my-4 flex flex-col items-center gap-x-6 md:flex-row md:items-start md:justify-center lg:justify-start">
-          <ul>
-            <li><span class="text-primary">{{ 'why-item01' | translate }}</span> Lucas Brandão</li>
-            <li><span class="text-primary">{{ 'why-item02' | translate }}</span> {{ 'why-age' | translate }}</li>
-            <li><span class="text-primary">{{ 'why-item03' | translate }}</span> Guarulhos - SP</li>
+        <div class="my-6 flex flex-col items-center gap-x-12 gap-y-2.5 md:flex-row md:items-start md:justify-center lg:justify-start">
+          <ul class="space-y-2.5">
+            <li><span class="text-primary">{{ 'why-item01' | translate }}</span> {{ info.name }}</li>
+            @if (age(); as age) {
+              <li><span class="text-primary">{{ 'why-item02' | translate }}</span> {{ age }} {{ 'why-age-unit' | translate }}</li>
+            }
+            <li><span class="text-primary">{{ 'why-item03' | translate }}</span> {{ info.city }}</li>
           </ul>
-          <ul>
+          <ul class="space-y-2.5">
             <li>
               <span class="text-primary">{{ 'why-item04' | translate }}</span>
-              <a href="https://brandsdev.com.br" target="_blank" rel="noopener noreferrer"> brandsdev.com.br</a>
+              <a [href]="info.siteUrl" target="_blank" rel="noopener noreferrer"> {{ info.site }}</a>
             </li>
-            <li><span class="text-primary">{{ 'why-item05' | translate }}</span> (11) 95139-7658</li>
-            <li><span class="text-primary">Email:</span> lucasbrandao392&#64;gmail.com</li>
+            <li>
+              <span class="text-primary">Email:</span>
+              <a [href]="'mailto:' + info.email"> {{ info.email }}</a>
+            </li>
           </ul>
         </div>
 

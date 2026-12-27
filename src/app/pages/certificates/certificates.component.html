@@ -1,0 +1,79 @@
+<section class="pt-40">
+  <div class="container">
+    <app-breadcrumbs [items]="crumbs" />
+    <h1 class="display-3 mb-4 capitalize">{{ 'page-cert-title' | translate }}</h1>
+    <p class="max-w-3xl">{{ 'page-cert-desc' | translate }}</p>
+  </div>
+</section>
+
+<section class="mt-12 pb-24">
+  <div class="container">
+    @if (certificates(); as certificates) {
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        @for (certificate of certificates; track certificate.id) {
+          <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm shadow-black/5 dark:bg-white/5">
+            @if (certificate.arquivoUrl && isImage(certificate.arquivoUrl)) {
+              <a [href]="certificate.arquivoUrl" target="_blank" rel="noopener" class="block aspect-[4/3] overflow-hidden bg-black/5">
+                <img
+                  [src]="certificate.arquivoUrl"
+                  [alt]="certificate.titulo"
+                  loading="lazy"
+                  class="size-full object-cover transition-transform duration-500 hover:scale-105"
+                />
+              </a>
+            } @else {
+              <div class="grid aspect-[4/3] place-items-center bg-primary/10 text-primary dark:bg-white/5 dark:text-primary-light">
+                <i class="ph ph-certificate text-6xl" aria-hidden="true"></i>
+              </div>
+            }
+
+            <div class="flex flex-1 flex-col p-6">
+              <p class="text-sm font-semibold tracking-wide text-primary uppercase dark:text-primary-light">{{ certificate.instituicao }}</p>
+              <h2 class="mt-1 text-xl font-bold leading-snug">{{ certificate.titulo }}</h2>
+              <p class="mt-2 text-sm opacity-70">
+                @if (certificate.data) {
+                  {{ date(certificate.data) }}
+                }
+                @if (certificate.data && certificate.cargaHoraria) {
+                  ·
+                }
+                @if (certificate.cargaHoraria) {
+                  {{ certificate.cargaHoraria }}
+                }
+              </p>
+
+              @if (certificate.arquivoUrl || certificate.linkValidacao) {
+                <div class="mt-auto flex flex-wrap gap-3 pt-6">
+                  @if (certificate.arquivoUrl) {
+                    <a
+                      [href]="certificate.arquivoUrl"
+                      target="_blank"
+                      rel="noopener"
+                      class="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-secondary"
+                    >
+                      <i class="ph ph-eye" aria-hidden="true"></i> {{ 'cert-view' | translate }}
+                    </a>
+                  }
+                  @if (certificate.linkValidacao) {
+                    <a
+                      [href]="certificate.linkValidacao"
+                      target="_blank"
+                      rel="noopener"
+                      class="inline-flex items-center gap-2 rounded-full border border-primary px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white dark:border-white/30 dark:text-white"
+                    >
+                      <i class="ph ph-seal-check" aria-hidden="true"></i> {{ 'cert-verify' | translate }}
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+          </article>
+        } @empty {
+          <p class="opacity-70">{{ 'cert-empty' | translate }}</p>
+        }
+      </div>
+    } @else {
+      <p class="opacity-60">…</p>
+    }
+  </div>
+</section>

@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Project } from './project.model';
 import { Category } from './categories.service';
+import { Certificate } from './certificates.service';
 
 export type ProjectInput = Omit<Project, 'id'>;
 
@@ -45,6 +46,18 @@ export class AdminService {
     const body = new FormData();
     body.append('file', file);
     return this.http.post<{ key: string; url: string }>(`${this.base}/upload`, body);
+  }
+
+  createCertificate(certificate: Omit<Certificate, 'id'>): Observable<Certificate> {
+    return this.http.post<Certificate>(`${this.base}/certificados`, certificate);
+  }
+
+  updateCertificate(certificate: Certificate): Observable<Certificate> {
+    return this.http.put<Certificate>(`${this.base}/certificados/${certificate.id}`, certificate);
+  }
+
+  deleteCertificate(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.base}/certificados/${id}`);
   }
 
   createCategory(category: Category): Observable<Category> {

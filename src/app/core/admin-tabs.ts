@@ -1,5 +1,5 @@
 /** Admin sections shown as tabs: switching between them skips the page transition. */
-export const ADMIN_TABS = ['/admin', '/admin/categorias', '/admin/mensagens'];
+export const ADMIN_TABS = ['/admin', '/admin/categorias', '/admin/certificados', '/admin/mensagens'];
 
 const path = (url: string) => url.split(/[?#]/)[0];
 

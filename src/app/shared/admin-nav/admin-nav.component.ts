@@ -66,6 +66,7 @@ export class AdminNavComponent implements OnInit {
   readonly tabs = [
     { path: '/admin', label: 'Projetos', icon: 'ph-folders' },
     { path: '/admin/categorias', label: 'Categorias', icon: 'ph-tag' },
+    { path: '/admin/certificados', label: 'Certificados', icon: 'ph-certificate' },
     { path: '/admin/mensagens', label: 'Mensagens', icon: 'ph-envelope-simple' },
   ];
 

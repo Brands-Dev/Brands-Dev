@@ -19,3 +19,6 @@ RESEND_API_KEY=
 # Local override of the production [vars] in wrangler.toml
 # Empty: the local Worker serves uploads itself at /api/uploads/<key>
 R2_PUBLIC_URL=
+
+# Birth date (YYYY-MM-DD), only used to compute the age shown on the site
+BIRTH_DATE=2000-01-01

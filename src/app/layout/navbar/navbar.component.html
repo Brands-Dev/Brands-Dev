@@ -166,11 +166,11 @@
     </div>
 
     <a
-      href="mailto:contato@brandsdev.com"
+      [href]="'mailto:' + info.email"
       class="offcanvas-item mt-4 self-start text-sm text-black/55 transition-colors hover:text-primary dark:text-white/55"
       [style.--i]="links.length + 3"
     >
-      contato&#64;brandsdev.com
+      {{ info.email }}
     </a>
   </div>
 </div>

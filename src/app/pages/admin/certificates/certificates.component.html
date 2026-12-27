@@ -1,0 +1,111 @@
+@if (notice(); as notice) {
+  <p
+    class="mt-6 rounded-xl px-4 py-3 text-sm"
+    [class]="notice.type === 'ok' ? 'bg-green-500/10 text-green-700 dark:text-green-400' : 'bg-red-500/10 text-red-600 dark:text-red-400'"
+  >
+    {{ notice.text }}
+  </p>
+}
+
+<div class="mt-8 grid gap-6 lg:grid-cols-[380px_1fr]">
+  <form [formGroup]="form" (ngSubmit)="save()" class="admin-card h-fit space-y-4 p-6" novalidate>
+    <p class="font-semibold">{{ editingId() ? 'Editar certificado' : 'Novo certificado' }}</p>
+    <div>
+      <label class="admin-label" for="titulo">Curso / formação *</label>
+      <input id="titulo" class="admin-input" formControlName="titulo" placeholder="Angular: do básico ao avançado" />
+    </div>
+    <div>
+      <label class="admin-label" for="instituicao">Instituição *</label>
+      <input id="instituicao" class="admin-input" formControlName="instituicao" placeholder="Alura, Rocketseat, Udemy…" />
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label class="admin-label" for="data">Conclusão</label>
+        <input id="data" type="month" class="admin-input" formControlName="data" />
+      </div>
+      <div>
+        <label class="admin-label" for="carga">Carga horária</label>
+        <input id="carga" class="admin-input" formControlName="cargaHoraria" placeholder="40h" />
+      </div>
+    </div>
+    <div>
+      <label class="admin-label" for="link">Link de validação</label>
+      <input id="link" class="admin-input" formControlName="linkValidacao" placeholder="https://…" />
+      <p class="admin-hint">Página pública da plataforma que comprova o certificado (o mais valioso).</p>
+    </div>
+    <div>
+      <label class="admin-label" for="arquivo">Arquivo do certificado</label>
+      <div class="flex gap-2">
+        <input id="arquivo" class="admin-input" formControlName="arquivoUrl" placeholder="https://… ou envie ao lado" />
+        <label class="admin-btn admin-btn--ghost shrink-0 cursor-pointer" [class.opacity-60]="uploading()">
+          <i class="ph ph-upload-simple"></i> {{ uploading() ? 'Enviando…' : 'Enviar' }}
+          <input
+            type="file"
+            accept="image/png,image/jpeg,image/webp,application/pdf"
+            class="hidden"
+            (change)="upload($event)"
+            [disabled]="uploading()"
+          />
+        </label>
+      </div>
+      <p class="admin-hint">Imagem (PNG/WebP) aparece como miniatura na página; PDF abre em outra aba.</p>
+    </div>
+    <div class="flex gap-2">
+      <button type="submit" class="admin-btn admin-btn--primary flex-1 justify-center" [disabled]="saving()">
+        <i class="ph" [class]="editingId() ? 'ph-check' : 'ph-plus'"></i>
+        {{ saving() ? 'Salvando…' : editingId() ? 'Salvar' : 'Adicionar' }}
+      </button>
+      @if (editingId()) {
+        <button type="button" class="admin-btn admin-btn--ghost" (click)="cancel()">Cancelar</button>
+      }
+    </div>
+  </form>
+
+  <div class="admin-card overflow-hidden">
+    @if (loading()) {
+      <p class="p-8 text-center opacity-60">Carregando…</p>
+    } @else {
+      <ul class="divide-y divide-black/5 dark:divide-white/10">
+        @for (certificate of certificates(); track certificate.id) {
+          <li class="flex items-start gap-4 p-4">
+            <div class="min-w-0 flex-1">
+              <p class="font-semibold">{{ certificate.titulo }}</p>
+              <p class="admin-hint">
+                {{ certificate.instituicao }}
+                @if (certificate.data) {
+                  · {{ date(certificate.data) }}
+                }
+                @if (certificate.cargaHoraria) {
+                  · {{ certificate.cargaHoraria }}
+                }
+              </p>
+              <p class="mt-1 flex gap-3 text-xs">
+                @if (certificate.arquivoUrl) {
+                  <a [href]="certificate.arquivoUrl" target="_blank" rel="noopener" class="text-primary hover:underline">arquivo</a>
+                }
+                @if (certificate.linkValidacao) {
+                  <a [href]="certificate.linkValidacao" target="_blank" rel="noopener" class="text-primary hover:underline">validação</a>
+                }
+              </p>
+            </div>
+            <div class="flex shrink-0 gap-2">
+              <button type="button" class="admin-icon-btn" title="Editar" (click)="edit(certificate)">
+                <i class="ph ph-pencil-simple"></i>
+              </button>
+              <button
+                type="button"
+                class="admin-icon-btn hover:border-red-500! hover:text-red-500!"
+                title="Excluir"
+                (click)="remove(certificate)"
+              >
+                <i class="ph ph-trash"></i>
+              </button>
+            </div>
+          </li>
+        } @empty {
+          <li class="p-8 text-center opacity-60">Nenhum certificado ainda. Adicione o primeiro ao lado.</li>
+        }
+      </ul>
+    }
+  </div>
+</div>

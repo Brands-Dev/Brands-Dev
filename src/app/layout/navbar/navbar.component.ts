@@ -5,6 +5,7 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ThemeService } from '../../core/theme.service';
 import { SocialLinksComponent } from '../social-links/social-links.component';
 import { ArrowLinkComponent } from '../../shared/arrow-link/arrow-link.component';
+import { SITE_INFO } from '../../core/site-info';
 
 // Past this point the in-flow header is fully off-screen, so it can become a hidden fixed bar.
 const FIXED_FROM_Y = 300;
@@ -17,6 +18,7 @@ const FIXED_FROM_Y = 300;
 export class NavbarComponent {
   i18n = inject(TranslateService);
   theme = inject(ThemeService);
+  readonly info = SITE_INFO;
   menuOpen = signal(false);
 
   readonly fixed = signal(false);
@@ -30,6 +32,7 @@ export class NavbarComponent {
     { path: '/', labelKey: 'menu-item-01' },
     { path: '/quem-sou', labelKey: 'menu-item-02' },
     { path: '/projetos', labelKey: 'menu-item-03' },
+    { path: '/certificados', labelKey: 'menu-item-05' },
   ];
 
 

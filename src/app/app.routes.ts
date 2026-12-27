@@ -33,6 +33,12 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'certificados',
+        data: { title: 'Certificados' },
+        loadComponent: () =>
+          import('./pages/certificates/certificates.component').then((m) => m.CertificatesComponent),
+      },
+      {
         path: 'contato',
         data: { title: 'Contato' },
         loadComponent: () =>
@@ -76,6 +82,12 @@ export const routes: Routes = [
             data: { title: 'Categorias' },
             loadComponent: () =>
               import('./pages/admin/categories/categories.component').then((m) => m.CategoriesComponent),
+          },
+          {
+            path: 'certificados',
+            data: { title: 'Certificados' },
+            loadComponent: () =>
+              import('./pages/admin/certificates/certificates.component').then((m) => m.AdminCertificatesComponent),
           },
           {
             path: 'mensagens',

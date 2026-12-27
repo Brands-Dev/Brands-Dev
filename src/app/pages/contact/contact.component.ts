@@ -7,6 +7,7 @@ import { ContactService } from '../../core/contact.service';
 import { TranslateService } from '../../core/i18n/translate.service';
 import { ThemeService } from '../../core/theme.service';
 import { environment } from '../../../environments/environment';
+import { SITE_INFO } from '../../core/site-info';
 import { SocialLinksComponent } from '../../layout/social-links/social-links.component';
 import { BreadcrumbsComponent } from '../../layout/breadcrumbs/breadcrumbs.component';
 import { ArrowLinkComponent } from '../../shared/arrow-link/arrow-link.component';
@@ -51,6 +52,7 @@ export class ContactComponent implements OnInit, OnDestroy {
   private http = inject(HttpClient);
   private contactService = inject(ContactService);
   private i18n = inject(TranslateService);
+  readonly info = SITE_INFO;
   private theme = inject(ThemeService);
 
   private readonly captchaEl = viewChild.required<ElementRef<HTMLElement>>('captcha');

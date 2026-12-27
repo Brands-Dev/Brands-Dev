@@ -67,6 +67,9 @@ O painel (`/admin`) tem três abas:
 - **Categorias**: criar, renomear (português e inglês), mudar a ordem e excluir.
   São os botões do filtro da página de projetos (só aparecem as que têm projeto).
   Uma categoria em uso não pode ser excluída.
+- **Certificados**: nome do curso, instituição, mês de conclusão, carga horária, link de
+  validação da plataforma e o arquivo (imagem vira miniatura na página, PDF abre em outra aba).
+  Aparecem em `/certificados`, do mais recente para o mais antigo.
 - **Mensagens**: o que chega pelo formulário de contato, das mais novas para as
   mais antigas, com responder por e-mail, marcar como lida e excluir.
 
@@ -103,5 +106,10 @@ Para colocar uma imagem no bucket:
 ```powershell
 npx wrangler r2 object put brandsdev-uploads/CV.pdf --file CV.pdf --content-type application/pdf --remote
 ```
+
+## Dados de contato e redes sociais
+
+E-mail, cidade e site mostrados nas páginas ficam em `src/app/core/site-info.ts`; as redes
+sociais em `src/app/core/social-links.ts`. Mude ali e todas as páginas acompanham.
 
 Como colocar tudo no ar: [DEPLOY.md](./DEPLOY.md).

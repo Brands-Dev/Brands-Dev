@@ -55,11 +55,15 @@ npx wrangler secret put JWT_SECRET
 npx wrangler secret put TURNSTILE_SITE_KEY
 npx wrangler secret put TURNSTILE_SECRET_KEY
 npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put BIRTH_DATE
 ```
 
 - `JWT_SECRET`: qualquer texto aleatório longo (ex.: uma senha gerada de 64 caracteres).
 - Turnstile: Cloudflare Dashboard → Turnstile → Add widget, modo **Managed**, com os
   hostnames `brandsdev.<sua-conta>.workers.dev`, `brandsdev.com.br` e `www.brandsdev.com.br`.
+- `BIRTH_DATE`: data de nascimento no formato `AAAA-MM-DD`. Só o servidor a conhece; o site recebe
+  apenas a idade calculada (em `/api/config`), que muda sozinha a cada aniversário. Sem ela, a
+  linha "Idade" some da home.
 - `RESEND_API_KEY` é opcional: sem ela as mensagens ficam salvas no D1 e aparecem em
   `/admin/mensagens`, só não chega o e-mail de aviso.
 
@@ -137,6 +141,7 @@ no banco local e o `npm run deploy` aplica em produção.
 | `TURNSTILE_SITE_KEY`   | `wrangler secret put`             | pública, mas guardada junto |
 | `TURNSTILE_SECRET_KEY` | `wrangler secret put`             | sim      |
 | `RESEND_API_KEY`       | `wrangler secret put`             | sim      |
+| `BIRTH_DATE`           | `wrangler secret put`             | sim      |
 | Banco `DB` (D1)        | `wrangler.toml` [[d1_databases]]  | —        |
 | Bucket `UPLOADS` (R2)  | `wrangler.toml` [[r2_buckets]]    | —        |
 

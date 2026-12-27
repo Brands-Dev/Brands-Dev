@@ -13,6 +13,7 @@ import {
   type Category,
 } from '../lib/category-repo';
 import { deleteContact, listContacts, setContactRead } from '../lib/contact-repo';
+import { createCertificate, deleteCertificate, updateCertificate, type Certificate } from '../lib/certificate-repo';
 
 export const adminRoute = new Hono<{ Bindings: Env }>();
 
@@ -167,6 +168,49 @@ adminRoute.delete('/categorias/:slug', async (c) => {
 });
 
 /* ---------- Contact messages ---------- */
+
+// Links end up in href attributes: allow only web addresses or files from our own bucket.
+const SAFE_URL = /^(https:\/\/|\/api\/uploads\/)/;
+
+/** Validates an admin payload into a certificate, or returns the error to show. */
+function toCertificate(body: Partial<Certificate>): Omit<Certificate, 'id'> | string {
+  const c = {
+    titulo: text(body.titulo),
+    instituicao: text(body.instituicao),
+    data: text(body.data),
+    cargaHoraria: text(body.cargaHoraria),
+    linkValidacao: text(body.linkValidacao),
+    arquivoUrl: text(body.arquivoUrl),
+  };
+  if (!c.titulo || !c.instituicao) return 'Informe o nome do curso e a instituição.';
+  if (c.data && !/^\d{4}(-\d{2})?$/.test(c.data)) return 'Data inválida: use mês e ano.';
+  for (const url of [c.linkValidacao, c.arquivoUrl]) {
+    if (url && !SAFE_URL.test(url)) return 'Os links precisam começar com https://';
+  }
+  if (Object.values(c).some((v) => v.length > 500)) return 'Algum campo está muito longo.';
+  return c;
+}
+
+adminRoute.post('/certificados', async (c) => {
+  const body = await c.req.json<Partial<Certificate>>().catch(() => ({}));
+  const certificate = toCertificate(body);
+  if (typeof certificate === 'string') return c.json({ error: certificate }, 400);
+  return c.json(await createCertificate(c.env, certificate), 201);
+});
+
+adminRoute.put('/certificados/:id', async (c) => {
+  const body = await c.req.json<Partial<Certificate>>().catch(() => ({}));
+  const certificate = toCertificate(body);
+  if (typeof certificate === 'string') return c.json({ error: certificate }, 400);
+  const id = Number(c.req.param('id'));
+  if (!(await updateCertificate(c.env, { ...certificate, id }))) return c.json({ error: 'Certificado não encontrado' }, 404);
+  return c.json({ ...certificate, id });
+});
+
+adminRoute.delete('/certificados/:id', async (c) => {
+  if (!(await deleteCertificate(c.env, Number(c.req.param('id'))))) return c.json({ error: 'Certificado não encontrado' }, 404);
+  return c.body(null, 204);
+});
 
 adminRoute.get('/mensagens', async (c) => c.json(await listContacts(c.env)));
 

@@ -10,6 +10,11 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, map, of } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { SITE_INFO } from '../../core/site-info';
 import Typed from 'typed.js';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ProjectsService } from '../../core/projects.service';
@@ -42,6 +47,15 @@ interface Skill {
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private projectsService = inject(ProjectsService);
   private typed?: Typed;
+  readonly info = SITE_INFO;
+
+  /** Age computed by the API from a secret birth date (null hides the row). */
+  readonly age = toSignal(
+    inject(HttpClient)
+      .get<{ idade: number | null }>(`${environment.apiBaseUrl}/api/config`)
+      .pipe(map((config) => config.idade), catchError(() => of(null))),
+    { initialValue: null },
+  );
 
   @ViewChild('profession') professionEl!: ElementRef<HTMLElement>;
 
