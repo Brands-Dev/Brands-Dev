@@ -5,6 +5,7 @@ import { ProjectsService } from '../../core/projects.service';
 import { CategoriesService, Category, categoryLabel } from '../../core/categories.service';
 import { Project } from '../../core/project.model';
 import { BreadcrumbsComponent } from '../../layout/breadcrumbs/breadcrumbs.component';
+import { SelectComponent } from '../../shared/select/select.component';
 import {
   ProjectShowcaseComponent,
   ShowcaseMode,
@@ -14,7 +15,7 @@ const VISIBLE_FILTERS = 5;
 
 @Component({
   selector: 'app-project-list',
-  imports: [TranslatePipe, BreadcrumbsComponent, ProjectShowcaseComponent],
+  imports: [TranslatePipe, BreadcrumbsComponent, ProjectShowcaseComponent, SelectComponent],
   templateUrl: './project-list.component.html',
 })
 export class ProjectListComponent implements OnInit {

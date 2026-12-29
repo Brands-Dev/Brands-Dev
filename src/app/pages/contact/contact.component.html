@@ -69,31 +69,27 @@
             />
           </label>
 
-          <label class="block">
-            <span class="text-sm font-medium opacity-80">{{ 'form-motivo' | translate }}</span>
-            <select
+          <div>
+            <label class="text-sm font-medium opacity-80" for="contact-motivo">{{ 'form-motivo' | translate }}</label>
+            <app-select
+              class="mt-1.5"
               formControlName="motivo"
-              class="mt-1.5 w-full rounded-xl border border-black/10 dark:border-white/10 bg-transparent px-4 py-2.5 outline-none transition-colors focus:border-primary"
-            >
-              <option value="" disabled>{{ 'contact-select-placeholder' | translate }}</option>
-              @for (option of motivoOptions; track option) {
-                <option [value]="option">{{ option | translate }}</option>
-              }
-            </select>
-          </label>
+              inputId="contact-motivo"
+              [options]="motivoOptionsSelect()"
+              [placeholder]="'contact-select-placeholder' | translate"
+            />
+          </div>
 
-          <label class="block">
-            <span class="text-sm font-medium opacity-80">{{ 'form-encontrou' | translate }}</span>
-            <select
+          <div>
+            <label class="text-sm font-medium opacity-80" for="contact-encontrou">{{ 'form-encontrou' | translate }}</label>
+            <app-select
+              class="mt-1.5"
               formControlName="encontrou"
-              class="mt-1.5 w-full rounded-xl border border-black/10 dark:border-white/10 bg-transparent px-4 py-2.5 outline-none transition-colors focus:border-primary"
-            >
-              <option value="" disabled>{{ 'contact-select-placeholder' | translate }}</option>
-              @for (option of encontrouOptions; track option) {
-                <option [value]="option">{{ option | translate }}</option>
-              }
-            </select>
-          </label>
+              inputId="contact-encontrou"
+              [options]="encontrouOptionsSelect()"
+              [placeholder]="'contact-select-placeholder' | translate"
+            />
+          </div>
         </div>
 
         <label class="block">

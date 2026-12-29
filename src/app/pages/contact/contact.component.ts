@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnDestroy, OnInit, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, computed, inject, signal, viewChild } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -11,6 +11,7 @@ import { SITE_INFO } from '../../core/site-info';
 import { SocialLinksComponent } from '../../layout/social-links/social-links.component';
 import { BreadcrumbsComponent } from '../../layout/breadcrumbs/breadcrumbs.component';
 import { ArrowLinkComponent } from '../../shared/arrow-link/arrow-link.component';
+import { SelectComponent } from '../../shared/select/select.component';
 
 interface Turnstile {
   render(el: HTMLElement, options: Record<string, unknown>): string;
@@ -44,7 +45,7 @@ type SubmitState = 'idle' | 'sending' | 'success' | 'error';
 
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule, TranslatePipe, SocialLinksComponent, BreadcrumbsComponent, ArrowLinkComponent],
+  imports: [ReactiveFormsModule, TranslatePipe, SocialLinksComponent, BreadcrumbsComponent, ArrowLinkComponent, SelectComponent],
   templateUrl: './contact.component.html',
 })
 export class ContactComponent implements OnInit, OnDestroy {
@@ -81,6 +82,10 @@ export class ContactComponent implements OnInit, OnDestroy {
     'encontrou-indicacao',
     'encontrou-outros',
   ];
+
+  /** Options with their text in the current language (the stored value stays the key). */
+  readonly motivoOptionsSelect = computed(() => this.motivoOptions.map((key) => ({ value: key, label: this.i18n.translate(key) })));
+  readonly encontrouOptionsSelect = computed(() => this.encontrouOptions.map((key) => ({ value: key, label: this.i18n.translate(key) })));
 
   readonly form = this.fb.nonNullable.group({
     nome: ['', Validators.required],

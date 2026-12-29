@@ -9,17 +9,16 @@
 <section class="u-py-5 mt-12">
   <div class="container">
     <div class="flex items-center gap-6">
-      <!-- Below lg: the native select (the OS picker copes with any number of categories). -->
-      <label class="filter-select lg:hidden">
-        <span class="sr-only">Filtrar projetos</span>
-        <i class="ph ph-funnel-simple" aria-hidden="true"></i>
-        <select [value]="activeFilter()" (change)="select($any($event.target).value)">
-          @for (filter of filters(); track filter.value) {
-            <option [value]="filter.value">{{ filter.label }} ({{ filter.count }})</option>
-          }
-        </select>
-        <i class="ph ph-caret-down" aria-hidden="true"></i>
-      </label>
+      <!-- Below lg: one select with every category (scrolls, keyboard and typeahead), instead of chips. -->
+      <app-select
+        class="flex-1 lg:hidden"
+        variant="pill"
+        icon="ph-funnel-simple"
+        ariaLabel="Filtrar projetos"
+        [options]="filters()"
+        [value]="activeFilter()"
+        (valueChange)="select($event)"
+      />
 
       <!-- From lg: the first categories (admin order) as chips; any others go into the "More" menu. -->
       <div class="hidden min-w-0 flex-1 flex-wrap items-center gap-2 lg:flex" role="toolbar" aria-label="Filtrar projetos">
