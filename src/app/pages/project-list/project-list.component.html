@@ -9,26 +9,53 @@
 <section class="u-py-5 mt-12">
   <div class="container">
     <div class="flex items-center gap-6">
-      <!-- One scrollable row on small screens (any number of categories fits); wraps from lg. -->
-      <div
-        class="filter-scroll -mx-3 flex min-w-0 flex-1 gap-3 overflow-x-auto px-3 pb-1 lg:mx-0 lg:flex-wrap lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0"
-        role="toolbar"
-        aria-label="Filtrar projetos"
-      >
-        @for (filter of filters(); track filter.value) {
+      <!-- The first categories (admin order) as chips; any others go into the "More" menu. -->
+      <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2" role="toolbar" aria-label="Filtrar projetos">
+        @for (filter of visibleFilters(); track filter.value) {
           <button
             type="button"
-            (click)="selectFilter(filter.value, $event)"
+            (click)="select(filter.value)"
+            class="filter-chip"
+            [class.filter-chip--active]="activeFilter() === filter.value"
             [attr.aria-pressed]="activeFilter() === filter.value"
-            class="shrink-0 rounded-lg border border-primary px-4 py-3 text-sm leading-none font-semibold whitespace-nowrap transition-colors lg:px-6 lg:py-4"
-            [class]="
-              activeFilter() === filter.value
-                ? 'bg-primary text-white'
-                : 'text-primary hover:bg-primary hover:text-white dark:border-white/30 dark:text-white'
-            "
           >
-            {{ filter.label }}
+            {{ filter.label }} <span class="filter-chip__count">{{ filter.count }}</span>
           </button>
+        }
+
+        @if (moreFilters().length) {
+          <div #more class="relative">
+            <button
+              type="button"
+              (click)="moreOpen.set(!moreOpen())"
+              class="filter-chip"
+              [class.filter-chip--active]="!!activeInMore()"
+              aria-haspopup="menu"
+              [attr.aria-expanded]="moreOpen()"
+            >
+              {{ activeInMore()?.label ?? ('filter-more' | translate) }}
+              <i class="ph ph-caret-down transition-transform" [class.rotate-180]="moreOpen()" aria-hidden="true"></i>
+            </button>
+
+            @if (moreOpen()) {
+              <div class="filter-menu" role="menu">
+                <p class="filter-menu__title">{{ 'filter-more-title' | translate }}</p>
+                @for (filter of moreFilters(); track filter.value) {
+                  <button
+                    type="button"
+                    role="menuitemradio"
+                    [attr.aria-checked]="activeFilter() === filter.value"
+                    (click)="select(filter.value)"
+                    class="filter-menu__item"
+                    [class.filter-menu__item--active]="activeFilter() === filter.value"
+                  >
+                    <span>{{ filter.label }}</span>
+                    <span class="filter-chip__count">{{ filter.count }}</span>
+                  </button>
+                }
+              </div>
+            }
+          </div>
         }
       </div>
 

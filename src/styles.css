@@ -422,15 +422,114 @@
 }
 
 /* Round list/grid toggles on the projects page (original #projetos [class*="icon-"]). */
-/* Mobile filter row: no scrollbar, right edge fades out to hint that it scrolls. */
-@media (max-width: 1023.98px) {
-  .filter-scroll {
-    scrollbar-width: none;
-    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+/* Home "about" facts: label column of fixed width so the values line up. */
+.info-list > p > span {
+  display: inline-block;
+  min-width: 4.25rem;
+  color: var(--color-primary);
+}
+.dark .info-list > p > span {
+  color: var(--color-primary-light);
+}
+
+/* Project filter chips (with a project count) and the "More" menu: a dropdown from sm, a bottom sheet on phones. */
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 45%, transparent);
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.filter-chip:hover {
+  border-color: var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+.dark .filter-chip {
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.2);
+}
+.dark .filter-chip:hover {
+  background-color: rgb(255 255 255 / 0.08);
+}
+.filter-chip--active,
+.dark .filter-chip--active,
+.filter-chip--active:hover {
+  color: #fff;
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+}
+.filter-chip__count {
+  min-width: 1.4rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  text-align: center;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.filter-menu {
+  position: fixed;
+  inset: auto 0.75rem 0.75rem;
+  z-index: 60;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 0.5rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.18);
+}
+.dark .filter-menu {
+  background: #2a2a2d;
+}
+@media (min-width: 576px) {
+  .filter-menu {
+    position: absolute;
+    inset: calc(100% + 0.5rem) auto auto 0;
+    width: 16rem;
+    max-height: 20rem;
   }
-  .filter-scroll::-webkit-scrollbar {
-    display: none;
-  }
+}
+.filter-menu__title {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+.filter-menu__item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.filter-menu__item:hover {
+  background: rgb(0 0 0 / 0.05);
+}
+.dark .filter-menu__item:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+.filter-menu__item--active {
+  color: var(--color-primary);
+}
+.dark .filter-menu__item--active {
+  color: var(--color-primary-light);
 }
 
 /* Breadcrumbs with the hairline running off to the left edge (original #breadcrumbs). */
@@ -956,6 +1055,15 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0.6;
+}
+.project-tag {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-primary);
 }
 .project-fact dd {
   margin-top: 0.15rem;

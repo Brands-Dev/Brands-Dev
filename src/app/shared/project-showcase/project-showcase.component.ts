@@ -14,6 +14,10 @@ import { RouterLink } from '@angular/router';
 import Isotope from 'isotope-layout';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { Project } from '../../core/project.model';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of } from 'rxjs';
+import { CategoriesService, categoryNames } from '../../core/categories.service';
+import { TranslateService } from '../../core/i18n/translate.service';
 
 export type ShowcaseMode = 'list' | 'grid';
 
@@ -26,6 +30,10 @@ const LG_QUERY = '(min-width: 992px)';
 })
 export class ProjectShowcaseComponent {
   readonly projects = input.required<Project[]>();
+  private readonly i18n = inject(TranslateService);
+  private readonly categories = toSignal(inject(CategoriesService).list().pipe(catchError(() => of([]))), { initialValue: [] });
+  /** Category names as registered in the admin, in the current language. */
+  readonly names = computed(() => categoryNames(this.categories(), this.i18n.currentLang()));
   readonly mode = input<ShowcaseMode>('list');
   /** Isotope filter selector: '*' or a category class such as '.wordpress'. */
   readonly filter = input('*');

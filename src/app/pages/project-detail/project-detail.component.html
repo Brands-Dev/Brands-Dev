@@ -28,12 +28,12 @@
         </div>
       </header>
 
-      <dl class="mt-6 grid gap-4 sm:grid-cols-3">
+      <dl class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div class="project-fact">
           <i class="ph ph-briefcase" aria-hidden="true"></i>
           <div>
             <dt>{{ 'single-cat' | translate }}</dt>
-            <dd>{{ project.tipoServico }}</dd>
+            <dd class="whitespace-nowrap">{{ project.tipoServico }}</dd>
           </div>
         </div>
         <div class="project-fact">
@@ -43,11 +43,15 @@
             <dd>{{ project.ano }}</dd>
           </div>
         </div>
-        <div class="project-fact">
+        <div class="project-fact sm:col-span-2">
           <i class="ph ph-code" aria-hidden="true"></i>
-          <div>
+          <div class="min-w-0">
             <dt>{{ 'single-lang' | translate }}</dt>
-            <dd class="capitalize">{{ project.tecnologiaPrincipal.replaceAll('-', ' ') }}</dd>
+            <dd class="mt-1.5 flex flex-wrap gap-2">
+              @for (slug of project.categorias.length ? project.categorias : [project.tecnologiaPrincipal]; track slug) {
+                <span class="project-tag">{{ names()[slug] ?? slug.replaceAll('-', ' ') }}</span>
+              }
+            </dd>
           </div>
         </div>
       </dl>

@@ -118,7 +118,7 @@
   "contact-error-captcha": "Não foi possível carregar a verificação anti-robô. Recarregue a página ou envie um e-mail.",
   "single-cat": "Categoria",
   "single-year": "Ano",
-  "single-lang": "Linguagem",
+  "single-lang": "Tecnologias",
   "single-btn": "Acessar o site",
   "admin-login-title": "Área administrativa",
   "admin-login-user": "Usuário",
@@ -132,5 +132,7 @@
   "admin-login-loading": "Entrando…",
   "admin-login-limit": "Muitas tentativas. Aguarde um minuto e tente de novo.",
   "admin-login-failed": "Não foi possível conectar. Verifique sua internet e tente de novo.",
-  "admin-login-back": "Voltar ao site"
+  "admin-login-back": "Voltar ao site",
+  "filter-more": "Mais",
+  "filter-more-title": "Outras categorias"
 }

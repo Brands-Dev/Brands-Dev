@@ -51,24 +51,21 @@
 
         <p class="mb-4">{{ 'why-desc' | translate }}</p>
 
-        <div class="my-6 flex flex-col items-center gap-x-12 gap-y-2.5 md:flex-row md:items-start md:justify-center lg:justify-start">
-          <ul class="space-y-2.5">
-            <li><span class="text-primary">{{ 'why-item01' | translate }}</span> {{ info.name }}</li>
-            @if (age(); as age) {
-              <li><span class="text-primary">{{ 'why-item02' | translate }}</span> {{ age }} {{ 'why-age-unit' | translate }}</li>
-            }
-            <li><span class="text-primary">{{ 'why-item03' | translate }}</span> {{ info.city }}</li>
-          </ul>
-          <ul class="space-y-2.5">
-            <li>
-              <span class="text-primary">{{ 'why-item04' | translate }}</span>
-              <a [href]="info.siteUrl" target="_blank" rel="noopener noreferrer"> {{ info.site }}</a>
-            </li>
-            <li>
-              <span class="text-primary">Email:</span>
-              <a [href]="'mailto:' + info.email"> {{ info.email }}</a>
-            </li>
-          </ul>
+        <!-- Left-aligned rows in a centred block on small screens; fixed label width keeps values in a column. -->
+        <div class="info-list mx-auto my-6 grid w-fit gap-x-12 gap-y-2.5 text-left md:grid-flow-col md:grid-rows-3 lg:mx-0">
+          <p><span>{{ 'why-item01' | translate }}</span> {{ info.name }}</p>
+          @if (age(); as age) {
+            <p><span>{{ 'why-item02' | translate }}</span> {{ age }} {{ 'why-age-unit' | translate }}</p>
+          }
+          <p><span>{{ 'why-item03' | translate }}</span> {{ info.city }}</p>
+          <p>
+            <span>{{ 'why-item04' | translate }}</span>
+            <a [href]="info.siteUrl" target="_blank" rel="noopener noreferrer">{{ info.site }}</a>
+          </p>
+          <p>
+            <span>Email:</span>
+            <a [href]="'mailto:' + info.email">{{ info.email }}</a>
+          </p>
         </div>
 
         <a routerLink="/quem-sou" appArrowLink class="mx-auto lg:mx-0">{{ 'why-btn' | translate }}</a>

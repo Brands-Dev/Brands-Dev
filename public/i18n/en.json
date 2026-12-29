@@ -118,7 +118,7 @@
   "contact-error-captcha": "The anti-bot check couldn't load. Reload the page or send me an email.",
   "single-cat": "Category",
   "single-year": "Year",
-  "single-lang": "Language",
+  "single-lang": "Technologies",
   "single-btn": "Visit the website",
   "admin-login-title": "Admin area",
   "admin-login-user": "Username",
@@ -132,5 +132,7 @@
   "admin-login-loading": "Signing in…",
   "admin-login-limit": "Too many attempts. Wait a minute and try again.",
   "admin-login-failed": "Couldn't connect. Check your connection and try again.",
-  "admin-login-back": "Back to the site"
+  "admin-login-back": "Back to the site",
+  "filter-more": "More",
+  "filter-more-title": "Other categories"
 }

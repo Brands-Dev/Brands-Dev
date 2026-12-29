@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, computed, inject, signal, viewChild } from '@angular/core';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { TranslateService } from '../../core/i18n/translate.service';
 import { ProjectsService } from '../../core/projects.service';
@@ -9,6 +9,8 @@ import {
   ProjectShowcaseComponent,
   ShowcaseMode,
 } from '../../shared/project-showcase/project-showcase.component';
+
+const VISIBLE_FILTERS = 5;
 
 @Component({
   selector: 'app-project-list',
@@ -27,23 +29,39 @@ export class ProjectListComponent implements OnInit {
   readonly activeFilter = signal('*');
   readonly viewMode = signal<ShowcaseMode>('list');
 
-  /** Picks a filter and, in the scrollable mobile row, brings its button into view. */
-  selectFilter(value: string, event: Event): void {
-    this.activeFilter.set(value);
-    (event.currentTarget as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-  }
+  readonly moreOpen = signal(false);
+  private readonly more = viewChild<ElementRef<HTMLElement>>('more');
 
-  /** "All" plus every category (from the admin) that at least one project uses. */
+  /** "All" plus every category (admin order) that at least one project uses, with its project count. */
   readonly filters = computed(() => {
-    const used = new Set(this.projects().flatMap((p) => p.categorias));
+    const projects = this.projects();
     const lang = this.i18n.currentLang();
     return [
-      { value: '*', label: this.i18n.translate('filter-all') },
+      { value: '*', label: this.i18n.translate('filter-all'), count: projects.length },
       ...this.categories()
-        .filter((c) => used.has(c.slug))
-        .map((c) => ({ value: `.${c.slug}`, label: categoryLabel(c, lang) })),
+        .map((c) => ({ value: `.${c.slug}`, label: categoryLabel(c, lang), count: projects.filter((p) => p.categorias.includes(c.slug)).length }))
+        .filter((f) => f.count > 0),
     ];
   });
+  /** "All" + the first categories stay visible; reorder categories in the admin to choose them. */
+  readonly visibleFilters = computed(() => this.filters().slice(0, VISIBLE_FILTERS + 1));
+  readonly moreFilters = computed(() => this.filters().slice(VISIBLE_FILTERS + 1));
+  readonly activeInMore = computed(() => this.moreFilters().find((f) => f.value === this.activeFilter()));
+
+  select(value: string): void {
+    this.activeFilter.set(value);
+    this.moreOpen.set(false);
+  }
+
+  @HostListener('document:click', ['$event'])
+  closeMoreOnOutsideClick(event: MouseEvent): void {
+    if (this.moreOpen() && !this.more()?.nativeElement.contains(event.target as Node)) this.moreOpen.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  closeMore(): void {
+    this.moreOpen.set(false);
+  }
 
   ngOnInit(): void {
     this.projectsService.list().subscribe({
