@@ -47,10 +47,16 @@ export class ProjectListComponent implements OnInit {
   readonly visibleFilters = computed(() => this.filters().slice(0, VISIBLE_FILTERS + 1));
   readonly moreFilters = computed(() => this.filters().slice(VISIBLE_FILTERS + 1));
   readonly activeInMore = computed(() => this.moreFilters().find((f) => f.value === this.activeFilter()));
+  readonly moreQuery = signal('');
+  readonly shownMoreFilters = computed(() => {
+    const query = this.moreQuery().trim().toLowerCase();
+    return query ? this.moreFilters().filter((f) => f.label.toLowerCase().includes(query)) : this.moreFilters();
+  });
 
   select(value: string): void {
     this.activeFilter.set(value);
     this.moreOpen.set(false);
+    this.moreQuery.set('');
   }
 
   @HostListener('document:click', ['$event'])

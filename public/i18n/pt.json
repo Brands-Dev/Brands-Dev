@@ -134,5 +134,7 @@
   "admin-login-failed": "Não foi possível conectar. Verifique sua internet e tente de novo.",
   "admin-login-back": "Voltar ao site",
   "filter-more": "Mais",
-  "filter-more-title": "Outras categorias"
+  "filter-more-title": "Outras categorias",
+  "filter-search": "Buscar categoria…",
+  "filter-none": "Nenhuma categoria encontrada."
 }

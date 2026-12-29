@@ -134,5 +134,7 @@
   "admin-login-failed": "Couldn't connect. Check your connection and try again.",
   "admin-login-back": "Back to the site",
   "filter-more": "More",
-  "filter-more-title": "Other categories"
+  "filter-more-title": "Other categories",
+  "filter-search": "Search categories…",
+  "filter-none": "No category found."
 }

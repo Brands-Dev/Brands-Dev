@@ -9,8 +9,20 @@
 <section class="u-py-5 mt-12">
   <div class="container">
     <div class="flex items-center gap-6">
-      <!-- The first categories (admin order) as chips; any others go into the "More" menu. -->
-      <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2" role="toolbar" aria-label="Filtrar projetos">
+      <!-- Below lg: the native select (the OS picker copes with any number of categories). -->
+      <label class="filter-select lg:hidden">
+        <span class="sr-only">Filtrar projetos</span>
+        <i class="ph ph-funnel-simple" aria-hidden="true"></i>
+        <select [value]="activeFilter()" (change)="select($any($event.target).value)">
+          @for (filter of filters(); track filter.value) {
+            <option [value]="filter.value">{{ filter.label }} ({{ filter.count }})</option>
+          }
+        </select>
+        <i class="ph ph-caret-down" aria-hidden="true"></i>
+      </label>
+
+      <!-- From lg: the first categories (admin order) as chips; any others go into the "More" menu. -->
+      <div class="hidden min-w-0 flex-1 flex-wrap items-center gap-2 lg:flex" role="toolbar" aria-label="Filtrar projetos">
         @for (filter of visibleFilters(); track filter.value) {
           <button
             type="button"
@@ -40,7 +52,17 @@
             @if (moreOpen()) {
               <div class="filter-menu" role="menu">
                 <p class="filter-menu__title">{{ 'filter-more-title' | translate }}</p>
-                @for (filter of moreFilters(); track filter.value) {
+                @if (moreFilters().length > 8) {
+                  <input
+                    type="search"
+                    class="filter-menu__search"
+                    [placeholder]="'filter-search' | translate"
+                    [value]="moreQuery()"
+                    (input)="moreQuery.set($any($event.target).value)"
+                    autofocus
+                  />
+                }
+                @for (filter of shownMoreFilters(); track filter.value) {
                   <button
                     type="button"
                     role="menuitemradio"
@@ -52,6 +74,8 @@
                     <span>{{ filter.label }}</span>
                     <span class="filter-chip__count">{{ filter.count }}</span>
                   </button>
+                } @empty {
+                  <p class="px-3 py-2 text-sm opacity-60">{{ 'filter-none' | translate }}</p>
                 }
               </div>
             }
