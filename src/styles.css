@@ -226,9 +226,6 @@
 .btn-icon:hover .btn-icon__arrow i:last-child {
   transform: translateX(0);
 }
-.btn-icon--sm {
-  font-size: 1rem;
-}
 @media (max-width: 575.98px) {
   .btn-icon {
     font-size: 15px;
@@ -425,28 +422,15 @@
 }
 
 /* Round list/grid toggles on the projects page (original #projetos [class*="icon-"]). */
-.view-toggle {
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  border-radius: 100px;
-  font-size: 1.25rem;
-  line-height: 1;
-  background: var(--color-primary);
-  color: #fff;
-  transition: all 0.3s ease;
-}
-.view-toggle:hover {
-  background: #fff;
-  color: var(--color-primary);
-}
-.dark .view-toggle {
-  background: #fff;
-  color: var(--color-primary);
-}
-.dark .view-toggle:hover {
-  background: var(--color-primary);
-  color: #fff;
+/* Mobile filter row: no scrollbar, right edge fades out to hint that it scrolls. */
+@media (max-width: 1023.98px) {
+  .filter-scroll {
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+  .filter-scroll::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Breadcrumbs with the hairline running off to the left edge (original #breadcrumbs). */
@@ -758,8 +742,8 @@
   transform: rotate(-45deg);
 }
 
-/* Language switch in the mobile menu: a pill like the theme toggle, flag + code. */
-.lang-switch {
+/* Pill switch (language in the mobile menu, list/grid on projects), styled like the theme toggle. */
+.pill-switch {
   display: inline-flex;
   gap: 2px;
   padding: 3px;
@@ -767,15 +751,15 @@
   border: 1px solid rgb(0 0 0 / 0.1);
   background-color: rgb(0 0 0 / 0.05);
 }
-.dark .lang-switch {
+.dark .pill-switch {
   border-color: rgb(255 255 255 / 0.1);
   background-color: rgb(255 255 255 / 0.08);
 }
-.lang-switch__btn {
+.pill-switch__btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.4rem 0.9rem;
+  padding: 0.4rem 0.7rem;
   border-radius: 9999px;
   font-size: 0.875rem;
   font-weight: 700;
@@ -786,24 +770,24 @@
     opacity 0.25s,
     box-shadow 0.25s;
 }
-.lang-switch__btn img {
+.pill-switch__btn img {
   width: 20px;
   height: 14px;
   border-radius: 3px;
   object-fit: cover;
 }
-.lang-switch__btn:hover {
+.pill-switch__btn:hover {
   opacity: 0.85;
 }
-.lang-switch__btn--active {
+.pill-switch__btn--active {
   opacity: 1;
   background-color: #fff;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
 }
-.dark .lang-switch__btn--active {
+.dark .pill-switch__btn--active {
   background-color: rgb(255 255 255 / 0.14);
 }
-.lang-switch__btn:focus-visible {
+.pill-switch__btn:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
@@ -933,21 +917,55 @@
 }
 
 /* Project detail labels (original .single-cat/.single-year/.single-lang). */
-.project-label {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--color-primary);
+/* Project page: gradient hero in the brand colours and fact cards (category, year, language). */
+.project-hero {
+  background:
+    radial-gradient(40rem 30rem at 100% 0%, color-mix(in srgb, var(--color-primary-light) 45%, transparent), transparent 70%),
+    linear-gradient(135deg, var(--color-secondary), var(--color-primary));
 }
-@media (min-width: 1200px) {
-  .project-label {
-    font-size: 26px;
-  }
+.project-fact {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.05);
+}
+.dark .project-fact {
+  background: rgb(255 255 255 / 0.05);
+}
+.project-fact > i {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  font-size: 1.4rem;
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+.dark .project-fact > i {
+  color: var(--color-primary-light);
+  background: rgb(255 255 255 / 0.08);
+}
+.project-fact dt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.project-fact dd {
+  margin-top: 0.15rem;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
 /* Rich project content from the sheet's "conteudo" HTML. Everything that HTML can
    contain is styled here, so the sheet only needs plain tags (h2, p, ul, img...). */
 .project-content {
-  max-width: 860px;
   font-size: 1.0625rem;
   line-height: 1.75;
 }

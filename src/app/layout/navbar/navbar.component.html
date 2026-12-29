@@ -144,16 +144,16 @@
     </nav>
 
     <div
-      class="offcanvas-item flex flex-col gap-5 border-t border-black/10 pt-6 sm:flex-row sm:items-center sm:justify-between dark:border-white/10"
+      class="offcanvas-item flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-6 dark:border-white/10"
       [style.--i]="links.length + 2"
     >
-      <div class="lang-switch self-start" role="group" [attr.aria-label]="'menu-lang' | translate">
+      <div class="pill-switch" role="group" [attr.aria-label]="'menu-lang' | translate">
         @for (lang of langs; track lang.code) {
           <button
             type="button"
             (click)="setLang(lang.code)"
-            class="lang-switch__btn"
-            [class.lang-switch__btn--active]="i18n.currentLang() === lang.code"
+            class="pill-switch__btn"
+            [class.pill-switch__btn--active]="i18n.currentLang() === lang.code"
             [attr.aria-pressed]="i18n.currentLang() === lang.code"
             [attr.aria-label]="lang.label"
           >

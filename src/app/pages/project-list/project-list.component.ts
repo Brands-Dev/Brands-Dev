@@ -27,6 +27,12 @@ export class ProjectListComponent implements OnInit {
   readonly activeFilter = signal('*');
   readonly viewMode = signal<ShowcaseMode>('list');
 
+  /** Picks a filter and, in the scrollable mobile row, brings its button into view. */
+  selectFilter(value: string, event: Event): void {
+    this.activeFilter.set(value);
+    (event.currentTarget as HTMLElement).scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+  }
+
   /** "All" plus every category (from the admin) that at least one project uses. */
   readonly filters = computed(() => {
     const used = new Set(this.projects().flatMap((p) => p.categorias));

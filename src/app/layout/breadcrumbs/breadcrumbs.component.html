@@ -1,6 +1,6 @@
 <ul class="breadcrumbs mb-12">
   @for (item of items(); track item.label; let last = $last) {
-    <li class="capitalize">
+    <li class="whitespace-nowrap" [class.min-w-0]="last" [class.truncate]="last">
       @if (item.link && !last) {
         <a [routerLink]="item.link" class="text-primary dark:text-white">{{ item.label }}</a>
       } @else {

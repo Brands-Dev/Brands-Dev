@@ -4,11 +4,10 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ProjectsService } from '../../core/projects.service';
 import { Project } from '../../core/project.model';
 import { BreadcrumbsComponent, Crumb } from '../../layout/breadcrumbs/breadcrumbs.component';
-import { ArrowLinkComponent } from '../../shared/arrow-link/arrow-link.component';
 
 @Component({
   selector: 'app-project-detail',
-  imports: [TranslatePipe, BreadcrumbsComponent, ArrowLinkComponent],
+  imports: [TranslatePipe, BreadcrumbsComponent],
   templateUrl: './project-detail.component.html',
 })
 export class ProjectDetailComponent implements OnInit {
